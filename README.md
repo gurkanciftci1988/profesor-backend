@@ -57,7 +57,7 @@ kaydına eksik "sargı direnci" etiketleri eklendi.
 ```bash
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # ilk sefer
-ASSISTANT_TOKEN=saha-token TTS_ENABLED=1 PUBLIC_BASE_URL=http://192.168.1.50:8000 \
+ASSISTANT_TOKEN=<token> TTS_ENABLED=1 PUBLIC_BASE_URL=http://192.168.1.50:8000 \
   .venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
@@ -87,10 +87,10 @@ ucuna 10 dakikada bir istek atan ücretsiz bir izleyici yeterlidir.
 ```bash
 curl -s http://127.0.0.1:8000/health
 curl -s -X POST http://127.0.0.1:8000/v1/assistant \
-  -H 'Authorization: Bearer saha-token' -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' \
   -d '{"text":"IEC 60076-5 kısa devre dayanımı için tepe akım katsayısı nedir?","locale":"tr-TR"}'
 curl -s -X POST http://127.0.0.1:8000/v1/assistant \
-  -H 'Authorization: Bearer saha-token' -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' \
   -d '{"text":"1000 kVA 0.4 kV uk %6 kısa devre akımı kaç?"}'
 curl -s -X POST http://127.0.0.1:8000/v1/search \
   -H 'Content-Type: application/json' -d '{"query":"IEC 60076-5 kısa devre","top_k":2}'
