@@ -1,0 +1,2908 @@
+[
+ {
+  "id": "iec-60076-1",
+  "title": "IEC 60076-1 — Güç transformatörleri: genel hükümler",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-1"
+  ],
+  "tags": [
+   "genel",
+   "tolerans",
+   "anma değeri",
+   "oran",
+   "empedans",
+   "kayıp",
+   "rating",
+   "general",
+   "tolerance"
+  ],
+  "summary": "Güç transformatörlerinin anma büyüklükleri, toleransları, test sınıfları ve işaretleme kurallarını tanımlayan temel standarttır. 1 kVA ve üzeri transformatörleri kapsar.",
+  "points": [
+   "Kapsam: 1 kVA ve üzeri tek/üç fazlı güç transformatörleri, oto transformatörler ve bazı reaktörler.",
+   "Gerilim oranı toleransı: beyan edilen oranın ±%0,5'i (tüm kademelerde).",
+   "Empedans toleransı: beyan değerin ±%7,5'i; uk < %10 olan transformatörlerde ±%10 uygulanır.",
+   "Kayıp toleransları: boşta kayıp +%15, yük kaybı +%15, toplam kayıp +%10 (aşağı yönde sınır yok).",
+   "Testler üç gruba ayrılır: rutin (her ünite), tip (tasarım doğrulama) ve özel (müşteri talebi).",
+   "Anma gücü, soğutma sınıfı ve sıcaklık artışı birlikte beyan edilir; örn. 1000 kVA ONAN / 1250 kVA ONAF.",
+   "İşaretleme plakasında anma değerler, bağlantı grubu, empedans, kütle, yağ hacmi ve standart sürümü bulunur."
+  ],
+  "formulas": [
+   {
+    "label": "Yüzde empedans (kısa devre gerilimi)",
+    "expr": "uk% = (Uk / Un) × 100"
+   },
+   {
+    "label": "Direnç bileşeni",
+    "expr": "ur% = (Pk / Sn) × 100"
+   }
+  ],
+  "body": "IEC 60076-1, transformatörün anma gücü, gerilimleri, akımları, bağlantı grubu, empedansı ve kayıpları için referans kuralları verir. Tolerans tablosu sözleşmenin temelidir: kayıplarda yalnızca üst tolerans tanımlanır, çünkü düşük kayıp üretici için dezavantaj değildir. Rutin testler her transformatörde yapılır: sargı direnci, oran ve bağlantı grubu, empedans ve yük kaybı, boşta kayıp ve akım, dielektrik rutin testler, kademe değiştirici işletme testi ve yağ dielektrik dayanımı. Tip testleri sıcaklık artışı, yıldırım darbesi ve (istenirse) kısa devre dayanımıdır. Özel testler kısmi deşarj, ses seviyesi, harmonik ölçümü, FRA ve anahtar darbe testleridir."
+ },
+ {
+  "id": "iec-60076-2",
+  "title": "IEC 60076-2 — Sıcaklık artışı (yağlı transformatörler)",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-2"
+  ],
+  "tags": [
+   "sıcaklık artışı",
+   "yağ",
+   "sıcak nokta",
+   "soğutma",
+   "temperature rise",
+   "hot spot"
+  ],
+  "summary": "Yağlı transformatörlerde üst yağ, ortalama sargı ve sıcak nokta sıcaklık artışı limitlerini ve ölçüm yöntemlerini belirler.",
+  "points": [
+   "Referans ortam sıcaklığı 20 °C (hava) ve 25 °C (su) kabul edilir; yıllık ortalama 20 °C, aylık ortalama 30 °C sınırları vardır.",
+   "65 K sargı sınıfında: üst yağ artışı 60 K, ortalama sargı artışı 65 K, sıcak nokta artışı 78 K.",
+   "55 K sargı sınıfı (eski/özel uygulamalar) daha düşük yüklenme kapasitesi demektir.",
+   "Sıcaklık artışı deneyi, anma yükünde termal denge sağlanana kadar yapılır; soğutma kademeleri ayrı ayrı doğrulanır.",
+   "Ortam sıcaklığı 20 °C'den yüksekse veya rakım 1000 m'yi geçiyorsa düzeltme uygulanır (IEC 60076-2 eğrileri).",
+   "Sıcak nokta, yağ sıcaklığı + sargı-yağ gradyanı ile modellenir; WTI bu simülasyonu besler."
+  ],
+  "formulas": [
+   {
+    "label": "Sıcak nokta sıcaklığı",
+    "expr": "θhs = θambient + Δθoil,top + Δθwinding"
+   },
+   {
+    "label": "Yalıtım ömrü (Montsinger/Arrhenius yaklaşımı)",
+    "expr": "her 6 K artışta ömür ≈ yarıya iner"
+   }
+  ],
+  "body": "Sıcaklık artışı, transformatörün ömrünü belirleyen birincil faktördür. IEC 60076-2, anma yükünde üst yağ sıcaklık artışını 60 K, ortalama sargı artışını 65 K ve sıcak nokta artışını 78 K ile sınırlar. 20 °C ortamda bu, 98 °C sıcak nokta demektir; kâğıt yalıtımın kimyasal yaşlanması bu sıcaklıkta tasarım ömrüne (genellikle 20-30 yıl) göre normalize edilir. Deneyde soğutma sınıfına göre termal denge beklenir; ONAF/ONAN geçişleri ayrı doğrulanır. Rakım ve ortam sıcaklığı düzeltmeleri ihmal edilirse saha koşullarında aşırı sıcak nokta ve hızlanmış yaşlanma oluşur."
+ },
+ {
+  "id": "iec-60076-3",
+  "title": "IEC 60076-3 — Yalıtım seviyeleri, dielektrik deneyler ve kısmi deşarj",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-3"
+  ],
+  "tags": [
+   "yalıtım",
+   "bil",
+   "li",
+   "si",
+   "dielektrik",
+   "kısmi deşarj",
+   "pd",
+   "insulation",
+   "withstand",
+   "clearance"
+  ],
+  "summary": "Transformatörün yalıtım seviyelerini (LI/SI/AC), dielektrik deneyleri, hava açıklıklarını ve kısmi deşarj sınırlarını belirler.",
+  "points": [
+   "Anma yalıtım seviyeleri Um'a göre seçilir: 12, 24, 36, 52, 72,5, 123, 145, 170, 245 kV ve üzeri.",
+   "Yaygın değerler: 12 kV → LI 75 / AC 28; 24 kV → LI 125 / AC 50; 36 kV → LI 170 / AC 70; 52 kV → LI 250 / AC 95; 72,5 kV → LI 325 / AC 140 kV.",
+   "Daha yüksek sınıflarda (≥123 kV) anahtarlama darbesi (SI) ve daha yüksek LI seviyeleri IEC 60071-1 tablolarından seçilir.",
+   "Uygulanan gerilim deneyi (AC withstand) 1 dakika sürer; indüksiyon gerilim deneyi kısmi deşarj ölçümüyle birlikte yapılır.",
+   "Kısmi deşarj sınırı tipik olarak Um ≤ 72,5 kV için 10 pC, üst sınıflarda 100 pC mertebesindedir; kesin değer standart tablosu ve sözleşmeden doğrulanır.",
+   "Hava açıklıkları ve emniyet mesafeleri, uygulanan gerilim ve LI seviyesine göre standart tablolarından alınır.",
+   "Kademe değiştirici ve bobin bağlantı noktaları, tüm kademelerde dielektrik olarak doğrulanmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "AC deney gerilimi (tipik)",
+    "expr": "UAC ≈ 0,8 × ULI (bazı sınıflarda tablo değeri)"
+   },
+   {
+    "label": "PD ölçüm gerilimi",
+    "expr": "1,3 × Um / √3 (faz-toprak, yönteme göre değişir)"
+   }
+  ],
+  "body": "IEC 60076-3, transformatör yalıtım koordinasyonunun uygulama katmanıdır. LI (1,2/50 µs) ve SI (250/2500 µs) darbe seviyeleri ile 1 dakikalık AC dayanım gerilimi, sargı ve burç yalıtımının tasarım girdisidir. Kısmi deşarj ölçümü, özellikle 72,5 kV üzeri transformatörlerde rutin kabulün parçasıdır; PD seviyesi yalıtımda delaminasyon, boşluk veya kirletici varlığına işaret eder. Deney gerilimleri ve sınırlar, transformatörün Um sınıfına, nötr noktasının yalıtım seviyesine ve kademe değiştirici tipine göre değişir; projede her zaman güncel standart tablosu ve müşteri şartnamesi esas alınmalıdır."
+ },
+ {
+  "id": "iec-60076-5",
+  "title": "IEC 60076-5 — Kısa devre akımına dayanım",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-5"
+  ],
+  "tags": [
+   "kısa devre",
+   "dayanım",
+   "short circuit",
+   "through fault",
+   "mekanik"
+  ],
+  "summary": "Transformatörün harici kısa devrelerde oluşan termik ve dinamik zorlanmalara dayanımını ve doğrulama yöntemlerini tanımlar.",
+  "points": [
+   "Standart kısa devre süresi genellikle 2 s'dir; özel şartnamelerde 1 s veya 3 s istenebilir.",
+   "İlk tepe akım, simetrik kısa devre akımının yaklaşık 1,8√2 ≈ 2,5 katı alınır (X/R oranına göre hesaplanır).",
+   "Termik zorlanma I²t ile, dinamik zorlanma ise sargı üzerindeki elektromanyetik kuvvetlerle değerlendirilir.",
+   "Termik sınır, kısa devre sonunda izin verilen ortalama sargı sıcaklığıyla tanımlanır (standart tablolarında bakır için tipik olarak 250 °C, alüminyum için 200 °C mertebesinde).",
+   "Sargıların radyal ve eksenel destekleri, kelepçeler ve presleme sistemi kritik tasarım elemanlarıdır.",
+   "Tip deneyi pahalıdır; genellikle büyük güç transformatörlerinde veya kritik projelerde istenir.",
+   "Sahada tekrarlanan kısa devreler, sargı deformasyonu ve gevşeme birikimi yaratır; FRA ile izlenmelidir."
+  ],
+  "formulas": [
+   {
+    "label": "Simetrik kısa devre akımı (sekonder)",
+    "expr": "Isc = Sn / (√3 × Un × uk)"
+   },
+   {
+    "label": "Tepe akım",
+    "expr": "ip ≈ κ × √2 × Isc, κ ≈ 1,02 + 0,98·e^(−3R/X)"
+   },
+   {
+    "label": "Termik dayanım (adyabatik)",
+    "expr": "(I/A)² × t ≤ K — K iletken malzemesi ve izin verilen son sıcaklığa bağlı"
+   }
+  ],
+  "body": "IEC 60076-5, kısa devre dayanımını hem termik hem mekanik açıdan ele alır. Kısa devre anında sargılardan geçen akım, eksenel ve radyal kuvvetler üretir; bu kuvvetler sarım desteklerini zorlar ve zamanla deformasyona yol açar. Kısa devre akımının büyüklüğü empedansla ters orantılıdır: düşük uk seçimi gerilim düşümünü iyileştirirken kısa devre akımını ve dolayısıyla mekanik zorlanmayı artırır. Bu nedenle uk seçimi, şalt ekipmanı kısa devre dayanımı ve kabloların termik kapasitesiyle birlikte optimize edilmelidir."
+ },
+ {
+  "id": "iec-60076-7",
+  "title": "IEC 60076-7 — Yüklenme kılavuzu (yağlı transformatörler)",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-7"
+  ],
+  "tags": [
+   "yüklenme",
+   "loading",
+   "sıcak nokta",
+   "ömür",
+   "aşırı yük",
+   "emergency"
+  ],
+  "summary": "Yağlı transformatörlerde normal, uzun süreli ve kısa süreli acil yüklenme sınırlarını, sıcak nokta ve ömür tüketimini modeller.",
+  "points": [
+   "Normal sürekli yüklenmede sıcak nokta sıcaklığı 98 °C, üst yağ 80 °C mertebesinde tutulur (65 K sınıfı, 20 °C ortam).",
+   "Planlı/acil yüklenmede sıcak nokta kısa süreli olarak 140 °C'ye kadar çıkabilir; süre ve ön yük durumu tablolarla sınırlanır.",
+   "Ömür tüketimi, sıcak nokta sıcaklığının Arrhenius modeliyle hesaplanan yaşlanma hızıyla izlenir.",
+   "Aşırı yük öncesi transformatörün ön yükü ve soğutma durumu (ONAN/ONAF) sonucu belirgin biçimde etkiler.",
+   "Soğutma arızası, yüksek ortam sıcaklığı ve harmonik yükü, verilen yüklenme eğrilerini geçersiz kılabilir.",
+   "Yüklenme hesabında gerçek günlük yük profili ve ortam sıcaklığı kullanılmalıdır; sabit anma yükü varsayımı yanıltıcıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Bağıl yaşlanma hızı",
+    "expr": "V = 2^((θhs − 98)/6)"
+   },
+   {
+    "label": "Eşdeğer ömür tüketimi",
+    "expr": "L = Σ (Vi × ti)"
+   }
+  ],
+  "body": "IEC 60076-7, transformatörün anma gücünün üzerinde ne kadar ve ne süre yüklenebileceğini termal modele dayanarak açıklar. Kritik parametre sıcak nokta sıcaklığıdır; 98 °C referans alınır ve her 6 K artış kâğıt yalıtımın yaşlanma hızını ikiye katlar. Kışın düşük ortam sıcaklığında kısa süreli aşırı yük genellikle kabul edilebilirken, yaz aylarında ve soğutma kaybı durumunda aynı yük risklidir. Planlama yaparken yalnızca anma gücüne değil, gerçek yük profiline, harmonik içeriğe ve soğutucu bakım durumuna bakılmalıdır."
+ },
+ {
+  "id": "iec-60076-10",
+  "title": "IEC 60076-10 — Ses seviyelerinin belirlenmesi",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-10"
+  ],
+  "tags": [
+   "ses",
+   "gürültü",
+   "sound",
+   "noise",
+   "lwa",
+   "lpa"
+  ],
+  "summary": "Transformatör ses gücü ve ses basıncı seviyelerinin ölçüm ve beyan kurallarını tanımlar.",
+  "points": [
+   "Ses gücü seviyesi LWA (dB) ürünün temel akustik büyüklüğüdür; ses basıncı LpA mesafeye bağlıdır.",
+   "Serbest alan + yansıtıcı zemin varsayımıyla Lp(r) ≈ LWA − 20·log10(r) − 8 dB.",
+   "Ölçüm genellikle anma gerilimi ve frekansında, yüksüz veya yüklü koşulda yapılır; hangi koşulun beyan edildiği önemlidir.",
+   "Manyetik gürültü (çekirdek manyetostriksiyonu) yükten bağımsızdır; yüksek harmonikler ve DC bileşen sesi artırır.",
+   "Fan ve pompa gürültüsü soğutma kademeleri devreye girdiğinde baskın hale gelir (ONAF/ODAF).",
+   "Yerleşim planlamasında bina yansımaları, komşu ekipman ve gece sınır değerleri dikkate alınmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Mesafe düzeltmesi",
+    "expr": "Lp(r2) = Lp(r1) − 20·log10(r2/r1)"
+   },
+   {
+    "label": "Ses gücünden basınca",
+    "expr": "Lp ≈ LWA − 20·log10(r) − 8 (dB)"
+   }
+  ],
+  "body": "IEC 60076-10, transformatör gürültüsünün ölçüm yüzeyi, ortam düzeltmesi ve beyan biçimini standardize eder. Üretici genellikle ses gücü seviyesini (LWA) beyan eder; sahadaki ses basıncı mesafe, zemin yansıması ve çevre ekipmanlarla değişir. Trafo merkezi yerleşiminde 1 m yerine 10 m mesafede yaklaşık 20 dB azalma beklenir; ancak kapalı hacimlerde yansıma nedeniyle bu azalma gerçekleşmez. Şikâyet riski olan yerleşimlerde düşük gürültülü çekirdek, fan kontrolü ve akustik bariyer seçenekleri değerlendirilmelidir."
+ },
+ {
+  "id": "iec-60076-11",
+  "title": "IEC 60076-11 — Kuru tip transformatörler",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-11"
+  ],
+  "tags": [
+   "kuru tip",
+   "dry type",
+   "reçine",
+   "cast resin",
+   "sınıf f",
+   "sınıf h",
+   "yangın"
+  ],
+  "summary": "Kuru tip (reçine döküm veya açık sargı) transformatörlerin sıcaklık sınıfları, çevresel sınıflar, dielektrik testler ve kısmi deşarj kurallarını belirler.",
+  "points": [
+   "Yalıtım sınıfları: A 60 K, E 75 K, B 80 K, F 100 K, H 125 K ortalama sargı sıcaklık artışı.",
+   "Çevresel sınıflar: E0 (temiz/kuru), E1 (yoğuşma riski), E2 (yoğuşma + kir); iklim C1/C2; yangın F0/F1.",
+   "Reçine döküm transformatörlerde kısmi deşarj sınırı tipik olarak 10 pC (F/H sınıfı) mertebesindedir.",
+   "Soğutma sınıfları AN (doğal hava) ve AF (zorlamalı hava); AF ile anma gücü artırılabilir.",
+   "IP koruma sınıfı ve havalandırma, uygulama ortamına göre seçilir; iç mekân ve tünel uygulamalarında yaygındır.",
+   "Yangın güvenliği avantajı nedeniyle bina içi, metro, hastane ve rüzgâr türbini uygulamalarında tercih edilir.",
+   "Rutin testlerde kısmi deşarj, dielektrik ve sıcaklık artışı doğrulaması öne çıkar."
+  ],
+  "formulas": [
+   {
+    "label": "Sıcak nokta (kuru tip)",
+    "expr": "θhs = θambient + Δθwinding(avg) + gradyan"
+   }
+  ],
+  "body": "IEC 60076-11 kuru tip transformatörlerin tasarım ve kabul kurallarını verir. Reçine döküm sargılar, yağlı transformatörlere göre yangın ve çevre riski düşük olduğu için bina içi uygulamalarda yaygındır; ancak termal sınırlar ve kısmi deşarj hassasiyeti farklıdır. Sıcaklık sınıfı (F/H) doğrudan yüklenme kapasitesini ve ömrü belirler. Çevresel sınıf E2, yoğuşma ve kirli ortamda yüzey kaçak akımlarına karşı ek tasarım önlemleri gerektirir. Fan arızası durumunda AF anma gücünün düşeceği unutulmamalıdır."
+ },
+ {
+  "id": "iec-60076-18",
+  "title": "IEC 60076-18 — Frekans tepki analizi (FRA)",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-18"
+  ],
+  "tags": [
+   "fra",
+   "sfra",
+   "frekans tepki",
+   "sargı deformasyonu",
+   "diagnostik",
+   "test"
+  ],
+  "summary": "Sargı geometrisindeki değişimleri saptamak için frekans tepki analizi ölçüm ve değerlendirme çerçevesini tanımlar.",
+  "points": [
+   "Amaç: kısa devre, taşıma hasarı veya sargı gevşemesinden kaynaklanan deformasyonu tespit etmek.",
+   "Ölçüm, referans (parmak izi) ile karşılaştırılır; ilk devreye almadan önce referans alınması kritik önemdedir.",
+   "Düşük frekans bölgesi çekirdek ve manyetik devreyi, orta/yüksek bölge sargı geometrisini yansıtır.",
+   "Sıcaklık, nem, topraklama düzeni ve bağlantı noktaları ölçümü etkiler; tekrarlanabilirlik için aynı koşullar gerekir.",
+   "Yorumlama uzmanlık gerektirir; tek başına FRA bozukluğu kanıtlamaz, DGA, direnç ve oran testleriyle birlikte değerlendirilir.",
+   "Taşıma sonrası, kısa devre sonrası ve periyodik bakımda karşılaştırmalı ölçüm önerilir."
+  ],
+  "formulas": [
+   {
+    "label": "Transfer fonksiyonu",
+    "expr": "H(f) = 20·log10(Vçıkış(f) / Vgiriş(f))"
+   }
+  ],
+  "body": "FRA (SFRA), transformatör sargılarının geniş bantlı elektriksel tepkisini ölçerek mekanik durumunu değerlendirir. Sargı geometrisi değiştiğinde kapasitans ve endüktans dağılımı değişir; bu, frekans tepkisinde karakteristik kaymalar olarak görünür. En değerli kullanım, sağlıklı durumda alınmış parmak iziyle karşılaştırmadır. Kısa devre sonrası veya nakliye sonrası sapmalar, sargı burkulması veya kelepçe gevşemesi açısından incelenmelidir. IEC 60076-18, ölçüm düzeni ve raporlama için ortak dil sağlar."
+ },
+ {
+  "id": "iec-60076-20",
+  "title": "IEC 60076-20 — Enerji verimliliği ve PEI",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-20"
+  ],
+  "tags": [
+   "verim",
+   "efficiency",
+   "pei",
+   "enerji",
+   "kayıp",
+   "ecodesign"
+  ],
+  "summary": "Transformatörlerde verim göstergesi (PEI) tanımı, kayıp ölçümü ve verim sınıfları için uluslararası çerçeve sunar.",
+  "points": [
+   "PEI (Peak Efficiency Index), anma gücü ve kayıplar üzerinden hesaplanan normalize verim göstergesidir.",
+   "Verim, boşta kayıp P0 ve yük kaybı Pk'nın toplamına bağlıdır; yüksek verim için her iki kayıp da düşürülmelidir.",
+   "AB mevzuatı (548/2014) ve EN 50588-1, IEC çerçevesiyle uyumlu ancak bağlayıcı sınır değerler içerir.",
+   "Amorf çekirdek, düşük kayıplı CRGO sac, optimize edilmiş akı yoğunluğu ve iletken kesiti verimi artırır.",
+   "Verim artışı genellikle ilk yatırım maliyetini artırır; toplam sahip olma maliyeti (TOC) ile değerlendirilmelidir.",
+   "Yük profili düşükse boşta kayıp, yüksekse yük kaybı daha belirleyicidir."
+  ],
+  "formulas": [
+   {
+    "label": "Verim (yük faktörü β)",
+    "expr": "η = (β·S·cosφ) / (β·S·cosφ + P0 + β²·Pk)"
+   },
+   {
+    "label": "PEI",
+    "expr": "PEI = 1 − 2·(P0 + Pk) / (Sr × 100)"
+   },
+   {
+    "label": "Maksimum verim yükü",
+    "expr": "βopt = √(P0 / Pk)"
+   }
+  ],
+  "body": "Verim, transformatörün ekonomik ve çevresel performansının temel göstergesidir. IEC 60076-20, kayıpların ölçümü ve verim göstergesi için ortak tanımlar verir; ulusal/AB düzenlemeleri bu çerçeveye dayanarak asgari verim sınırları koyar. Pratikte boşta kayıp yıl boyunca sürekli, yük kaybı ise yükün karesiyle değişir. Bu nedenle dağıtım transformatörlerinde boşta kayıp, sanayi ve sürekli yüksek yüklü tesislerde yük kaybı daha kritik olabilir. Seçim yaparken yalnızca etiket verimine değil, gerçek yük profiline göre yıllık enerji kaybına bakılmalıdır."
+ },
+ {
+  "id": "iec-60076-22",
+  "title": "IEC 60076-22 — Transformatör aksesuarları ve koruma cihazları",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-22-1",
+   "IEC 60076-22-2",
+   "IEC 60076-22-3",
+   "IEC 60076-22-4"
+  ],
+  "tags": [
+   "aksesuar",
+   "buchholz",
+   "prv",
+   "emniyet",
+   "vanalar",
+   "fittings",
+   "protection"
+  ],
+  "summary": "Buchholz rölesi, ani basınç rölesi, emniyet valfi, hava kurutucu, vantilatör ve ısı eşanjörü gibi aksesuarların gerekliliklerini kapsar.",
+  "points": [
+   "Buchholz rölesi: gaz birikmesi (alarm) ve ani yağ akışı (trip) olmak üzere iki kademeli koruma sağlar.",
+   "Ani basınç rölesi (sudden pressure), iç arıza kaynaklı basınç dalgasını hızlı algılar.",
+   "Emniyet valfi (PRV), aşırı basınçta yağı güvenli biçimde tahliye eder; tahliye kanalı yönlendirilmelidir.",
+   "Silikajel hava kurutucu, konservatördeki yağın nem almasını önler; renk değişimi bakım göstergesidir.",
+   "Soğutma fanları ve pompalar, kontrol kademeleriyle (ONAN/ONAF/ODAF) otomatik devreye alınır.",
+   "Sıcaklık göstergeleri (WTI/OTI) alarm, fan kontrolü ve trip kontakları sağlar; kalibrasyonu periyodik yapılmalıdır.",
+   "Aksesuar seçimi, transformatörün gücü, soğutma sınıfı ve işletme stratejisine göre yapılır."
+  ],
+  "formulas": [],
+  "body": "IEC 60076-22 serisi, transformatörün ikincil ama kritik bileşenlerini standartlaştırır. Buchholz rölesi, iç arızada oluşan gazı biriktirerek erken uyarı verir; ani yağ akışında ise trip sinyali üretir. Ani basınç rölesi ve emniyet valfi, hızlı basınç artışlarında tankı korur. Hava kurutucu, konservatör tipi transformatörlerde yağın nem almasını engeller; nem, yalıtım dayanımını düşüren en yaygın saha sorunlarından biridir. Soğutma fanları ve pompaların kontrolü, sıcaklık göstergeleriyle birlikte yüklenme kapasitesini belirler. Bu aksesuarların testleri, devreye alma ve bakım programının parçası olmalıdır."
+ },
+ {
+  "id": "iec-60137",
+  "title": "IEC 60137 — 1000 V üzeri alternatif akım burçları",
+  "category": "IEC",
+  "standards": [
+   "IEC 60137"
+  ],
+  "tags": [
+   "burç",
+   "bushing",
+   "geçit izolatörü",
+   "rip",
+   "oip",
+   "kirlilik",
+   "creepage"
+  ],
+  "summary": "Transformatör ve şalt ekipmanı burçlarının yalıtım, test, kirlilik ve montaj gerekliliklerini belirler.",
+  "points": [
+   "Ana tipler: OIP (yağ dolu kâğıt), RIP (reçine emdirilmiş kâğıt), RIS (reçine emdirilmiş sentetik), RIF (reçine bağlı).",
+   "Anma gerilimi, LI/SI dayanımı, akım ve kısa devre dayanımı burç seçiminin temel parametreleridir.",
+   "Kirlilik seviyesine göre kaçak yolu: hafif ~20 mm/kV, orta ~25 mm/kV, ağır ~31 mm/kV (IEC 60815 ile birlikte).",
+   "RIP burçlar kapasitif test tap'i ile tanjant delta ve kapasitans ölçümüne izin verir.",
+   "Burç arızaları, transformatör arızalarının önemli bir bölümünü oluşturur; periyodik tanjant delta izlemesi önerilir.",
+   "Montaj açısı, yağ seviyesi, topraklama flanşı ve test tap kapağı doğru uygulanmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Kaçak yolu",
+    "expr": "L = kaçak mesafesi (mm/kV) × Um (kV)"
+   }
+  ],
+  "body": "Burçlar, transformatör sargısını dış devreye bağlayan ve aynı zamanda tank ile toprak arasında yalıtım sağlayan kritik bileşenlerdir. IEC 60137, burçların dielektrik testleri, sıcaklık artışı, kısa devre dayanımı ve sızdırmazlık gerekliliklerini kapsar. RIP burçlar, test tap üzerinden kapasitans ve tanjant delta ölçümüne olanak verdiği için durum izlemede avantajlıdır. Kirlilik, nem ve UV, yüzey kaçak akımlarını artırarak flaşover riski yaratır; kaçak yolu seçimi ortam kirlilik sınıfına göre yapılmalıdır. Burç değişimi sonrası yağ numunesi ve dielektrik testler ihmal edilmemelidir."
+ },
+ {
+  "id": "iec-60214",
+  "title": "IEC 60214-1 — Yükte kademe değiştiriciler (OLTC)",
+  "category": "IEC",
+  "standards": [
+   "IEC 60214-1",
+   "IEC 60214-2"
+  ],
+  "tags": [
+   "oltc",
+   "kademe değiştirici",
+   "tap changer",
+   "gerilim kontrolü",
+   "vakum"
+  ],
+  "summary": "Yükte kademe değiştiricilerin tasarım, test ve uygulama gerekliliklerini tanımlar.",
+  "points": [
+   "OLTC, yük altında kademe değiştirerek sekonder gerilimi dar sınırlarda tutar.",
+   "Tipik kademe aralığı ±%8×%1,25 veya ±9 kademe; dağıtımda DETC (yüksüz) ±2×%2,5 yaygındır.",
+   "Direnç tipi ve reaktör tipi OLTC yaygın iki tasarımdır; vakum kesicili tipler ark kaynağını azaltır.",
+   "Geçiş dirençleri/ reaktörü, kademe geçişinde sirkülasyon akımını sınırlar.",
+   "Motor sürücü, limit anahtarları, kademe göstergesi ve uzaktan kontrol arayüzü birlikte değerlendirilir.",
+   "Bakım aralığı, işletme sayısına (kademe değiştirme sayısı) ve ark enerjisine göre belirlenir.",
+   "OLTC arızaları, transformatör arızalarının önemli bir nedenidir; yağ ve kontak kontrolü kritik bakım adımıdır."
+  ],
+  "formulas": [],
+  "body": "IEC 60214-1, yükte kademe değiştiricilerin elektriksel ve mekanik performansını, testlerini ve işaretlemesini düzenler. OLTC, şebeke gerilimindeki değişimlere karşı sekonder gerilimi sabit tutmak için kullanılır; her kademe geçişinde akım kesme ve geçiş direnci üzerinden yük aktarımı gerçekleşir. Vakum kesicili OLTC'lerde ark, yağdan izole edildiği için yağ bozulması azalır. Bakım planı, kademe değiştirme sayacına ve DGA/yağ testlerine dayandırılmalıdır. Saha arızalarında kademe geçiş dirençlerinin yanması, kontak aşınması ve motor/limit anahtarı sorunları sık görülür."
+ },
+ {
+  "id": "iec-60296",
+  "title": "IEC 60296 — Mineral yalıtım yağları",
+  "category": "IEC",
+  "standards": [
+   "IEC 60296"
+  ],
+  "tags": [
+   "yağ",
+   "mineral oil",
+   "yalıtım yağı",
+   "oil",
+   "viskozite",
+   "oksidasyon"
+  ],
+  "summary": "Transformatörlerde kullanılan mineral yalıtım yağlarının sınıflandırma, özellik ve test gerekliliklerini belirler.",
+  "points": [
+   "Mineral yağlar; viskozite, oksidasyon stabilitesi ve soğuk çalışma sıcaklığına göre sınıflandırılır.",
+   "Yeni yağda dielektrik dayanım, su içeriği, asitlik, arayüzey gerilimi ve tanjant delta sınırlıdır.",
+   "Oksidasyon stabilitesi, uzun ömür için inhibitörlü (I) veya inhibitörsüz (U) tip seçimini belirler.",
+   "Yağ, yalıtım (dielektrik) ve soğutma (termal) olmak üzere iki işlevi birlikte yerine getirir.",
+   "Nem, partikül ve oksidasyon ürünleri dielektrik dayanımı düşürür; yağ işleme (vakum, filtrasyon) kritik önemdedir.",
+   "Doğal ester ve silikon yağlar farklı standartlara tabidir (IEC 62770, IEC 60836 gibi)."
+  ],
+  "formulas": [],
+  "body": "IEC 60296, mineral yalıtım yağının kimyasal ve elektriksel özelliklerini tanımlar. Transformatör yağı yalnızca yalıtım ortamı değil, aynı zamanda ısı taşıyıcıdır. Oksidasyon stabilitesi, yağın servis ömrünü belirleyen en önemli kimyasal özelliktir; inhibitörlü yağlar oksidasyona karşı daha dayanıklıdır. Nem, yağın dielektrik dayanımını hızla düşürür ve kâğıt yalıtıma geçerek yaşlanmayı hızlandırır. Bu nedenle dolum öncesi vakum işlemi, sızdırmazlık ve hava kurutucu bakımı doğrudan güvenilirliği etkiler."
+ },
+ {
+  "id": "iec-60422",
+  "title": "IEC 60422 — Yalıtım yağının izlenmesi ve bakımı",
+  "category": "IEC",
+  "standards": [
+   "IEC 60422"
+  ],
+  "tags": [
+   "yağ bakımı",
+   "oil maintenance",
+   "numune",
+   "dielektrik",
+   "nem",
+   "tanjant",
+   "yaşlanma"
+  ],
+  "summary": "Servisteki mineral yağın durum değerlendirmesi, numune alma sıklığı, kabul sınırları ve işleme yöntemleri için kılavuz verir.",
+  "points": [
+   "Numune, transformatörün alt kısmından, temiz ve kuru kaplara, hava teması en aza indirilerek alınır.",
+   "İzlenen temel parametreler: dielektrik dayanım, su içeriği, asitlik, arayüzey gerilimi, tanjant delta, çözünmüş gazlar ve furanlar.",
+   "Yaşlanma göstergesi olarak kâğıt bozunması için furan (2-FAL) ve DP ölçümü kullanılır.",
+   "Sınır değerler gerilim sınıfına ve ekipman tipine göre değişir; IEC 60422 tabloları esas alınır.",
+   "Yağ işleme: vakumlu degazör, filtrasyon, nem alma; gerekirse fuller toprağı ile yenileme.",
+   "Periyodik izleme sıklığı, ekipmanın kritikliği ve önceki test sonuçlarına göre belirlenir."
+  ],
+  "formulas": [
+   {
+    "label": "Yağ sıcaklığına göre tanjant delta düzeltmesi",
+    "expr": "tanδ(90°C) ≈ tanδ(T) × k(T)"
+   }
+  ],
+  "body": "IEC 60422, servisteki transformatör yağının durumunu değerlendirmek için pratik bir çerçeve sunar. Yağın bozulması, nem ve oksidasyon ürünlerinin birikmesiyle başlar; dielektrik dayanım düşer, asitlik artar, arayüzey gerilimi azalır. Furan analizi, kâğıt yalıtımın yaşlanmasını dolaylı olarak gösterir; 2-FAL artışı, sargı ömrünün azaldığına işaret eder. Yağ işleme, nem ve gazları uzaklaştırsa da kâğıt yalıtımdaki yaşlanmayı geri döndürmez. Bu nedenle izleme, bakım ve gerektiğinde yenileme kararı birlikte değerlendirilmelidir."
+ },
+ {
+  "id": "iec-60599",
+  "title": "IEC 60599 — Çözünmüş gaz analizi (DGA) yorumu",
+  "category": "IEC",
+  "standards": [
+   "IEC 60599",
+   "IEC 60567"
+  ],
+  "tags": [
+   "dga",
+   "gaz analizi",
+   "duval",
+   "arıza",
+   "fault",
+   "hidrojen",
+   "asetilen",
+   "metan"
+  ],
+  "summary": "Yağdaki çözünmüş gazların ölçümü ve arıza tipi teşhisi için yöntem ve sınır değerleri verir.",
+  "points": [
+   "Ana gazlar: H2, CH4, C2H2, C2H4, C2H6, CO, CO2 ve bazen C3H6/C3H8.",
+   "Arıza tipleri: PD (kısmi deşarj), D1/D2 (düşük/yüksek enerjili deşarj), T1/T2/T3 (termal arıza, artan sıcaklık), DT (karışık).",
+   "C2H2 (asetilen) varlığı, yüksek enerjili arkların veya çok yüksek sıcaklıkların güçlü göstergesidir.",
+   "Duval üçgeni CH4, C2H4 ve C2H2 yüzdelerini kullanarak arıza bölgesini belirler.",
+   "Rogers oranları ve gaz artış hızı, tek ölçüm değerinin ötesinde trend analizi sağlar.",
+   "Numune alma, gaz kaybını önlemek için özel şırınga/kaplarla ve standart prosedüre uygun yapılmalıdır.",
+   "DGA sonucu tek başına karar vermek için yeterli değildir; yağ testleri, sıcaklık, yük profili ve FRA ile birlikte değerlendirilir."
+  ],
+  "formulas": [
+   {
+    "label": "Duval üçgeni yüzdeleri",
+    "expr": "%CH4 = CH4/(CH4+C2H4+C2H2)×100"
+   },
+   {
+    "label": "Gaz artış hızı",
+    "expr": "R = (C2 − C1) / Δt (ppm/gün)"
+   }
+  ],
+  "body": "IEC 60599, transformatör yağında çözünmüş gazların yorumlanmasında uluslararası referanstır. Her arıza tipi karakteristik gaz deseni üretir: kısmi deşarjlar hidrojen ve metan, termal arızalar etilen ve etan, yüksek enerjili arklar asetilen üretir. Tek bir gaz değeri yerine gaz oranları, toplam gaz miktarı ve zaman içindeki artış hızı birlikte değerlendirilmelidir. Asetilenin aniden yükselmesi, aktif arıza şüphesiyle acil müdahale gerektirebilir. DGA, erken teşhisin en güçlü araçlarından biridir ancak uzman yorumu ve bütünsel değerlendirme gerektirir."
+ },
+ {
+  "id": "iec-61869",
+  "title": "IEC 61869 — Ölçü transformatörleri (CT/VT)",
+  "category": "IEC",
+  "standards": [
+   "IEC 61869-1",
+   "IEC 61869-2",
+   "IEC 61869-3",
+   "IEC 61869-4",
+   "IEC 61869-5",
+   "IEC 61869-6"
+  ],
+  "tags": [
+   "ölçü trafosu",
+   "akım trafosu",
+   "gerilim trafosu",
+   "ct",
+   "vt",
+   "instrument transformer",
+   "doğruluk",
+   "alf"
+  ],
+  "summary": "Akım ve gerilim transformatörlerinin sınıflandırma, doğruluk sınıfları, yük (burden) ve koruma performansı gerekliliklerini kapsar.",
+  "points": [
+   "Akım trafosu (CT) ölçüm sınıfları: 0,1 / 0,2 / 0,5 / 1 / 3 / 5; koruma sınıfları 5P / 10P ve özel TP sınıfları.",
+   "CT doğruluğu, anma yükü (burden, VA) ve güç faktörüne bağlıdır; sınıf, belirli bir yük aralığında geçerlidir.",
+   "ALF (Accuracy Limit Factor), koruma sınıfında hatanın sınır içinde kaldığı kat sayısıdır; örn. 5P20.",
+   "Gerilim trafosu (VT) ölçüm sınıfları: 0,1 / 0,2 / 0,5 / 1 / 3; koruma sınıfları 3P / 6P.",
+   "VT için gerilim faktörü (1,2 sürekli / 1,9 kısa süreli) ve toprak arızası davranışı seçimde önemlidir.",
+   "Bileşik hata ve faz hatası, ölçüm doğruluğunun iki temel bileşenidir; sayaç uygulamalarında sınıf seçimi kritik.",
+   "CT sekonderi asla yük altında açık devre bırakılmamalıdır; yüksek gerilim ve manyetik doygunluk riski vardır."
+  ],
+  "formulas": [
+   {
+    "label": "CT sınıfı bileşik hata",
+    "expr": "5P → %5, 10P → %10 (ALF noktasında)"
+   },
+   {
+    "label": "CT burden",
+    "expr": "S = I² × (Rct + Rb + Rlead)"
+   }
+  ],
+  "body": "IEC 61869 serisi, ölçü transformatörlerini tek çatı altında toplar. Akım trafoları, primer akımı sekondere oranlı biçimde aktarır; ölçüm sınıfları düşük hata, koruma sınıfları ise yüksek arıza akımlarında doğru davranış için tanımlanır. CT doğruluğu; çekirdek malzemesi, kesiti, sekonder direnci ve bağlı yüke bağlıdır. Gerilim trafolarında ise oran hatası ve faz hatası, bağlı sayaç/röle yüküyle değişir. Koruma uygulamalarında doyma davranışı, remanens ve TP sınıfı gereksinimleri, sistemin seçicilik ve hız ihtiyacına göre belirlenmelidir."
+ },
+ {
+  "id": "iec-62271",
+  "title": "IEC 62271 — Yüksek gerilim şalt ekipmanı",
+  "category": "IEC",
+  "standards": [
+   "IEC 62271-1",
+   "IEC 62271-100",
+   "IEC 62271-102",
+   "IEC 62271-200",
+   "IEC 62271-202",
+   "IEC 62271-203"
+  ],
+  "tags": [
+   "şalt",
+   "kesici",
+   "ayırıcı",
+   "gis",
+   "hücre",
+   "switchgear",
+   "breaker",
+   "sf6"
+  ],
+  "summary": "Kesiciler, ayırıcılar, topraklama anahtarları, metal kaplı ve gaz yalıtımlı şalt sistemleri için ortak ve ürün bazlı gereklilikleri kapsar.",
+  "points": [
+   "IEC 62271-1 ortak kuralları, -100 devre kesicileri, -102 ayırıcı ve topraklama anahtarlarını kapsar.",
+   "IEC 62271-200 metal kaplı hücreler, -203 gaz yalıtımlı (GIS) sistemler için ürün standartlarıdır.",
+   "Anma gerilimi, anma akımı, kısa devre dayanımı ve iç ark sınıfı (IAC) temel seçim parametreleridir.",
+   "Devre kesici kesme kapasitesi, sistem kısa devre akımı ve DC bileşen zaman sabitiyle uyumlu olmalıdır.",
+   "Topraklama anahtarları, bakım sırasında güvenli topraklama için kısa devre dayanımına sahip olmalıdır.",
+   "SF6 gazı yalıtım ve ark söndürme performansı sağlar; sızdırmazlık ve gaz izleme kritik bakım konusudur.",
+   "Şalt ekipmanı ile transformatör arasındaki koordinasyon, yalıtım seviyeleri ve koruma ayarları birlikte yapılmalıdır."
+  ],
+  "formulas": [],
+  "body": "IEC 62271 serisi, transformatörün bağlandığı yüksek gerilim şalt sisteminin güvenli ve koordineli çalışmasını sağlar. Devre kesiciler arıza akımını keserken, ayırıcılar görünür ayrım ve bakım güvenliği sağlar. Metal kaplı hücrelerde iç ark sınıfı, personel güvenliği açısından belirleyicidir. GIS sistemleri kompakt alan çözümü sunar ancak gaz sızdırmazlığı ve bakım uzmanlığı gerektirir. Şalt kapasitesi seçilirken yalnızca simetrik kısa devre akımı değil, tepe akım ve DC bileşen de dikkate alınmalıdır."
+ },
+ {
+  "id": "iec-60071",
+  "title": "IEC 60071 — Yalıtım koordinasyonu",
+  "category": "IEC",
+  "standards": [
+   "IEC 60071-1",
+   "IEC 60071-2"
+  ],
+  "tags": [
+   "yalıtım koordinasyonu",
+   "insulation coordination",
+   "um",
+   "bil",
+   "si",
+   "açıklık",
+   "parafudr"
+  ],
+  "summary": "Sistem gerilim sınıfına göre yalıtım seviyeleri, koruma cihazları ve emniyet payları ile yalıtım koordinasyonu ilkelerini belirler.",
+  "points": [
+   "En yüksek sistem gerilimi Um, yalıtım seviyesi seçiminin temelidir.",
+   "Yalıtım seviyeleri LI (yıldırım), SI (anahtarlama) ve AC dayanım değerleriyle tanımlanır.",
+   "Parafudr (surge arrester) koruma seviyesi ile ekipman yalıtım seviyesi arasında emniyet payı bırakılmalıdır.",
+   "Hava açıklıkları, LI ve SI gerilimlerine göre standart tablolardan seçilir; kirlilik ve rakım düzeltmesi yapılır.",
+   "Transformatör tarafında LI/SI seviyeleri, bağlı olduğu sistemin yalıtım koordinasyonuyla uyumlu olmalıdır.",
+   "Kısa süreli aşırı gerilimler (TOV) ve geçici gerilimler, parafudr seçiminde ayrıca değerlendirilir."
+  ],
+  "formulas": [
+   {
+    "label": "Emniyet payı (tipik)",
+    "expr": "Uyalıtım ≥ 1,15–1,25 × U koruma seviyesi"
+   }
+  ],
+  "body": "IEC 60071, bir sistemdeki tüm ekipmanın yalıtım seviyelerinin birbiriyle ve koruma cihazlarıyla uyumlu seçilmesini sağlar. Yıldırım ve anahtarlama darbeleri, ekipmanın maruz kaldığı en yüksek gerilimleri oluşturur; parafudrlar bu gerilimleri sınırlar. Transformatörün LI/SI seviyesi, bağlı olduğu şebekenin Um sınıfına göre seçilir ve parafudr koruma seviyesiyle arasında yeterli emniyet payı bırakılmalıdır. Hava açıklıkları ve burç kaçak yolları, kirlilik ve rakım gibi çevresel faktörlerle birlikte değerlendirilir. Yalıtım koordinasyonu, transformatör şartnamesinin en kritik girdilerinden biridir."
+ },
+ {
+  "id": "iec-60060",
+  "title": "IEC 60060 — Yüksek gerilim deney teknikleri",
+  "category": "IEC",
+  "standards": [
+   "IEC 60060-1",
+   "IEC 60060-2"
+  ],
+  "tags": [
+   "deney",
+   "test",
+   "darbe",
+   "li",
+   "si",
+   "ac",
+   "yüksek gerilim",
+   "hv test"
+  ],
+  "summary": "Doğru akım, alternatif akım, yıldırım ve anahtarlama darbesi deneylerinin üretimi ve ölçümü için genel kuralları tanımlar.",
+  "points": [
+   "Yıldırım darbesi standart dalga biçimi 1,2/50 µs; anahtarlama darbesi 250/2500 µs'dir.",
+   "AC dayanım deneyi genellikle 1 dakika uygulanır; kısmi deşarj ölçümü ayrı bir deneydir (IEC 60270).",
+   "Ölçüm belirsizliği ve düzeltme faktörleri (hava yoğunluğu, nem) sonuçların geçerliliğini etkiler.",
+   "Deney gerilimi dalga biçimi, tepe değer ve kırpma süresi raporlanmalıdır.",
+   "Deney düzeneği, kapasitif yük ve topraklama, ölçüm doğruluğu için kritik önemdedir.",
+   "Transformatör deneyleri için IEC 60076-3 ile birlikte uygulanır."
+  ],
+  "formulas": [
+   {
+    "label": "Yıldırım darbesi",
+    "expr": "T1/T2 = 1,2/50 µs (sanal)"
+   },
+   {
+    "label": "Anahtarlama darbesi",
+    "expr": "T1/T2 = 250/2500 µs"
+   }
+  ],
+  "body": "IEC 60060-1, yüksek gerilim deneylerinin temelini oluşturur. Transformatörlerde uygulanan yıldırım ve anahtarlama darbeleri, yalıtımın gerçek zorlanmalara dayanımını doğrular. Deney dalga biçimi, tepe gerilim ve kırpma davranışı, yalıtım koordinasyonunda tanımlanan seviyelerle karşılaştırılır. Ölçüm belirsizliği ve çevresel düzeltmeler, özellikle sınır değerlerde belirleyici olabilir. Deney raporu; dalga biçimi, ölçüm düzeni ve sonuçların değerlendirmesini içermelidir."
+ },
+ {
+  "id": "iec-60270",
+  "title": "IEC 60270 — Kısmi deşarj ölçümü",
+  "category": "IEC",
+  "standards": [
+   "IEC 60270"
+  ],
+  "tags": [
+   "kısmi deşarj",
+   "pd",
+   "partial discharge",
+   "pikokulomb",
+   "tanjant"
+  ],
+  "summary": "Elektrik ekipmanlarında kısmi deşarj büyüklüklerinin ölçümü, kalibrasyonu ve değerlendirilmesi için temel standardı oluşturur.",
+  "points": [
+   "Kısmi deşarj, yalıtımdaki lokal boşluklarda oluşan küçük elektriksel boşalmalardır; büyüklüğü pikokulomb (pC) cinsinden ifade edilir.",
+   "Ölçüm öncesi kalibrasyon zorunludur; ölçüm devresinin kapasitansı ve topraklama düzeni sonucu etkiler.",
+   "Transformatörlerde PD deneyi, IEC 60076-3 ile birlikte uygulanır ve kabul sınırı gerilim sınıfına göre değişir.",
+   "Ortam gürültüsü, korona ve bağlantı noktaları yanlış pozitif sonuçlara yol açabilir; ekranlama önemlidir.",
+   "PD seviyesi zamanla artıyorsa yalıtımda ilerleyen bozunma riski vardır.",
+   "Online PD izleme, kritik transformatörlerde erken uyarı için kullanılır."
+  ],
+  "formulas": [
+   {
+    "label": "Görünür yük",
+    "expr": "q = ∫ i(t) dt (pC)"
+   }
+  ],
+  "body": "IEC 60270, kısmi deşarj ölçümünün ortak dilini tanımlar. Kısmi deşarjlar, yalıtım içindeki boşluk, delaminasyon veya kirletici kaynaklı lokal boşalmalardır ve zamanla yalıtımı bozar. Ölçümün güvenilirliği, kalibrasyon, ekranlama ve gürültü ayrımına bağlıdır. Transformatör kabulünde PD seviyesi, dielektrik deneylerle birlikte değerlendirilir. Saha izlemede PD, DGA ve sıcaklık trendleri birlikte yorumlanmalıdır."
+ },
+ {
+  "id": "iec-61378",
+  "title": "IEC 61378 — Dönüştürücü transformatörleri",
+  "category": "IEC",
+  "standards": [
+   "IEC 61378-1",
+   "IEC 61378-2",
+   "IEC 61378-3"
+  ],
+  "tags": [
+   "konverter",
+   "hvdc",
+   "sürücü",
+   "drive",
+   "harmonik",
+   "converter transformer"
+  ],
+  "summary": "Sanayi sürücüleri ve HVDC sistemlerinde kullanılan dönüştürücü transformatörlerinin özel gerekliliklerini tanımlar.",
+  "points": [
+   "Harmonik yük nedeniyle sargı ve çekirdek kayıpları artar; tasarım harmonik spektrumuna göre yapılır.",
+   "Gerilim ve akım harmonikleri, ek ısınma ve gürültüye yol açar; K-faktörü/derating uygulanır.",
+   "HVDC transformatörlerinde DC ön gerilim, polarite değişimleri ve özel dielektrik deneyler gerekir.",
+   "Kaçak akı ve yapısal parçalarda ısınma riski nedeniyle manyetik alan analizi kritik önemdedir.",
+   "Sürücü transformatörlerinde çoklu sekonder sargı ve faz kaydırma yaygın uygulamadır.",
+   "Test programı, harmonik yük ve özel darbe deneylerini içerecek şekilde genişletilir."
+  ],
+  "formulas": [
+   {
+    "label": "Harmonik kayıp artışı",
+    "expr": "Pk,toplam = Pk,1 × (1 + Σ(Ih/I1)²·h²)"
+   }
+  ],
+  "body": "IEC 61378, harmonik ve DC bileşen içeren uygulamalarda transformatör tasarımının klasik 50/60 Hz varsayımlarından ayrıldığını vurgular. Dönüştürücü akımlarındaki harmonikler, sargıda ek kayıp ve sıcak nokta artışı yaratır; bu nedenle anma gücü ve soğutma buna göre seçilmelidir. HVDC transformatörlerinde DC ön gerilim ve özel testler ek gereklilikler getirir. Harmonik analiz yapılmadan seçilen transformatör, beklenenden kısa ömür ve aşırı ısınma riski taşır."
+ },
+ {
+  "id": "iec-60076-16",
+  "title": "IEC 60076-16 — Rüzgâr türbini transformatörleri",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-16"
+  ],
+  "tags": [
+   "rüzgâr",
+   "wind",
+   "türbin",
+   "yenilenebilir",
+   "offshore",
+   "res"
+  ],
+  "summary": "Rüzgâr türbini uygulamalarındaki transformatörlerin özel çalışma koşulları ve gerekliliklerini tanımlar.",
+  "points": [
+   "Değişken yük, sık devreye girme/çıkma ve harmonikler tasarımda dikkate alınmalıdır.",
+   "Deniz üstü (offshore) uygulamalarda tuzlu atmosfer, nem ve erişim zorluğu bakım stratejisini şekillendirir.",
+   "Genellikle kuru tip veya özel yağlı tasarımlar; yangın güvenliği ve kompaktlık önemlidir.",
+   "Düşük gerilim tarafında yüksek akım ve kısa devre dayanımı kritik olabilir.",
+   "Şebeke kodları (LVRT, reaktif destek) transformatörün geçici davranışını etkiler.",
+   "Titreşim, eğim ve sıcaklık döngüleri mekanik tasarımda dikkate alınmalıdır."
+  ],
+  "formulas": [],
+  "body": "IEC 60076-16, rüzgâr türbini transformatörlerinin karşılaştığı özel koşulları ele alır. Bu transformatörler sürekli değişen yük, harmonik akımlar ve sık anahtarlama ile çalışır. Offshore uygulamalarda tuzlu nem, bakım erişimi ve korozyon öne çıkar. Transformatör seçimi ve tasarımı, türbinin şebeke kodu gereksinimleri ve koruma stratejisiyle birlikte değerlendirilmelidir."
+ },
+ {
+  "id": "iec-61936",
+  "title": "IEC 61936-1 — 1 kV üzeri elektrik tesisleri",
+  "category": "IEC",
+  "standards": [
+   "IEC 61936-1"
+  ],
+  "tags": [
+   "tesis",
+   "installation",
+   "trafo merkezi",
+   "açıklık",
+   "güvenlik",
+   "substation"
+  ],
+  "summary": "1 kV üzeri AC elektrik tesislerinin tasarım, güvenlik, topraklama ve işletme gerekliliklerini belirler.",
+  "points": [
+   "Transformatör odası/merkezi için havalandırma, yangın ayırımı ve yağ havuzu gereklilikleri tanımlanır.",
+   "Emniyet mesafeleri, gerilim sınıfına ve yalıtım seviyesine göre belirlenir.",
+   "Topraklama sistemi, dokunma ve adım gerilimi sınırlarını sağlayacak şekilde tasarlanır.",
+   "Bakım ve işletme için güvenli erişim, kilitleme ve uyarı işaretleri gerekir.",
+   "Havalandırma, transformatör kayıplarına ve ortam sıcaklığına göre boyutlandırılır.",
+   "Yangın algılama ve söndürme sistemleri, tesis riskine göre planlanır."
+  ],
+  "formulas": [],
+  "body": "IEC 61936-1, transformatör merkezlerinin güvenli tasarımı için çerçeve sunar. Transformatör kayıpları, kapalı hacimlerde ciddi ısı yükü oluşturur; havalandırma yetersizse sıcaklık artışı ve ömür kaybı kaçınılmazdır. Yağlı transformatörlerde yangın yükü ve yağ havuzu, bina ayırımı ve tahliye ile birlikte değerlendirilir. Topraklama, hem personel güvenliği hem de arıza akımı yolları için kritik önemdedir. Türkiye'de EKAT ve Topraklamalar Yönetmeliği bu çerçeveyi ulusal düzeyde tamamlar."
+ },
+ {
+  "id": "iec-60364",
+  "title": "IEC 60364 — Alçak gerilim tesisleri ve topraklama sistemleri",
+  "category": "IEC",
+  "standards": [
+   "IEC 60364"
+  ],
+  "tags": [
+   "alçak gerilim",
+   "lv",
+   "topraklama",
+   "tn",
+   "tt",
+   "it",
+   "earthing",
+   "kaçak akım"
+  ],
+  "summary": "Alçak gerilim tesislerinin tasarımı, koruma yöntemleri ve topraklama sistemleri (TN, TT, IT) için temel kuralları belirler.",
+  "points": [
+   "Topraklama sistemleri: TN-S, TN-C, TN-C-S, TT ve IT; sistem seçimi koruma ve işletme stratejisine bağlıdır.",
+   "Normal dokunma gerilimi sınırı genellikle 50 V AC'dir; ıslak ortamlarda daha düşük değerler uygulanır.",
+   "Kaçak akım koruma cihazları (RCD) ve otomatik kesme süreleri, kişi güvenliğinin temelidir.",
+   "Transformatör nötr noktası, sistem tipine göre doğrudan veya empedans üzerinden topraklanır.",
+   "Kablolama, gerilim düşümü ve kısa devre dayanımına göre boyutlandırılır.",
+   "Harmonik yükler nötr akımını artırabilir; nötr kesiti ve koruma seçimi buna göre yapılmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Gerilim düşümü (yaklaşık)",
+    "expr": "ΔU ≈ √3 × I × (R·cosφ + X·sinφ) (üç faz)"
+   }
+  ],
+  "body": "IEC 60364, transformatörün alçak gerilim tarafındaki tesisin güvenli tasarımını belirler. Topraklama sistemi (TN/TT/IT), arıza akımı yolunu ve koruma cihazlarının davranışını belirler. RCD'ler ve otomatik kesme, dolaylı dokunmaya karşı temel korumadır. Nötr topraklaması, transformatör bağlantı grubu ve sistem tipiyle uyumlu olmalıdır. Harmoniklerin yoğun olduğu tesislerde nötr akımı ve gerilim bozulması ayrıca değerlendirilmelidir."
+ },
+ {
+  "id": "iec-62305",
+  "title": "IEC 62305 — Yıldırımdan korunma",
+  "category": "IEC",
+  "standards": [
+   "IEC 62305-1",
+   "IEC 62305-2",
+   "IEC 62305-3",
+   "IEC 62305-4"
+  ],
+  "tags": [
+   "yıldırım",
+   "lightning",
+   "parafudr",
+   "surge",
+   "koruma",
+   "topraklama"
+  ],
+  "summary": "Yapı ve tesislerin yıldırımdan korunması için risk değerlendirmesi, dış ve iç koruma sistemlerini tanımlar.",
+  "points": [
+   "Risk değerlendirmesi (IEC 62305-2) koruma seviyesinin ve yatırımın temelini oluşturur.",
+   "Dış koruma: hava terminasyonu, iniş iletkenleri ve topraklama sistemi.",
+   "İç koruma: eşpotansiyel bağlama ve sürge koruma cihazları (SPD).",
+   "Transformatör merkezlerinde besleme ve haberleşme hatları için SPD koordinasyonu gerekir.",
+   "Topraklama direnci tek başına yeterli değildir; eşpotansiyel ve bağlantı düzeni birlikte değerlendirilir.",
+   "Koruma seviyesi (LPL) ve SPD tipi, beklenen yıldırım akımına göre seçilir."
+  ],
+  "formulas": [],
+  "body": "IEC 62305, yıldırım kaynaklı aşırı gerilimlerden korunma için bütünsel bir yaklaşım sunar. Transformatör merkezleri, hem doğrudan yıldırım hem de hat üzerinden gelen dalgalarla karşılaşabilir. Dış koruma sistemi yıldırımı yakalayıp toprağa iletirken, iç koruma eşpotansiyel bağlama ve SPD'lerle ekipmanı korur. Transformatör burçlarına gelen dalgalar, yalıtım koordinasyonu ve parafudr yerleşimiyle sınırlandırılmalıdır. Topraklama sistemi, yıldırım ve güç frekansı topraklaması birlikte düşünülerek tasarlanmalıdır."
+ },
+ {
+  "id": "ieee-c57-12-00",
+  "title": "IEEE C57.12.00 — Yağlı transformatörler için genel gereklilikler",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.12.00"
+  ],
+  "tags": [
+   "genel",
+   "general",
+   "anma",
+   "sıcaklık artışı",
+   "ieee",
+   "tolerans"
+  ],
+  "summary": "Dağıtım, güç ve regülatör transformatörlerinin anma değerleri, sıcaklık artışı, tolerans ve test gerekliliklerini tanımlar.",
+  "points": [
+   "Sıcaklık artışı sınıfları: 55 °C ve 65 °C ortalama sargı artışı (55/65 sınıfları), ortam referansı 30 °C ortalama / 40 °C maksimum.",
+   "Anma gücü, sıcaklık artışı ve soğutma sınıfı birlikte beyan edilir (örn. 65 °C rise, ONAN).",
+   "Gerilim oranı, empedans ve kayıplar için toleranslar IEC ile benzer ancak bazı değerlerde farklıdır.",
+   "Yüzey sıcaklığı, yüksek sıcaklık uygulamalarında ayrıca sınırlandırılır.",
+   "Testler C57.12.90 (yağlı) ve C57.12.91 (kuru tip) ile yapılır.",
+   "IEEE ve IEC arasında sıcaklık referansı, tolerans ve test terminolojisinde farklar vardır; proje şartnamesi hangisinin geçerli olduğunu açıkça belirtmelidir."
+  ],
+  "formulas": [],
+  "body": "IEEE C57.12.00, ABD ve IEEE etkisindeki projelerde transformatör anma ve test kurallarının temelidir. IEC ile en görünür fark, ortam sıcaklığı referansı ve bazı tolerans değerleridir. IEEE pratiğinde 55 °C ve 65 °C ortalama sargı sıcaklık artışı sınıfları kullanılır; 65 °C sınıfı daha yüksek yüklenme kapasitesi sağlar. Projede IEEE ve IEC referanslarının karıştırılması, test kabul kriterlerinde uyuşmazlığa yol açabilir. Şartname hangi standardı esas alıyorsa, testler ve toleranslar o standarda göre yorumlanmalıdır."
+ },
+ {
+  "id": "ieee-c57-12-90",
+  "title": "IEEE C57.12.90 — Yağlı transformatörlerin test kodu",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.12.90"
+  ],
+  "tags": [
+   "test",
+   "deney",
+   "rutin",
+   "tip",
+   "kayıp",
+   "oran",
+   "empedans",
+   "ieee"
+  ],
+  "summary": "Yağlı dağıtım ve güç transformatörlerinin elektriksel test yöntemlerini ayrıntılı olarak tanımlar.",
+  "points": [
+   "Direnç, oran, polarite/vektör grubu, empedans, yük kaybı ve boşta kayıp testleri temel rutin testlerdir.",
+   "Dielektrik testler; uygulanan gerilim, indüksiyon ve (gerektiğinde) darbeleri kapsar.",
+   "Kayıp ölçümlerinde sıcaklık düzeltmesi ve ölçüm belirsizliği raporlanmalıdır.",
+   "Ses seviyesi, sıcaklık artışı ve kısa devre testleri tip/özel testlerdir.",
+   "Test ekipmanı kalibrasyonu ve ölçüm devresi, sonuçların geçerliliği için kritiktir.",
+   "IEEE test raporu, IEC raporundan terminoloji ve referans sıcaklık açısından farklıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Yük kaybı sıcaklık düzeltmesi",
+    "expr": "Pk(75°C) = Pk(T) × (235 + 75)/(235 + T) (bakır)"
+   }
+  ],
+  "body": "IEEE C57.12.90, yağlı transformatörlerin test yöntemlerini ayrıntılı biçimde açıklar. Rutin testler üretim kalitesini doğrular; tip testleri tasarımın performansını kanıtlar. Kayıp ölçümleri, referans sıcaklığa düzeltilerek karşılaştırılabilir hale getirilir. Test raporunda ölçüm belirsizliği, kullanılan ekipman ve düzeltme faktörleri yer almalıdır. IEEE ve IEC test kodları arasında yöntem ve terminoloji farkları bulunduğundan, kabul kriterleri proje şartnamesine göre belirlenmelidir."
+ },
+ {
+  "id": "ieee-c57-12-70",
+  "title": "IEEE C57.12.70 — Terminal işaretleri ve bağlantı grupları",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.12.70"
+  ],
+  "tags": [
+   "vektör grubu",
+   "bağlantı",
+   "terminal",
+   "polarite",
+   "vector group",
+   "dyn11",
+   "ynyn0"
+  ],
+  "summary": "Transformatör terminallerinin işaretlenmesi, polarite ve bağlantı grubu gösterimini standartlaştırır.",
+  "points": [
+   "Büyük harfler yüksek gerilim, küçük harfler alçak gerilim sargılarını gösterir (H/X veya A/B/C).",
+   "Yıldız (Y), delta (D) ve zigzag (Z) bağlantıları ile nötr (N) gösterimi tanımlıdır.",
+   "Saat gösterimi, alçak gerilim vektörünün yüksek gerilime göre faz kaymasını ifade eder.",
+   "Dyn11: yüksek gerilim delta, alçak gerilim yıldız-topraklı ve LG gerilimi 30° geride.",
+   "Paralel bağlamada vektör grubu ve polarite uyumu zorunludur.",
+   "İşaretleme, koruma rölelerinin faz referansı ve ölçüm bağlantıları için de kritiktir."
+  ],
+  "formulas": [
+   {
+    "label": "Saat gösterimi",
+    "expr": "saat × 30° = LG faz kayması"
+   }
+  ],
+  "body": "IEEE C57.12.70, transformatör bağlantı gruplarının ortak dilini tanımlar. Vektör grubu, paralel çalışma ve koruma koordinasyonu için belirleyicidir. Dyn11'de alçak gerilim vektörü, yüksek gerilimden 30° geridedir; bu, dağıtım şebekelerinde yaygın bir seçimdir. Polarite ve terminal işaretleri yanlış yorumlanırsa, paralel bağlamada büyük sirkülasyon akımları oluşabilir. Devreye alma öncesi vektör grubu ölçümü ve faz sırası kontrolü yapılmalıdır."
+ },
+ {
+  "id": "ieee-c57-91",
+  "title": "IEEE C57.91 — Yağlı transformatörlerde yüklenme kılavuzu",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.91"
+  ],
+  "tags": [
+   "yüklenme",
+   "loading",
+   "ömür",
+   "sıcak nokta",
+   "aşırı yük",
+   "ieee"
+  ],
+  "summary": "Yağlı transformatörlerde normal ve acil yüklenme, sıcak nokta sıcaklığı ve izolasyon ömrü ilişkisini modeller.",
+  "points": [
+   "Sıcak nokta sıcaklığı ve yalıtım yaşlanması arasındaki ilişki Arrhenius yaklaşımıyla modellenir.",
+   "Acil yüklenme, ön yük, ortam sıcaklığı ve soğutma koşullarına göre sınırlandırılır.",
+   "Soğutma sınıfı (ONAN/ONAF/OFAF) yüklenme eğrilerini doğrudan değiştirir.",
+   "Sıcak nokta ve üst yağ sıcaklığı için alarm/trip seviyeleri belirlenmelidir.",
+   "Harmonik yük ve düşük güç faktörü ek ısınma yaratır; yüklenme hesabında dikkate alınmalıdır.",
+   "Uzun süreli aşırı yük, kâğıt yalıtımın mekanik dayanımını azaltır."
+  ],
+  "formulas": [
+   {
+    "label": "Yaşlanma hızı",
+    "expr": "V = 2^((θhs − 110)/6) (IEEE referansına göre)"
+   }
+  ],
+  "body": "IEEE C57.91, yüklenme kararlarında termal model ve izolasyon ömrü ilişkisini kullanır. IEC 60076-7 ile amaç benzer olsa da referans sıcaklıklar ve denklemler farklıdır. Pratikte acil yüklenme kararı verirken transformatörün ön yükü, ortam sıcaklığı, soğutma arızası ve yağ test sonuçları birlikte değerlendirilir. Sıcak nokta hesabı, WTI kalibrasyonu ve gerçek yük profili olmadan yapılan tahminler yanıltıcı olabilir. Kritik transformatörlerde online sıcak nokta izleme önerilir."
+ },
+ {
+  "id": "ieee-c57-104",
+  "title": "IEEE C57.104 — DGA yorumlama kılavuzu",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.104"
+  ],
+  "tags": [
+   "dga",
+   "gaz analizi",
+   "duval",
+   "arıza",
+   "ieee",
+   "trend"
+  ],
+  "summary": "Yağdaki çözünmüş gazların değerlendirilmesi için durum sınıfları, gaz sınırları ve trend analizi yaklaşımı sunar.",
+  "points": [
+   "Gaz konsantrasyonlarına göre durum sınıflandırması (normal, dikkat, uyarı, kritik) yapılır.",
+   "Tek eşik değeri yerine gaz artış hızı ve trend belirleyicidir.",
+   "Duval üçgeni ve oran yöntemleri arıza tipini sınıflandırmada kullanılır.",
+   "Numune alma kalitesi ve ölçüm belirsizliği yorumu doğrudan etkiler.",
+   "Asetilen artışı, aktif ark veya yüksek sıcaklık arızası için güçlü uyarıdır.",
+   "Sonuçlar, yağ testleri ve elektriksel testlerle birlikte değerlendirilmelidir."
+  ],
+  "formulas": [
+   {
+    "label": "Gaz artış hızı",
+    "expr": "ppm/gün = ΔC / Δt"
+   }
+  ],
+  "body": "IEEE C57.104, DGA sonuçlarının sınıflandırılması ve trend takibi için pratik bir çerçeve sunar. IEC 60599 ile temel yaklaşım benzerdir; sınıflandırma eşikleri ve terminolojide farklar bulunur. En değerli yaklaşım, gazların zaman içindeki değişimini izlemektir; sabit ve düşük seviyeli gazlar her zaman arıza anlamına gelmez. Ani asetilen veya hidrojen artışı, acil inceleme gerektiren durumların başında gelir. DGA, diğer testlerle birlikte yorumlandığında erken teşhis gücü yüksektir."
+ },
+ {
+  "id": "ieee-c57-106",
+  "title": "IEEE C57.106 — Yalıtım yağının kabulü ve bakımı",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.106"
+  ],
+  "tags": [
+   "yağ",
+   "oil",
+   "kabul",
+   "bakım",
+   "nem",
+   "asitlik",
+   "dielektrik"
+  ],
+  "summary": "Mineral yalıtım yağının yeni ürün kabulü, servis sırasında izlenmesi ve işlenmesi için kılavuz sağlar.",
+  "points": [
+   "Yeni yağ kabulünde dielektrik dayanım, su, asitlik, tanjant delta ve arayüzey gerilimi kontrol edilir.",
+   "Servis yağında periyodik testler, ekipmanın gerilim sınıfı ve kritikliğine göre planlanır.",
+   "Nem ve partikül, dielektrik dayanımı düşüren en yaygın etkenlerdir.",
+   "Asitlik artışı, oksidasyon ve yaşlanmanın göstergesidir.",
+   "Yağ işleme (vakum, filtrasyon) ve gerektiğinde yağ değişimi kararı test sonuçlarına dayanmalıdır.",
+   "Doğal ester yağlar için ayrı standartlar (IEEE C57.147) geçerlidir."
+  ],
+  "formulas": [],
+  "body": "IEEE C57.106, transformatör yağının kabul ve bakım süreçlerini tanımlar. Yağın dielektrik ve termal işlevi birlikte düşünülmelidir. Nem, yağın delinme gerilimini düşürür ve kâğıt yalıtıma geçerek yaşlanmayı hızlandırır. Asitlik ve tanjant delta artışı, oksidasyonun ilerlediğini gösterir. Test sonuçları ekipmanın kritikliğine göre yorumlanmalı; yağ işleme veya değişim kararı acele değil, trende dayalı verilmelidir."
+ },
+ {
+  "id": "ieee-c57-109",
+  "title": "IEEE C57.109 — Kısa devre akımı süresi kılavuzu",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.109"
+  ],
+  "tags": [
+   "kısa devre",
+   "through fault",
+   "süre",
+   "koruma",
+   "dayanım",
+   "ieee"
+  ],
+  "summary": "Transformatörlerin harici arıza akımına dayanabileceği süreleri, güç ve empedansa göre kategoriler halinde verir.",
+  "points": [
+   "Kategoriler, transformatör gücü ve empedansa göre tanımlanır (I–IV).",
+   "Eğriler, sargı hasarı olmadan izin verilen arıza süresini gösterir.",
+   "Koruma koordinasyonu, bu sürelerin altında kalacak şekilde ayarlanmalıdır.",
+   "Tekrarlanan arızalar, izin verilen süreler içinde bile birikimli hasar yapabilir.",
+   "Kısa devre akımı, empedansla ters orantılıdır; düşük uk daha yüksek zorlanma demektir.",
+   "FRA ve DGA, arıza sonrası durum değerlendirmesinde kullanılır."
+  ],
+  "formulas": [
+   {
+    "label": "Arıza akımı",
+    "expr": "Isc = S / (√3 × U × uk)"
+   }
+  ],
+  "body": "IEEE C57.109, transformatörün harici kısa devreye dayanma süresini pratik eğrilerle verir. Koruma röleleri, bu sürelerden daha hızlı açacak şekilde koordine edilmelidir. Kısa devre dayanımı yalnızca termik değil, mekanik bir olaydır; sargı deformasyonu zamanla birikebilir. Arıza sonrası transformatör hemen devreye alınmamalı; DGA, direnç, oran ve FRA testleri yapılmalıdır. Empedans seçimi, kısa devre akımı ve gerilim düşümü arasındaki dengeyi yansıtır."
+ },
+ {
+  "id": "ieee-c57-110",
+  "title": "IEEE C57.110 — Harmonik yüklerde derating (K-faktörü)",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.110"
+  ],
+  "tags": [
+   "harmonik",
+   "k-factor",
+   "derating",
+   "harmonic",
+   "nonlinear",
+   "ısınma"
+  ],
+  "summary": "Doğrusal olmayan yüklerde transformatörün harmonik kayıpları nedeniyle nasıl derate edileceğini açıklar.",
+  "points": [
+   "Harmonik akımlar, sargıda ve yapısal parçalarda ek kayıp yaratır; sıcak nokta yükselir.",
+   "K-faktörü, yükün harmonik içeriğini tanımlar: K-4, K-9, K-13, K-20, K-30.",
+   "K-faktörlü transformatörler, harmonik kayıplarına dayanacak şekilde tasarlanır.",
+   "Derating hesabı, harmonik spektrumunun genliğine ve frekansına dayanır.",
+   "Nötr akımı, üçüncü harmonik ve katlarında artabilir; nötr boyutlandırması kritik.",
+   "K-faktörü yüksek cihazlar, UPS, sürücü, LED ve bilgi teknolojisi yüklerinde yaygındır."
+  ],
+  "formulas": [
+   {
+    "label": "K-faktörü",
+    "expr": "K = Σ(Ih² × h²) / Σ(Ih²)"
+   },
+   {
+    "label": "Harmonik kayıp artışı",
+    "expr": "Pk,h = Pk,1 × (1 + Σ(h² × (Ih/I1)²))"
+   }
+  ],
+  "body": "IEEE C57.110, harmonik yüklerin transformatör üzerindeki etkisini nicelendirir. Harmonik akımlar, cilt etkisi ve kaçak akı kayıplarını artırarak sıcak noktayı yükseltir. K-faktörü, yükün harmonik içeriğini tek sayıyla ifade eder ve transformatör seçiminde kullanılır. Harmonik yoğun tesislerde standart bir transformatör, anma gücünde çalıştırılsa bile aşırı ısınabilir. Doğru yaklaşım, harmonik analiz yapıp K-faktörlü veya derate edilmiş transformatör seçmektir."
+ },
+ {
+  "id": "ieee-c57-120",
+  "title": "IEEE C57.120 — Kayıp değerlendirme ve TOC",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.120"
+  ],
+  "tags": [
+   "kayıp",
+   "loss evaluation",
+   "toc",
+   "ekonomi",
+   "verim",
+   "capitalization"
+  ],
+  "summary": "Transformatör kayıplarının parasal değerlendirmesi ve toplam sahip olma maliyeti (TOC) yöntemini açıklar.",
+  "points": [
+   "Boşta kayıp (P0), ömrü boyunca sürekli enerji tüketir; yük kaybı (Pk) yükün karesiyle değişir.",
+   "Kayıp kapitalizasyon katsayıları (A ve B), enerji fiyatı ve yük profiline göre hesaplanır.",
+   "TOC = satın alma fiyatı + A×P0 + B×Pk.",
+   "Düşük kayıplı transformatör daha pahalı olabilir ancak işletme maliyetiyle telafi eder.",
+   "Yeniden satış veya ömür sonu maliyetleri de değerlendirmeye eklenebilir.",
+   "Doğru yük profili olmadan yapılan kapitalizasyon yanıltıcı olur."
+  ],
+  "formulas": [
+   {
+    "label": "TOC",
+    "expr": "TOC = Fiyat + A·P0 + B·Pk"
+   },
+   {
+    "label": "Yıllık kayıp enerjisi",
+    "expr": "W = 8760·P0 + Σ(Pk·β²·t)"
+   }
+  ],
+  "body": "IEEE C57.120, kayıpların ekonomik olarak nasıl değerlendirileceğini gösterir. Transformatör satın alırken yalnızca etiket fiyatına bakmak, işletme ömrü boyunca ödenen enerji kayıplarını gözden kaçırır. Boşta kayıp sürekli olduğu için yüksek A katsayısı, yük kaybı ise yük profiline bağlı B katsayısı ile değerlendirilir. TOC yöntemi, farklı teklifleri karşılaştırmanın en sağlıklı yoludur. Enerji fiyatları ve yük profili değiştikçe kapitalizasyon katsayıları güncellenmelidir."
+ },
+ {
+  "id": "ieee-c57-131",
+  "title": "IEEE C57.131 — Kademe değiştiriciler",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.131"
+  ],
+  "tags": [
+   "oltc",
+   "tap changer",
+   "kademe",
+   "detc",
+   "ieee"
+  ],
+  "summary": "Yükte ve yüksüz kademe değiştiricilerin performans, test ve uygulama gerekliliklerini tanımlar.",
+  "points": [
+   "Yüksüz kademe değiştirici (DETC) yalnızca enerjisiz durumda kullanılır; genellikle ±2×%2,5.",
+   "Yükte kademe değiştirici (OLTC), gerilim regülasyonu için sürekli kademe değiştirir.",
+   "Kademe sayısı, adım gerilimi ve anma akımı seçimin temel parametreleridir.",
+   "Geçiş direnci/reaktörü, kademe geçişinde sirkülasyon akımını sınırlar.",
+   "Testler; dielektrik, sıcaklık artışı, mekanik ömür ve kademe geçiş performansını kapsar.",
+   "Bakım, kademe sayacı ve yağ/kontak durumuna göre planlanır."
+  ],
+  "formulas": [],
+  "body": "IEEE C57.131, kademe değiştiricilerin güvenilirliği ve testleri için referanstır. OLTC, transformatörün en hareketli ve arıza riski yüksek bileşenlerinden biridir. Kademe geçişi sırasında akımın kesilmesi ve geçiş direnci üzerinden aktarılması, kontak aşınmasını belirler. Bakım aralığı, işletme sayısına ve ark enerjisine göre belirlenmelidir. Kademe değiştirici kaynaklı arızalar, DGA'da özel gaz desenleri ve mekanik gürültü ile kendini gösterebilir."
+ },
+ {
+  "id": "ieee-c57-152",
+  "title": "IEEE C57.152 — Sahada test ve teşhis kılavuzu",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.152"
+  ],
+  "tags": [
+   "saha testi",
+   "field testing",
+   "devreye alma",
+   "commissioning",
+   "bakım",
+   "teşhis"
+  ],
+  "summary": "Transformatörlerin sahada test edilmesi, devreye alma ve periyodik değerlendirme yöntemlerini kapsar.",
+  "points": [
+   "Saha testleri: yalıtım direnci, sargı direnci, oran, vektör grubu, kapasitans/tanjant delta, FRA ve DGA.",
+   "Devreye alma öncesi temel testler, nakliye ve montaj kaynaklı sorunları yakalar.",
+   "Test sonuçları önceki ölçümlerle veya fabrika değerleriyle karşılaştırılmalıdır.",
+   "Sıcaklık, nem ve topraklama koşulları saha ölçümlerini etkiler.",
+   "Periyodik testler, arıza eğilimlerini ve yaşlanmayı izlemek için planlanır.",
+   "Kritik transformatörlerde online izleme (DGA, PD, sıcaklık) saha testlerini tamamlar."
+  ],
+  "formulas": [],
+  "body": "IEEE C57.152, sahada yapılan testlerin seçimi, uygulanması ve yorumlanması için kapsamlı bir kılavuzdur. Fabrika testleri üretim kalitesini doğrular; saha testleri ise nakliye, montaj ve işletme koşullarının etkisini ortaya koyar. FRA için referans ölçümün devreye almadan önce alınması özellikle önemlidir. Test sonuçları tek başına değil, trend ve diğer testlerle birlikte değerlendirilmelidir. Doğru topraklama ve ölçüm düzeni, saha ölçümlerinin güvenilirliğinin ön koşuludur."
+ },
+ {
+  "id": "ieee-c57-143",
+  "title": "IEEE C57.143 — Transformatör izleme sistemleri",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.143"
+  ],
+  "tags": [
+   "izleme",
+   "monitoring",
+   "online",
+   "dga",
+   "sensör",
+   "durum izleme"
+  ],
+  "summary": "Transformatörlerde çevrimiçi izleme sistemlerinin uygulanması, sensör seçimi ve veri değerlendirmesi için kılavuz verir.",
+  "points": [
+   "İzleme parametreleri: yük, sıcaklık, DGA, nem, kısmi deşarj, burç tanjant delta ve kademe konumu.",
+   "Sensör seçimi, ölçüm belirsizliği ve bakım ihtiyacı birlikte değerlendirilmelidir.",
+   "Alarm stratejisi, eşik değerleri ve trend analizine dayanmalıdır.",
+   "Veri kalitesi ve siber güvenlik, izleme sisteminin güvenilirliğini etkiler.",
+   "İzleme, periyodik testlerin yerini almaz; tamamlayıcıdır.",
+   "Kritik transformatörlerde erken uyarı, işletme riskini ve kesinti süresini azaltır."
+  ],
+  "formulas": [],
+  "body": "IEEE C57.143, transformatör durum izlemenin sistematik yaklaşımını sunar. Online DGA ve kısmi deşarj izleme, arıza gelişimini erken yakalayabilir; ancak sensörlerin doğruluğu ve alarm eşikleri iyi kurgulanmalıdır. Sıcaklık ve yük verisi, yüklenme kararları için doğrudan kullanılabilir. İzleme sistemi, periyodik test ve bakım programının yerine geçmez, onu destekler. Veri bolluğu, doğru yorumlama olmadan fayda sağlamaz."
+ },
+ {
+  "id": "ieee-c57-147",
+  "title": "IEEE C57.147 — Doğal ester yalıtım sıvıları",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.147"
+  ],
+  "tags": [
+   "ester",
+   "doğal ester",
+   "natural ester",
+   "sıvı",
+   "yangın",
+   "çevre"
+  ],
+  "summary": "Doğal ester bazlı yalıtım sıvılarının kabulü, bakımı ve uygulama özelliklerini tanımlar.",
+  "points": [
+   "Doğal esterler yenilenebilir kaynaklıdır ve yüksek yangın noktasına sahiptir (>300 °C).",
+   "Dielektrik özellikleri mineral yağa benzer; viskozite ve oksidasyon davranışı farklıdır.",
+   "Yüksek nem toleransı ve kâğıt yaşlanmasını yavaşlatma etkisi avantaj sağlar.",
+   "Oksidasyon stabilitesi ve düşük sıcaklık akışkanlığı tasarımda dikkate alınmalıdır.",
+   "Sızdırmazlık malzemeleri ve yağ işleme yöntemleri ester uyumlu olmalıdır.",
+   "Yangın riski yüksek iç mekân ve çevre hassasiyeti olan sahalarda tercih edilir."
+  ],
+  "formulas": [],
+  "body": "IEEE C57.147, doğal ester sıvılarının transformatörlerde kullanımını düzenler. Bu sıvılar, yüksek yangın noktası ve biyolojik çözünürlük avantajı sunar; iç mekân ve çevresel riskin önemli olduğu uygulamalarda tercih edilir. Viskozite ve oksidasyon davranışı mineral yağdan farklı olduğu için soğutma ve bakım stratejisi buna göre uyarlanmalıdır. Esterlerin kâğıt yaşlanmasını yavaşlatıcı etkisi, ömür açısından avantaj sağlayabilir. Dönüşüm yapılacaksa contalar, boya ve yağ işleme ekipmanı uyumluluğu kontrol edilmelidir."
+ },
+ {
+  "id": "ieee-c57-116",
+  "title": "IEEE C57.116 — Generatör step-up transformatörleri",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.116"
+  ],
+  "tags": [
+   "gsu",
+   "generatör",
+   "step-up",
+   "santral",
+   "power plant"
+  ],
+  "summary": "Generatör çıkışını şebekeye bağlayan step-up transformatörlerinin uygulama ve koruma özelliklerini ele alır.",
+  "points": [
+   "Genellikle YNd11 bağlantı grubu ve yüksek empedans (uk %14–18) kullanılır.",
+   "Generatör arıza akımları ve şebeke kısa devre katkısı birlikte değerlendirilir.",
+   "Yüksek gerilim tarafında OLTC, şebeke gerilim değişimlerine uyum sağlar.",
+   "Soğutma genellikle ONAF/OFAF/ODAF kademeleriyle yapılır.",
+   "Koruma: diferansiyel, REF, aşırı akım, toprak arızası ve Buchholz.",
+   "DC bileşen ve harmonikler, generatör kaynaklı dalga biçimleriyle birlikte düşünülmelidir."
+  ],
+  "formulas": [],
+  "body": "IEEE C57.116, santral uygulamalarında generatör ile şebeke arasındaki kritik bağlantıyı ele alır. GSU transformatörleri yüksek güç, yüksek gerilim ve sürekli yük altında çalışır. Empedans seçimi, generatörün kısa devre dayanımı ile şebeke kesici kapasitesi arasındaki dengeyi yansıtır. Koruma koordinasyonu, generatör ve şebeke arıza seviyeleri birlikte düşünülerek yapılmalıdır. Devreye alma ve periyodik testlerde DGA, FRA ve burç ölçümleri öne çıkar."
+ },
+ {
+  "id": "ieee-c57-135",
+  "title": "IEEE C57.135 — Faz kaydırıcı transformatörler",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.135",
+   "IEC/IEEE 60076-57-129"
+  ],
+  "tags": [
+   "faz kaydırıcı",
+   "phase shifting",
+   "pst",
+   "güç akışı",
+   "faz açısı"
+  ],
+  "summary": "Faz kaydırıcı transformatörlerin (PST) tasarım, uygulama ve test gerekliliklerini tanımlar.",
+  "points": [
+   "PST, gerilim genliğini değil faz açısını değiştirerek aktif güç akışını kontrol eder.",
+   "Simetrik ve asimetrik tasarımlar; seri ve uyarma sargıları kullanılır.",
+   "Faz açısı aralığı tipik olarak ±10°–±40° mertebesindedir.",
+   "Şebeke güç akışı, hat yüklemesi ve paralel hat paylaşımı için kullanılır.",
+   "Koruma ve kontrol, açı değişiminin sistem kararlılığına etkisini dikkate almalıdır.",
+   "Testler, özel bağlantı ve faz açısı doğrulamasını içerir."
+  ],
+  "formulas": [
+   {
+    "label": "Aktif güç akışı",
+    "expr": "P ≈ (U1·U2/X)·sinδ"
+   }
+  ],
+  "body": "IEEE C57.135 (ve IEC/IEEE 60076-57-129), faz kaydırıcı transformatörlerin ortak gerekliliklerini tanımlar. PST'ler, hat empedansı üzerinden faz açısını değiştirerek aktif güç akışını yönlendirir. Şebeke tıkanıklığı yönetimi, yenilenebilir entegrasyonu ve hat yüklemesinin dengelenmesi gibi uygulamalarda kullanılır. Tasarım ve koruma, açı değişiminin sistem kararlılığına etkisiyle birlikte değerlendirilmelidir. Test ve devreye alma, özel bağlantı düzeni ve faz açısı doğrulaması gerektirir."
+ },
+ {
+  "id": "ieee-c57-154",
+  "title": "IEEE C57.154 — Yüksek sıcaklık yalıtımlı transformatörler",
+  "category": "IEEE",
+  "standards": [
+   "IEEE C57.154"
+  ],
+  "tags": [
+   "yüksek sıcaklık",
+   "high temperature",
+   "yalıtım",
+   "ömür",
+   "loading"
+  ],
+  "summary": "Yüksek sıcaklık yalıtım malzemeleri kullanılan transformatörlerin tasarım, sıcaklık ve yüklenme kurallarını tanımlar.",
+  "points": [
+   "Yüksek sıcaklık malzemeleri, daha yüksek sıcak nokta sıcaklıklarında çalışmaya izin verir.",
+   "Sıcaklık sınıfı ve malzeme uyumluluğu, ömür beklentisini belirler.",
+   "Yangın ve duman davranışı, uygulama ortamına göre değerlendirilir.",
+   "Yüklenme eğrileri, kullanılan yalıtım sistemine özgüdür; standart yağlı transformatör eğrileri doğrudan uygulanamaz.",
+   "Testler, malzeme uyumluluğu ve termal dayanımı kapsar.",
+   "Uygulama alanları: özel sanayi, ulaşım ve kompakt tesisler."
+  ],
+  "formulas": [],
+  "body": "IEEE C57.154, yüksek sıcaklık yalıtım sistemlerinin transformatör tasarımına etkisini ele alır. Bu malzemeler daha yüksek sıcaklıklarda çalışmaya izin vererek güç yoğunluğunu artırabilir. Ancak ömür ve güvenlik değerlendirmesi, malzeme sistemine özgü testlere dayanmalıdır. Standart yüklenme eğrileri bu transformatörler için geçerli değildir. Uygulama öncesi üretici verileri ve bağımsız test sonuçları incelenmelidir."
+ },
+ {
+  "id": "eu-548-2014",
+  "title": "AB 548/2014 — Transformatörlerde ekotasarım ve verim kademeleri",
+  "category": "EN",
+  "standards": [
+   "EU 548/2014",
+   "EU 2019/1783"
+  ],
+  "tags": [
+   "ab",
+   "eu",
+   "ekotasarım",
+   "ecodesign",
+   "tier 1",
+   "tier 2",
+   "verim",
+   "kayıp",
+   "yönetmelik"
+  ],
+  "summary": "AB pazarında satılan küçük, orta ve büyük güç transformatörleri için asgari verim gereklerini iki kademede (Tier 1 / Tier 2) belirleyen yönetmelik.",
+  "points": [
+   "Tier 1: 1 Temmuz 2015'ten itibaren; Tier 2: 1 Temmuz 2021'den itibaren yürürlükte.",
+   "Kapsam: 50 Hz şebekelerde kullanılan, 1 kVA ve üzeri güçte küçük/orta/büyük güç transformatörleri.",
+   "Sınırlar boşta kayıp (P0) ve yük kaybı (Pk) üzerinden tanımlanır; verim göstergesi PEI ile ifade edilir.",
+   "Muafiyetler: ölçü transformatörleri, başlatma, kaynak, test, çekim/raylı sistem ve benzeri özel uygulamalar.",
+   "Yönetmelik 2019/1783 ile değiştirilmiştir; güncel konsolide metin esas alınmalıdır.",
+   "Uygunluk beyanı ve CE işaretlemesi, üretici/ithalatçı sorumluluğundadır.",
+   "Türkiye, AB mevzuatına uyum kapsamında benzer verim gereklerini uygular; TSE/EPDK düzenlemeleri kontrol edilmelidir."
+  ],
+  "formulas": [
+   {
+    "label": "Verim göstergesi",
+    "expr": "PEI = 1 − 2·(P0 + Pk) / (Sr × 100)"
+   },
+   {
+    "label": "Enerji kaybı (yıllık)",
+    "expr": "W = 8760·P0 + Σ(Pk·β²·t)"
+   }
+  ],
+  "body": "AB 548/2014, transformatör pazarında enerji verimliliğini artırmak için asgari kayıp gerekleri koyar. Tier 1 ve Tier 2 kademeleri, boşta ve yük kaybı sınırlarını ürün tipine göre belirler. Tier 2, özellikle dağıtım transformatörlerinde daha düşük kayıplar zorunlu kılar; bu da daha büyük çekirdek/iletken kesiti veya amorf çekirdek kullanımını gündeme getirir. Yönetmelik kapsamı, muafiyetler ve sınır değerler ürünün gücü, gerilim sınıfı ve tipine göre değişir. Uygunluk için teknik dosya, test raporları ve beyan gereklidir. Türkiye'de AB uyum mevzuatı ve TSE standartları birlikte kontrol edilmelidir."
+ },
+ {
+  "id": "en-50588-1",
+  "title": "EN 50588-1 — Orta güç transformatörlerinde kayıplar",
+  "category": "EN",
+  "standards": [
+   "EN 50588-1"
+  ],
+  "tags": [
+   "en 50588",
+   "kayıp",
+   "loss",
+   "orta güç",
+   "50-2500 kva",
+   "um 36 kv",
+   "tier"
+  ],
+  "summary": "50 Hz, 50–2500 kVA, Um ≤ 36 kV orta güç transformatörleri için kayıp sınırlarını (Tier 1/Tier 2) tablolar halinde verir.",
+  "points": [
+   "Kapsam: iki sargılı, 50 Hz, 50–2500 kVA, Um ≤ 36 kV orta güç transformatörleri.",
+   "Boşta kayıp P0 ve yük kaybı Pk, anma gücüne göre tablolarda sınırlandırılır.",
+   "Tier 1 ve Tier 2 olmak üzere iki seviye tanımlıdır; AB 548/2014 ile uyumludur.",
+   "Kayıplar referans sıcaklığa (genellikle 75 °C) göre düzeltilerek karşılaştırılır.",
+   "Ürün etiketi ve teknik dosya, beyan edilen kayıpları ve sınıfı göstermelidir.",
+   "Ölçüm belirsizliği, sınır değerlere yakın sonuçlarda dikkate alınmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Yük kaybı sıcaklık düzeltmesi",
+    "expr": "Pk(75°C) = Pk(T)·(235+75)/(235+T)"
+   },
+   {
+    "label": "Toplam kayıp",
+    "expr": "Ptoplam = P0 + Pk(75°C)"
+   }
+  ],
+  "body": "EN 50588-1, Avrupa'da orta güç transformatörlerinin kayıp sınırlarını tanımlayan temel ürün standardıdır. Tier 2 değerleri, dağıtım şebekelerinde enerji kaybını azaltmayı hedefler. Kayıplar, anma gücü ve gerilim sınıfına göre tablolardan okunur; üretici beyanı ile test sonucu arasındaki toleranslar IEC 60076-1'e göre değerlendirilir. Seçim yaparken yalnızca uygunluk değil, gerçek yük profiline göre yıllık enerji kaybı da hesaplanmalıdır. Amorf çekirdek veya daha büyük kesit, Tier 2'yi karşılamanın yaygın yollarıdır."
+ },
+ {
+  "id": "en-50588-2",
+  "title": "EN 50588-2 — Direk tipi dağıtım transformatörleri",
+  "category": "EN",
+  "standards": [
+   "EN 50588-2"
+  ],
+  "tags": [
+   "direk tipi",
+   "pole mounted",
+   "dağıtım",
+   "distribution",
+   "kayıp"
+  ],
+  "summary": "Direk üstü (pole-mounted) dağıtım transformatörlerinin kayıp ve performans gerekliliklerini tanımlar.",
+  "points": [
+   "Kapsam: direk üzerine monte edilen, genellikle 50 kVA'ya kadar tek/üç fazlı dağıtım transformatörleri.",
+   "Boşta ve yük kayıpları, EN 50588-1 ile uyumlu mantıkta sınırlandırılır.",
+   "Dış ortam koşulları, sızdırmazlık ve montaj aksesuarları ürün gerekliliklerinin parçasıdır.",
+   "Küçük güçlerde boşta kayıp, toplam kayıp içinde daha büyük paya sahiptir.",
+   "Kırsal ve dağınık yüklerde verim kadar gerilim düşümü ve aşırı yük dayanımı da önemlidir.",
+   "Koruma ve topraklama, direk tipi montajın güvenlik gereklilikleriyle birlikte değerlendirilir."
+  ],
+  "formulas": [],
+  "body": "EN 50588-2, direk tipi dağıtım transformatörlerinin verim ve performans gerekliliklerini ele alır. Bu transformatörler genellikle düşük güçlü ve dağınık yükleri beslediği için boşta kayıp, yıllık enerji kaybında belirleyici olabilir. Dış ortam koşullarına dayanıklılık, sızdırmazlık ve montaj güvenliği öne çıkar. Verim sınırları, AB ekotasarım mevzuatıyla uyumlu şekilde uygulanır. Seçimde yük profili, gerilim düşümü ve koruma stratejisi birlikte değerlendirilmelidir."
+ },
+ {
+  "id": "en-50708",
+  "title": "EN 50708 — Güç transformatörleri için ek Avrupa gereklilikleri",
+  "category": "EN",
+  "standards": [
+   "EN 50708-1",
+   "EN 50708-2",
+   "EN 50708-3"
+  ],
+  "tags": [
+   "en 50708",
+   "avrupa",
+   "ek gereklilik",
+   "transformer",
+   "uyum"
+  ],
+  "summary": "IEC 60076'ya ek olarak Avrupa pazarına yönelik ortak, orta ve büyük güç transformatörleri için ek gereklilikleri tanımlar.",
+  "points": [
+   "IEC 60076 ile birlikte uygulanan, Avrupa'ya özgü ek şartları içerir.",
+   "Orta ve büyük güç transformatörleri için ayrı bölümler halinde düzenlenmiştir.",
+   "Kayıp, verim, test ve dokümantasyon gerekliliklerinde AB mevzuatıyla uyum sağlar.",
+   "Ürün beyanı ve teknik dosya, AB pazarına arz için temel belgelerdir.",
+   "Ulusal standartlarla çelişki halinde, ilgili AB mevzuatı ve sözleşme hükümleri önceliklidir.",
+   "Proje şartnamesinde hangi bölümlerin geçerli olduğu açıkça belirtilmelidir."
+  ],
+  "formulas": [],
+  "body": "EN 50708 serisi, IEC 60076'nın Avrupa pazarındaki uygulamasını tamamlar. Orta ve büyük güç transformatörleri için ek performans, test ve dokümantasyon gereklilikleri getirir. AB ekotasarım mevzuatı ve EN 50588 ile birlikte değerlendirilmelidir. Proje bazlı satın almalarda hangi standart bölümlerinin geçerli olduğu sözleşmede netleştirilmelidir. Bu yaklaşım, test kabul kriterlerinde ve uygunluk beyanında belirsizliği önler."
+ },
+ {
+  "id": "eu-ce-directives",
+  "title": "CE işaretleme — LVD, EMC, RoHS ve ekotasarım",
+  "category": "EN",
+  "standards": [
+   "LVD 2014/35/EU",
+   "EMC 2014/30/EU",
+   "RoHS 2011/65/EU",
+   "Ecodesign 2009/125/EC"
+  ],
+  "tags": [
+   "ce",
+   "lvd",
+   "emc",
+   "rohs",
+   "uygunluk",
+   "işaretleme",
+   "directive"
+  ],
+  "summary": "AB pazarına arz edilen transformatörlerin tabi olabileceği direktifler ve CE işaretleme yükümlülükleri.",
+  "points": [
+   "Alçak gerilim direktifi (LVD) 2014/35/EU: 50–1000 V AC aralığındaki ekipman için temel güvenlik gerekleri.",
+   "EMC direktifi 2014/30/EU: elektromanyetik uyumluluk ve bağışıklık gerekleri.",
+   "RoHS 2011/65/EU: zararlı maddelerin sınırlandırılması.",
+   "Ekotasarım direktifi 2009/125/EC ve 548/2014: verim gerekleri.",
+   "Makine direktifi 2006/42/EC, fan/pompa gibi hareketli bileşenlerde gündeme gelebilir.",
+   "Teknik dosya, risk analizi, test raporları ve AB uygunluk beyanı CE'nin temelidir.",
+   "Bileşen olarak tedarik edilen transformatörlerde sorumluluk dağılımı sözleşmeyle netleştirilmelidir."
+  ],
+  "formulas": [],
+  "body": "CE işaretleme, AB pazarına arz edilen ürünün ilgili direktiflere uygunluğunun beyanıdır. Transformatörler genellikle LVD, EMC, RoHS ve ekotasarım düzenlemeleriyle ilişkilidir; fan, pompa veya hareketli aksam varsa makine direktifi de devreye girebilir. Uygunluk, test raporları ve teknik dosyayla desteklenmelidir. Üretici ve ithalatçı sorumlulukları açıkça tanımlanmalıdır. Direktiflerin güncel sürümleri ve harmonize standart listeleri düzenli olarak kontrol edilmelidir."
+ },
+ {
+  "id": "en-50160",
+  "title": "EN 50160 — Dağıtım şebekesinde gerilim karakteristikleri",
+  "category": "EN",
+  "standards": [
+   "EN 50160"
+  ],
+  "tags": [
+   "gerilim kalitesi",
+   "voltage quality",
+   "harmonik",
+   "flicker",
+   "düşüş",
+   "şebeke"
+  ],
+  "summary": "Alçak ve orta gerilim dağıtım şebekelerinde gerilim genliği, harmonik, flicker ve kesinti karakteristiklerini tanımlar.",
+  "points": [
+   "LV besleme noktasında gerilim nominalin ±%10 bandında olmalıdır (ölçüm süresinin %95'i).",
+   "Harmonik bozulma (THD) ve bireysel harmonikler için sınırlar tanımlanır.",
+   "Gerilim düşmeleri, kısa süreli kesintiler ve flicker için istatistiksel kriterler vardır.",
+   "Faz dengesizliği ve frekans sapması sınırlandırılır.",
+   "Transformatör kademe ayarı ve yük dağılımı, gerilim kalitesini doğrudan etkiler.",
+   "Şikâyet ve uyum değerlendirmesinde ölçüm süresi ve istatistiksel yöntem önemlidir."
+  ],
+  "formulas": [
+   {
+    "label": "THD",
+    "expr": "THD = √(ΣUh²) / U1 × 100"
+   }
+  ],
+  "body": "EN 50160, dağıtım şebekesinden beslenen müşterilerin gördüğü gerilim kalitesini tanımlar. Transformatörün kademe konumu, empedansı ve yük dağılımı gerilim seviyesini etkiler. Harmanik yükler, gerilim bozulmasını artırarak transformatörde ek kayıp ve ısınmaya yol açar. Uyum değerlendirmesi, tek bir ölçüm yerine istatistiksel veri ve uzun süreli izleme gerektirir. Gerilim kalitesi sorunlarında transformatör, kademe ayarı ve yük profili birlikte incelenmelidir."
+ },
+ {
+  "id": "en-60076-harmonization",
+  "title": "EN 60076 — IEC standartlarının Avrupa uyumu",
+  "category": "EN",
+  "standards": [
+   "EN 60076",
+   "EN 61869",
+   "EN 62271"
+  ],
+  "tags": [
+   "en 60076",
+   "harmonizasyon",
+   "tse",
+   "uyum",
+   "standart"
+  ],
+  "summary": "IEC 60076, 61869 ve 62271 serilerinin Avrupa normu olarak kabulü ve ulusal standartlara yansıması.",
+  "points": [
+   "EN 60076 serisi, IEC 60076'nın birebir veya değiştirilmiş Avrupa kabulüdür.",
+   "Ulusal standart kurumları (TSE, DIN, BSI, AFNOR vb.) bu standartları ulusal norma dönüştürür.",
+   "Proje şartnamesinde \"TS EN 60076-3\" gibi ulusal kod kullanılması, uygulanacak metni netleştirir.",
+   "Harmonize standartlar, AB direktiflerine uygunluk karinesi sağlayabilir.",
+   "Standart sürümleri ve ulusal ekler (A11 gibi) farklılık yaratabilir.",
+   "Sözleşmede standart yılı belirtilmezse, işin yapıldığı tarihteki geçerli sürüm tartışma konusu olabilir."
+  ],
+  "formulas": [],
+  "body": "Avrupa'da IEC standartları genellikle EN olarak kabul edilir ve ulusal standart kurumları tarafından ulusal norma dönüştürülür. Türkiye'de TSE, TS EN 60076 gibi kodlarla bu standartları yayımlar. Proje şartnamelerinde ulusal kod kullanmak, uygulanacak metni ve varsa ulusal ekleri netleştirir. Harmonize standartlara uyum, AB direktiflerine uygunluk açısından karine sağlayabilir; ancak direktif gerekleri her zaman önceliklidir. Standart yılı belirtilmediğinde, sözleşme yorumu ve kabul kriterleri konusunda anlaşmazlık çıkabilir."
+ },
+ {
+  "id": "tr-ekat",
+  "title": "Elektrik Kuvvetli Akım Tesisleri Yönetmeliği (EKAT)",
+  "category": "TR",
+  "standards": [
+   "EKAT",
+   "RG 30.12.2000/24246"
+  ],
+  "tags": [
+   "ekat",
+   "yönetmelik",
+   "tesis",
+   "trafo odası",
+   "havalandırma",
+   "açıklık",
+   "güvenlik"
+  ],
+  "summary": "1 kV üzeri elektrik tesislerinin kurulum, güvenlik, havalandırma, yangın ve işletme koşullarını düzenleyen temel ulusal yönetmelik.",
+  "points": [
+   "30.12.2000 tarihli, 24246 sayılı Resmî Gazete'de yayımlanmıştır; çeşitli değişikliklerle yürürlüktedir.",
+   "Transformatör odalarında havalandırma, yağ havuzu, yangın ayırımı ve güvenli erişim şartları tanımlanır.",
+   "Gerilim sınıfına göre emniyet mesafeleri ve yaklaşma sınırları belirlenir.",
+   "Bakım ve işletme için kilitleme, etiketleme, uyarı levhaları ve yetkili personel kuralları getirilir.",
+   "Transformatör merkezinin yerleşimi, bina içi/dışı uygulamalar ve yağlı ekipman yangın riski düzenlenir.",
+   "Proje onayı ve kabul süreçlerinde EKAT hükümleri, ilgili TS EN standartlarıyla birlikte uygulanır.",
+   "Yönetmelik hükümleri ile proje şartnamesi çelişirse, yürürlükteki mevzuat ve bağlayıcı hükümler esas alınır."
+  ],
+  "formulas": [],
+  "body": "EKAT, Türkiye'de 1 kV üzeri elektrik tesislerinin güvenli kurulumu için temel çerçeveyi oluşturur. Transformatör merkezlerinde havalandırma, yangın güvenliği, yağ havuzu ve emniyet mesafeleri bu yönetmelikle düzenlenir. Uygulamada EKAT, TS EN 61936-1 ve TS EN 60076 gibi standartlarla birlikte kullanılır. Proje ve kabul aşamasında yerel dağıtım şirketi ve yetkili kurum şartları da devreye girer. Yönetmelikteki değişiklikler düzenli olarak izlenmeli; eski proje alışkanlıkları güncel hükümlerle karıştırılmamalıdır."
+ },
+ {
+  "id": "tr-topraklama",
+  "title": "Elektrik Tesislerinde Topraklamalar Yönetmeliği",
+  "category": "TR",
+  "standards": [
+   "Topraklamalar Yönetmeliği",
+   "RG 21.08.2001/24500",
+   "TS EN 50522"
+  ],
+  "tags": [
+   "topraklama",
+   "earthing",
+   "dokunma gerilimi",
+   "adım gerilimi",
+   "nötr",
+   "toprak direnci"
+  ],
+  "summary": "Elektrik tesislerinde topraklama sistemlerinin tasarımı, dokunma/adım gerilimi sınırları ve ölçüm kurallarını düzenler.",
+  "points": [
+   "21.08.2001 tarihli, 24500 sayılı Resmî Gazete'de yayımlanmıştır; güncellemelerle yürürlüktedir.",
+   "Alçak gerilimde yaygın kabul edilen topraklama direnci sınırı 20 Ω mertebesindedir; yüksek gerilimde dokunma/adım gerilimi hesabı esastır.",
+   "Transformatör nötr noktası, sistem tipine (TN/TT/IT) uygun şekilde topraklanır.",
+   "Yüksek gerilim tesislerinde topraklama ağı, arıza akımı ve temizleme süresine göre boyutlandırılır.",
+   "Topraklama iletkenleri, bağlantı noktaları ve korozyon koruması periyodik kontrol edilmelidir.",
+   "TS EN 50522, yüksek gerilim tesislerinin topraklamasında ek teknik çerçeve sağlar.",
+   "Yıldırım topraklaması ile işletme topraklaması, eşpotansiyel bağlama ile birlikte değerlendirilir."
+  ],
+  "formulas": [
+   {
+    "label": "Dokunma gerilimi sınırı (tipik)",
+    "expr": "Ut ≤ 50 V AC (normal koşullar)"
+   },
+   {
+    "label": "Adım gerilimi",
+    "expr": "Us = ρ·I / (2π·x) yaklaşımıyla hesaplanır"
+   }
+  ],
+  "body": "Topraklamalar Yönetmeliği, elektrik tesislerinde can ve mal güvenliğinin temelini oluşturan topraklama kurallarını belirler. Alçak gerilim tesislerinde 20 Ω mertebesindeki direnç sınırı yaygın uygulamadır; ancak yüksek gerilim tesislerinde asıl ölçüt dokunma ve adım gerilimi sınırlarıdır. Transformatör nötrünün topraklanma biçimi, koruma cihazlarının davranışını ve arıza akımı yolunu belirler. Topraklama sistemi, yıldırım koruması ve eşpotansiyel bağlama ile birlikte tasarlanmalıdır. Ölçümler periyodik yapılmalı ve bağlantı korozyonu izlenmelidir."
+ },
+ {
+  "id": "tr-teias",
+  "title": "TEİAŞ Elektrik Tesisleri Proje Yönetmeliği ve iletim şebekesi",
+  "category": "TR",
+  "standards": [
+   "TEİAŞ Proje Yönetmeliği"
+  ],
+  "tags": [
+   "teiaş",
+   "iletim",
+   "154 kv",
+   "400 kv",
+   "trafo merkezi",
+   "proje",
+   "açıklık"
+  ],
+  "summary": "Türkiye iletim sistemindeki trafo merkezleri ve hatların projelendirme, mesafe ve güvenlik kurallarını belirleyen TEİAŞ yönetmeliği.",
+  "points": [
+   "Türkiye iletim sistemi ağırlıklı olarak 400 kV, 220 kV ve 154 kV gerilim seviyelerinde işletilir.",
+   "154 kV trafo merkezlerinde yaygın olarak YNd11 bağlantılı, 154/34,5 kV transformatörler kullanılır.",
+   "400 kV seviyesinde genellikle oto transformatörler ve yüksek empedanslı üniteler yer alır.",
+   "Proje yönetmeliği; yerleşim, emniyet mesafeleri, topraklama, yıldırımdan korunma ve yangın güvenliği kurallarını içerir.",
+   "İletim sistemine bağlanan üretim tesislerinde TEİAŞ bağlantı görüşü ve koruma koordinasyonu gerekir.",
+   "Trafo merkezi projelerinde EKAT, TS EN 61936-1 ve TEİAŞ şartları birlikte uygulanır."
+  ],
+  "formulas": [],
+  "body": "TEİAŞ Elektrik Tesisleri Proje Yönetmeliği, iletim seviyesindeki trafo merkezlerinin projelendirilmesinde temel referanstır. 154 kV ve 400 kV tesislerde emniyet mesafeleri, topraklama, yıldırım koruması ve yangın güvenliği ayrıntılı olarak düzenlenir. Transformatör seçiminde bağlantı grubu, empedans, kayıp ve kademe ihtiyacı sistem çalışma koşullarına göre belirlenir. Üretim ve tüketim tesislerinin bağlantısında TEİAŞ onayı ve koruma koordinasyonu zorunludur. Proje ve kabul süreçlerinde güncel yönetmelik ve şartname sürümleri esas alınmalıdır."
+ },
+ {
+  "id": "tr-tedas",
+  "title": "TEDAŞ/EDAŞ dağıtım şartnameleri ve 34,5 kV uygulaması",
+  "category": "TR",
+  "standards": [
+   "TEDAŞ Şartnameleri",
+   "EDAŞ Teknik Şartnameleri"
+  ],
+  "tags": [
+   "tedaş",
+   "edaş",
+   "dağıtım",
+   "34,5 kv",
+   "36 kv",
+   "dyn11",
+   "400 kva",
+   "1000 kva"
+  ],
+  "summary": "Türkiye dağıtım şebekesinde kullanılan 34,5 kV dağıtım transformatörlerinin tipik özellikleri ve TEDAŞ/EDAŞ teknik şartname çerçevesi.",
+  "points": [
+   "Türkiye'de orta gerilim dağıtımı ağırlıklı olarak 34,5 kV'tur; ekipman yalıtım sınıfı Um 36 kV'tur.",
+   "Dağıtım transformatörleri yaygın olarak Dyn11 bağlantı grubunda, 34,5/0,4 kV oranındadır.",
+   "Tipik güçler: 50, 100, 160, 250, 400, 630, 800, 1000, 1600, 2000 kVA.",
+   "Empedans tipik olarak küçük güçlerde %4, büyük güçlerde %6 mertebesindedir.",
+   "Kayıplar, AB Tier 2 ile uyumlu asgari verim gereklerine göre şartnamelerde aranır.",
+   "Dağıtım şirketleri (EDAŞ) kendi teknik şartnamelerini ve tip projelerini uygular; TEDAŞ şartnameleri referans oluşturur.",
+   "Direk tipi, beton köşk ve bina içi trafo merkezi uygulamaları yerleşim ve güvenlik koşullarına göre seçilir."
+  ],
+  "formulas": [
+   {
+    "label": "Sekonder kısa devre akımı",
+    "expr": "Isc = S / (√3 × 400 V × uk)"
+   }
+  ],
+  "body": "Türkiye dağıtım şebekesinde 34,5 kV orta gerilim ve 400/230 V alçak gerilim yaygın standarttır. Dağıtım transformatörleri genellikle Dyn11 bağlantı grubunda, 34,5/0,4 kV oranında ve 50–2000 kVA güç aralığında seçilir. Empedans, kısa devre akımı ile gerilim düşümü arasındaki dengeye göre belirlenir. TEDAŞ ve dağıtım şirketleri, malzeme, test, kayıp ve işaretleme konularında teknik şartnameler yayımlar. Projede ilgili EDAŞ'ın güncel şartnamesi ve tip projeleri esas alınmalıdır."
+ },
+ {
+  "id": "tr-epdk",
+  "title": "EPDK mevzuatı, lisanslar ve ölçü transformatörleri",
+  "category": "TR",
+  "standards": [
+   "6446 sayılı Kanun",
+   "EPDK Yönetmelikleri"
+  ],
+  "tags": [
+   "epdk",
+   "lisans",
+   "piyasa",
+   "ölçü trafosu",
+   "damga",
+   "muayene",
+   "dağıtım"
+  ],
+  "summary": "Elektrik piyasası lisansları, dağıtım/ticaret kuralları ve ölçü transformatörlerinin damgalanma-muayene süreçlerine ilişkin EPDK düzenlemeleri.",
+  "points": [
+   "6446 sayılı Elektrik Piyasası Kanunu, piyasanın temel yasal çerçevesini oluşturur.",
+   "Üretim, iletim, dağıtım, toptan ve perakende satış faaliyetleri lisans/onay süreçlerine tabidir.",
+   "Elektrik Piyasası Şebeke Yönetmeliği; bağlantı, işletme, gerilim ve frekans koşullarını düzenler.",
+   "Ölçü transformatörleri ve sayaçlar, ticari ölçüm doğruluğu için muayene ve damgalama kurallarına tabidir.",
+   "Dağıtım şirketleri, hizmet kalitesi ve kesinti süreleri açısından performans yükümlülüklerine sahiptir.",
+   "Lisanssız üretim (çatı GES vb.) için ayrı yönetmelik hükümleri ve bağlantı koşulları geçerlidir.",
+   "Mevzuat sık değişir; proje ve ticari kararlar için EPDK'nın güncel duyuruları kontrol edilmelidir."
+  ],
+  "formulas": [],
+  "body": "EPDK, elektrik piyasasının düzenleyici otoritesi olarak lisanslar, tarifeler, şebeke kuralları ve ölçüm doğruluğu konularında düzenlemeler yapar. Transformatör yatırımlarında bağlantı görüşü, lisans durumu ve ölçüm noktası gereklilikleri proje takvimini belirler. Ticari ölçümde kullanılan ölçü transformatörleri, doğruluk sınıfı ve damgalama açısından özel gerekliliklere tabidir. Dağıtım şirketlerinin hizmet kalitesi yükümlülükleri, transformatör arızalarının kesinti süresine etkisini de kapsar. Mevzuat değişiklikleri yakından izlenmeli, eski uygulamalar güncel metinlerle doğrulanmalıdır."
+ },
+ {
+  "id": "tr-tse",
+  "title": "TSE ve TS EN standartları — ulusal uyum",
+  "category": "TR",
+  "standards": [
+   "TS EN 60076",
+   "TS EN 50588-1",
+   "TS EN 61869",
+   "TS EN 62271"
+  ],
+  "tags": [
+   "tse",
+   "ts en",
+   "standart",
+   "uyum",
+   "belgelendirme",
+   "harmonizasyon"
+  ],
+  "summary": "IEC/EN standartlarının Türk Standardı olarak kabulü ve transformatör tedarikinde TSE belgelendirme pratiği.",
+  "points": [
+   "TSE, IEC/EN standartlarını TS EN koduyla Türk Standardı olarak yayımlar.",
+   "Transformatör tedarikinde TS EN 60076 serisi, TS EN 50588-1 ve ölçü trafoları için TS EN 61869 kullanılır.",
+   "TSE belgesi veya uygunluk beyanı, proje şartnamelerinde sıklıkla aranır.",
+   "Ulusal ekler (A11 gibi) veya TSE özel şartları, uygulanacak metni değiştirebilir.",
+   "Standart yılı ve revizyonu sözleşmede açıkça belirtilmelidir.",
+   "TSE hizmet yeterlilik ve kalite belgeleri, üretim süreçlerinin denetimiyle ilgilidir.",
+   "AB pazarına arzda EN standartları ve CE mevzuatı ayrıca geçerlidir."
+  ],
+  "formulas": [],
+  "body": "Türkiye'de transformatör tedarikinde TS EN standartları, IEC ve EN metinlerinin ulusal karşılığı olarak kullanılır. Proje şartnamesinde \"TS EN 60076-3\" gibi açık referans, kabul kriterlerini netleştirir. TSE belgelendirmesi, ürünün ilgili standarda uygunluğunu gösteren bir kanıt olarak talep edilebilir. Ulusal ekler ve revizyonlar, test kapsamı ve sınır değerlerde farklılık yaratabilir. AB'ye ihracatta ise EN standartları ve CE direktifleri belirleyicidir. Sözleşmede standart sürümü belirtilmezse, taraflar arasında yorum farkı doğabilir."
+ },
+ {
+  "id": "tr-enerji-verimliligi",
+  "title": "Enerji verimliliği mevzuatı ve transformatör verim sınıfları",
+  "category": "TR",
+  "standards": [
+   "5627 sayılı Kanun",
+   "Enerji Verimliliği Yönetmeliği"
+  ],
+  "tags": [
+   "enerji verimliliği",
+   "5627",
+   "verim",
+   "tier 2",
+   "ekotasarım",
+   "kayıp"
+  ],
+  "summary": "Türkiye'de enerji verimliliği politikası ve transformatörlerde AB ile uyumlu asgari verim beklentileri.",
+  "points": [
+   "5627 sayılı Enerji Verimliliği Kanunu, enerji yoğunluğunu azaltmayı hedefler.",
+   "Enerji Verimliliği Yönetmeliği; sanayi, bina ve elektrikli ekipmanlarda verimlilik yükümlülükleri getirir.",
+   "Transformatörlerde AB 548/2014 ve EN 50588-1 ile uyumlu Tier 2 seviyesi referans alınır.",
+   "Kamu ve büyük tüketimli tesislerde verim raporlaması ve iyileştirme planları gündeme gelebilir.",
+   "Düşük kayıplı transformatör yatırımı, toplam sahip olma maliyetiyle değerlendirilmelidir.",
+   "Amorf çekirdek, düşük kayıplı sac ve optimize kesitler verim artırıcı seçeneklerdir.",
+   "Mevzuat ve teşvik koşulları yıllara göre değişir; güncel resmî metinler kontrol edilmelidir."
+  ],
+  "formulas": [
+   {
+    "label": "Yıllık kayıp enerjisi",
+    "expr": "W = 8760·P0 + Σ(Pk·β²·t)"
+   }
+  ],
+  "body": "Türkiye'de enerji verimliliği mevzuatı, AB ekotasarım çerçevesiyle uyumlu şekilde transformatör kayıplarının azaltılmasını teşvik eder. Dağıtım transformatörlerinde boşta kayıp sürekli olduğu için verim iyileştirmesinde öncelikli hedeflerden biridir. Yatırım kararı verirken yalnızca ilk maliyet değil, yıllık kayıp enerjisi ve TOC dikkate alınmalıdır. Tier 2 ve üzeri verim, ihalelerde sıklıkla aranan bir koşuldur. Teşvik ve mevzuat değişiklikleri proje planlamasında güncel kaynaklardan doğrulanmalıdır."
+ },
+ {
+  "id": "tr-yangin",
+  "title": "Yangın yönetmeliği ve transformatör odaları",
+  "category": "TR",
+  "standards": [
+   "Binaların Yangından Korunması Hakkında Yönetmelik"
+  ],
+  "tags": [
+   "yangın",
+   "fire",
+   "trafo odası",
+   "yağ havuzu",
+   "ayırım",
+   "tahliye"
+  ],
+  "summary": "Bina içi transformatör odalarının yangın ayırımı, havalandırma, yağ havuzu ve tahliye koşullarına ilişkin ulusal gereklilikler.",
+  "points": [
+   "Binaların Yangından Korunması Hakkında Yönetmelik, trafo odaları için ayırım ve yangın dayanımı şartları getirir.",
+   "Yağlı transformatörlerde yağ havuzu ve sızdırmaz yapı, yangın yayılımını sınırlamak için gereklidir.",
+   "Oda kapıları, yangın dayanımı ve dışa açılma yönü açısından değerlendirilir.",
+   "Havalandırma açıklıkları, hem ısı atımı hem de duman tahliyesi için boyutlandırılır.",
+   "Komşu hacimlerle yangın ayırımı ve tesisat geçişlerinin sızdırmazlığı kritik önemdedir.",
+   "Kuru tip transformatörler, yağlı tiplere göre daha düşük yangın yükü sunar; yine de yerel şartlar kontrol edilmelidir.",
+   "Yangın algılama ve söndürme sistemi, tesisin risk sınıfına göre planlanmalıdır."
+  ],
+  "formulas": [],
+  "body": "Türkiye'de bina içi transformatör odaları, yangın yönetmeliğinin ayırım, havalandırma ve tahliye hükümlerine tabidir. Yağlı transformatörlerde yangın yükü ve yağ havuzu, yangının yayılmasını sınırlayacak şekilde tasarlanmalıdır. Oda duvarları ve kapılarının yangın dayanımı, komşu hacimlerin riskine göre belirlenir. Havalandırma, transformatör kayıplarını atacak kapasitede olmalı; aksi halde sıcaklık artışı ve ömür kaybı kaçınılmazdır. Kuru tip transformatörler yangın riskini azaltır ancak diğer güvenlik gerekliliklerini ortadan kaldırmaz. Projede güncel yönetmelik ve itfaiye görüşü esas alınmalıdır."
+ },
+ {
+  "id": "tr-sebeke",
+  "title": "Elektrik Piyasası Şebeke Yönetmeliği ve gerilim kalitesi",
+  "category": "TR",
+  "standards": [
+   "Elektrik Piyasası Şebeke Yönetmeliği"
+  ],
+  "tags": [
+   "şebeke",
+   "grid code",
+   "gerilim",
+   "frekans",
+   "kalite",
+   "bağlantı"
+  ],
+  "summary": "Türkiye elektrik şebekesine bağlantı, işletme, gerilim/frekans sınırları ve kalite yükümlülüklerine ilişkin temel şebeke kuralları.",
+  "points": [
+   "Nominal frekans 50 Hz'dir; işletme sınırları küçük sapmalara izin verir.",
+   "Alçak ve orta gerilimde gerilim, nominalin ±%10 bandında tutulmaya çalışılır.",
+   "Bağlantı noktası gerilim seviyesi, tesis gücüne göre ilgili şebeke işletmecisi tarafından belirlenir.",
+   "Üretim tesisleri için reaktif güç, frekans ve gerilim desteği yükümlülükleri tanımlanır.",
+   "Harmonik, flicker ve dengesizlik sınırları, bağlı yüklerin şebeke kalitesine etkisini sınırlar.",
+   "Transformatör kademe ayarı ve yük dağılımı, bağlantı noktası geriliminin sağlanmasında temel araçlardır.",
+   "Yönetmelik ve ilgili tebliğler güncellenebilir; bağlantı anlaşması güncel metne dayanmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Gerilim düşümü",
+    "expr": "ΔU% ≈ β·(ur·cosφ + ux·sinφ)"
+   }
+  ],
+  "body": "Elektrik Piyasası Şebeke Yönetmeliği, Türkiye elektrik sistemine bağlantı ve işletme koşullarını düzenler. Transformatörün kademe konumu ve empedansı, bağlantı noktasındaki gerilim seviyesini doğrudan etkiler. Üretim tesislerinde reaktif güç ve gerilim desteği yükümlülükleri, transformatör ve kompanzasyon tasarımını şekillendirir. Harmonik üreten yükler, şebeke kalitesini ve transformatör kayıplarını etkiler. Bağlantı anlaşması ve koruma koordinasyonu, ilgili şebeke işletmecisinin güncel mevzuatına göre yapılmalıdır."
+ },
+ {
+  "id": "tr-isg",
+  "title": "Elektrik işlerinde iş sağlığı ve güvenliği",
+  "category": "TR",
+  "standards": [
+   "6331 sayılı Kanun",
+   "Elektrik Güvenliği Mevzuatı"
+  ],
+  "tags": [
+   "isg",
+   "güvenlik",
+   "kilitleme",
+   "etiketleme",
+   "loto",
+   "ark",
+   "kişisel koruyucu"
+  ],
+  "summary": "Elektrik tesislerinde bakım ve işletme sırasında uygulanacak güvenlik kuralları, yetkinlik ve kişisel korunma gereklilikleri.",
+  "points": [
+   "6331 sayılı İş Sağlığı ve Güvenliği Kanunu, işverenin risk değerlendirmesi ve eğitim yükümlülüklerini belirler.",
+   "Enerjisiz çalışmada kilitleme-etiketleme (LOTO), doğrulama ve topraklama adımları zorunludur.",
+   "Yüksek gerilim tesislerinde yetkili personel ve yaklaşma mesafeleri kurallara göre uygulanır.",
+   "Ark flaş riski değerlendirilmeli; uygun kişisel koruyucu donanım ve yüz koruması kullanılmalıdır.",
+   "Çalışma izni, gözetim ve iletişim prosedürleri yazılı olmalıdır.",
+   "Topraklama ve kısa devre etme, enerjisiz çalışmanın güvenli olduğunu kanıtlayan adımdır.",
+   "Acil durum planı, yangın ve elektrik çarpması müdahalesini kapsamalıdır."
+  ],
+  "formulas": [],
+  "body": "Transformatör bakım ve testleri, yüksek gerilim ve ark flaş riski nedeniyle sıkı iş güvenliği prosedürleri gerektirir. Enerjisiz çalışmada; ayırma, kilitleme-etiketleme, gerilim yokluğunun doğrulanması, topraklama ve kısa devre etme adımları eksiksiz uygulanmalıdır. Yetkinlik, eğitim ve çalışma izni sistemi, hata payını azaltır. Ark flaş değerlendirmesi, uygun KKD ve çalışma mesafesi seçimini belirler. Acil durum ve kurtarma planları, saha ekibinin güvenliği için kritik önemdedir. Mevzuat gereklilikleri, işverenin risk değerlendirmesiyle birlikte uygulanmalıdır."
+ },
+ {
+  "id": "tr-standart-gerilimler",
+  "title": "Türkiye'de standart gerilimler ve şebeke yapısı",
+  "category": "TR",
+  "standards": [
+   "TS EN 60038",
+   "Elektrik Piyasası Şebeke Yönetmeliği"
+  ],
+  "tags": [
+   "gerilim",
+   "400 kv",
+   "154 kv",
+   "34,5 kv",
+   "400 v",
+   "50 hz",
+   "şebeke"
+  ],
+  "summary": "Türkiye elektrik sisteminde iletim, dağıtım ve alçak gerilim seviyeleri ile ilgili standartlar.",
+  "points": [
+   "Frekans 50 Hz'dir.",
+   "İletim: 400 kV, 220 kV ve 154 kV seviyeleri kullanılır.",
+   "Orta gerilim dağıtımı: ağırlıklı olarak 34,5 kV (Um 36 kV); bazı bölgelerde tarihsel 15,8 kV şebekeler bulunur.",
+   "Alçak gerilim: 400/230 V (üç faz/dört iletken).",
+   "Sanayi tesislerinde 6,3 kV, 10 kV, 15 kV gibi özel orta gerilim seviyeleri görülebilir.",
+   "Transformatör anma gerilimleri, bağlandığı şebeke seviyesine ve kademe aralığına göre seçilir.",
+   "Gerilim sınıfı, yalıtım seviyesi (Um) ve kısa devre dayanımı birlikte belirlenmelidir."
+  ],
+  "formulas": [],
+  "body": "Türkiye elektrik sistemi 50 Hz'de çalışır. İletim şebekesi 400 kV, 220 kV ve 154 kV seviyelerinde, dağıtım şebekesi ağırlıklı olarak 34,5 kV ve 400/230 V seviyelerinde işletilir. Transformatör anma gerilimi ve yalıtım sınıfı (Um), bağlı olduğu şebeke seviyesine göre seçilir. Örneğin 34,5 kV dağıtım transformatörü 36 kV yalıtım sınıfında, Dyn11 bağlantılı ve 34,5/0,4 kV oranındadır. 154 kV iletim transformatörleri genellikle YNd11 ve 154/34,5 kV olarak tasarlanır. Projede bölgesel şebeke özellikleri ve ilgili işletmecinin standartları kontrol edilmelidir."
+ },
+ {
+  "id": "eng-vector-groups",
+  "title": "Vektör grupları ve saat gösterimi",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-1",
+   "IEEE C57.12.70"
+  ],
+  "tags": [
+   "vektör grubu",
+   "dyn11",
+   "ynyn0",
+   "ynd11",
+   "dyn5",
+   "dd0",
+   "yzn11",
+   "faz kayması",
+   "bağlantı"
+  ],
+  "summary": "Yüksek ve alçak gerilim sargılarının bağlantı biçimi ile aralarındaki faz kaymasını gösteren kodlama sistemi.",
+  "points": [
+   "Büyük harf yüksek gerilim (Y, D, Z), küçük harf alçak gerilim sargısını gösterir; N/n nötr çıkışını belirtir.",
+   "Saat rakamı, alçak gerilim vektörünün yüksek gerilime göre 30°'lik adımlarla konumunu verir.",
+   "Dyn11: HV delta, LV yıldız-topraklı; LV gerilimi HV'den 30° geridedir. Dağıtımda en yaygın gruptur.",
+   "Dyn5: LV 150° geride; eski dağıtım şebekelerinde görülür, Dyn11 ile paralel bağlanamaz.",
+   "YNd11: HV yıldız-topraklı, LV delta; generatör step-up ve iletim transformatörlerinde yaygındır.",
+   "YNyn0: faz kayması yok; oto transformatör ve bazı kuplaj uygulamalarında kullanılır.",
+   "Yzn11: LV zigzag; topraklama transformatörü ve dengesiz yüklerde sıfır bileşen kontrolü sağlar.",
+   "Paralel bağlamada vektör grubu ve faz sırası aynı olmalıdır; aksi halde büyük sirkülasyon akımı oluşur."
+  ],
+  "formulas": [
+   {
+    "label": "Saat gösterimi",
+    "expr": "faz kayması = saat × 30°"
+   },
+   {
+    "label": "Oran uyumsuzluğu sirkülasyon akımı",
+    "expr": "Ic ≈ (ΔU% / uk%) × In"
+   }
+  ],
+  "body": "Vektör grubu, transformatörün bağlantı şemasını ve gerilimler arasındaki faz ilişkisini tek bir kodla ifade eder. Dyn11, dağıtım şebekelerinde en yaygın gruptur: yüksek gerilim delta, alçak gerilim yıldız-topraklı ve alçak gerilim 30° geridedir. YNd11 ise iletim ve generatör step-up uygulamalarında tercih edilir. Paralel çalışmada vektör grubu, oran ve empedans uyumu birlikte aranır; yanlış grup bağlantısı ciddi arıza ve ekipman hasarına yol açar. Devreye almada vektör grubu ölçümü ve faz sırası kontrolü yapılmalıdır."
+ },
+ {
+  "id": "eng-parallel",
+  "title": "Transformatörlerin paralel çalışma şartları",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-1",
+   "IEC 60076-8"
+  ],
+  "tags": [
+   "paralel",
+   "parallel",
+   "yük paylaşımı",
+   "sirkülasyon",
+   "empedans",
+   "vektör grubu"
+  ],
+  "summary": "İki veya daha fazla transformatörün güvenli ve verimli paralel çalışması için gereken teknik koşullar.",
+  "points": [
+   "Aynı vektör grubu ve aynı faz sırası olmalıdır; bu pazarlık konusu değildir.",
+   "Gerilim oranı ve kademe konumu eşleşmelidir; küçük oran farkları sirkülasyon akımı yaratır.",
+   "Yüzde empedanslar yakın olmalıdır; yaygın kabul farkı ≤ %10'dur.",
+   "Güç oranı çok büyük olmamalıdır; pratikte 3:1'e kadar kabul edilir.",
+   "Empedans açıları ve X/R oranları yakın değilse yük paylaşımı eşit olmaz.",
+   "Nötr bağlantıları ve topraklama düzeni, sıfır bileşen akımları açısından uyumlu olmalıdır.",
+   "Paralel bağlamadan önce faz açısı, gerilim farkı ve kademe konumu ölçülerek doğrulanmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Yük paylaşımı (yaklaşık)",
+    "expr": "S1/S2 ≈ (uk2·S1n) / (uk1·S2n)"
+   },
+   {
+    "label": "Sirkülasyon akımı",
+    "expr": "Ic ≈ (ΔU / uk) × In"
+   }
+  ],
+  "body": "Paralel çalışma, yük paylaşımı ve yedeklilik sağlar ancak koşullar sağlanmazsa sirkülasyon akımları ve aşırı yüklenme oluşur. En kritik koşul aynı vektör grubu ve faz sırasıdır; farklı gruplarda faz açısı farkı doğrudan kısa devre benzeri akım üretir. Oran ve kademe uyumsuzluğu daha küçük ama sürekli sirkülasyon akımı yaratır. Empedans farkı, yükün eşit paylaşılmamasına yol açar; düşük empedanslı ünite daha fazla yük alır. Paralel bağlama öncesi ölçüm ve kontrol, arıza riskini ortadan kaldırır."
+ },
+ {
+  "id": "eng-short-circuit",
+  "title": "Kısa devre akımı hesabı ve ekipman seçimi",
+  "category": "ENG",
+  "standards": [
+   "IEC 60909",
+   "IEC 60076-5"
+  ],
+  "tags": [
+   "kısa devre",
+   "short circuit",
+   "isc",
+   "kesici",
+   "kısa devre dayanımı",
+   "hesap"
+  ],
+  "summary": "Transformatör empedansı üzerinden sekonder kısa devre akımının hesaplanması ve şalt ekipmanı seçimi.",
+  "points": [
+   "Transformatörün kendi empedansıyla sınırlı kısa devre akımı, anma gücü ve uk% üzerinden hesaplanır.",
+   "Gerçek akım, şebeke kaynak empedansı ve kablo empedansı eklendiğinde daha düşük olur.",
+   "Kesici, sigorta ve baraların kısa devre dayanımı, hesaplanan tepe akımı ve süresiyle uyumlu olmalıdır.",
+   "Düşük uk seçimi gerilim düşümünü iyileştirir ancak kısa devre akımını artırır.",
+   "Motor katkısı ve harmonik kaynaklar, özellikle sanayi tesislerinde akımı büyütebilir.",
+   "Kısa devre akımı, ekipmanın dinamik (tepe) ve termik (I²t) dayanımına göre ayrı ayrı kontrol edilir.",
+   "Seçicilik için koruma eğrileri, kısa devre akımı ve süreleriyle birlikte koordine edilmelidir."
+  ],
+  "formulas": [
+   {
+    "label": "Sekonder kısa devre akımı",
+    "expr": "Isc = S / (√3 × U × uk)"
+   },
+   {
+    "label": "Tepe akım",
+    "expr": "ip ≈ 2,5 × Isc (X/R oranına göre)"
+   },
+   {
+    "label": "Termik kontrol",
+    "expr": "I²t ≤ ekipman dayanımı"
+   }
+  ],
+  "body": "Kısa devre akımı, transformatörün en önemli koruma ve ekipman seçim girdilerinden biridir. Anma gücü ve yüzde empedans üzerinden hesaplanan akım, şebeke ve kablo empedansları eklendiğinde azalır. 1000 kVA, 400 V ve uk %6 için sekonder kısa devre akımı yaklaşık 24 kA'dir; bu değer, alçak gerilim şalt ve baralarının seçiminde belirleyicidir. Düşük empedanslı transformatör daha iyi gerilim regülasyonu sağlar ancak daha yüksek kısa devre akımı üretir. Koruma koordinasyonu, hem ekipman dayanımı hem de seçicilik açısından birlikte yapılmalıdır."
+ },
+ {
+  "id": "eng-loss-efficiency",
+  "title": "Kayıplar, verim ve toplam sahip olma maliyeti",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-20",
+   "EN 50588-1",
+   "IEEE C57.120"
+  ],
+  "tags": [
+   "kayıp",
+   "verim",
+   "efficiency",
+   "toc",
+   "p0",
+   "pk",
+   "pei",
+   "enerji"
+  ],
+  "summary": "Boşta ve yük kayıplarının verim, yıllık enerji kaybı ve satın alma kararına etkisi.",
+  "points": [
+   "Boşta kayıp P0, gerilim uygulandığı sürece sürekli tüketilir; yükten bağımsızdır.",
+   "Yük kaybı Pk, yükün karesiyle ölçeklenir (β²) ve referans sıcaklıkta (75 °C) karşılaştırılır.",
+   "Verim, yük faktörü ve güç faktörüne bağlıdır; tam yükte maksimum verim varsayımı çoğu zaman yanlıştır.",
+   "Maksimum verim yükü βopt = √(P0/Pk) ile bulunur.",
+   "PEI, anma noktasındaki normalize verim göstergesidir; AB Tier sınırları buna dayanır.",
+   "TOC = fiyat + A×P0 + B×Pk; A ve B enerji fiyatı ve yük profiline göre hesaplanır.",
+   "Düşük yüklü dağıtım transformatörlerinde boşta kayıp; yüksek yüklü sanayi transformatörlerinde yük kaybı daha belirleyicidir.",
+   "Amorf çekirdek P0'ı belirgin azaltır; daha büyük iletken kesiti Pk'yı düşürür."
+  ],
+  "formulas": [
+   {
+    "label": "Verim",
+    "expr": "η = Pçıkış / (Pçıkış + P0 + β²·Pk)"
+   },
+   {
+    "label": "Maksimum verim yükü",
+    "expr": "βopt = √(P0/Pk)"
+   },
+   {
+    "label": "PEI",
+    "expr": "PEI = 1 − 2·(P0+Pk)/(Sr×100)"
+   },
+   {
+    "label": "TOC",
+    "expr": "TOC = Fiyat + A·P0 + B·Pk"
+   }
+  ],
+  "body": "Verim, transformatör seçiminde en sık karşılaştırılan performans göstergesidir. Boşta kayıp sürekli, yük kaybı ise yükün karesiyle değişir. Bu nedenle yük profili, hangi kaybın daha önemli olduğunu belirler. 1000 kVA, P0=1,1 kW ve Pk=9,5 kW olan bir transformatörde tam yük verimi yaklaşık %98,95, maksimum verim yükü ise yaklaşık %34'tür. Satın alma kararında yalnızca etiket verimine değil, yıllık enerji kaybı ve TOC'a bakılmalıdır."
+ },
+ {
+  "id": "eng-tap-changer",
+  "title": "Kademe değiştirici tipleri ve gerilim ayarı",
+  "category": "ENG",
+  "standards": [
+   "IEC 60214-1",
+   "IEEE C57.131"
+  ],
+  "tags": [
+   "kademe",
+   "tap",
+   "oltc",
+   "detc",
+   "gerilim regülasyonu",
+   "kademe aralığı"
+  ],
+  "summary": "Yüksüz ve yükte kademe değiştiricilerin yapısı, kademe aralıkları ve sekonder gerilime etkisi.",
+  "points": [
+   "DETC (yüksüz kademe değiştirici) yalnızca enerjisiz durumda ayarlanır; tipik aralık ±2×%2,5'tir.",
+   "OLTC (yükte kademe değiştirici) yük altında çalışır; tipik aralık ±8×%1,25 veya ±9 kademedir.",
+   "Kademe genellikle yüksek gerilim tarafına uygulanır; sarım sayısı değişerek oran ayarlanır.",
+   "HV kademe gerilimi artırıldığında sekonder gerilim düşer; ilişki ters yönlüdür.",
+   "OLTC geçiş direnci/reaktörü, kademe geçişinde sirkülasyon akımını sınırlar.",
+   "Otomatik gerilim regülatörü (AVR), ölçülen sekonder gerilime göre kademe komutu üretir.",
+   "Kademe sayacı, bakım planlaması için kritik veridir; kontak aşınması işletme sayısıyla artar."
+  ],
+  "formulas": [
+   {
+    "label": "Kademe başına gerilim değişimi",
+    "expr": "ΔU ≈ (kademe % × Un) / 100"
+   },
+   {
+    "label": "Sekonder gerilim (tahmini)",
+    "expr": "U2 ≈ U1 / (N1/N2)"
+   }
+  ],
+  "body": "Kademe değiştirici, şebeke gerilimindeki değişimlere karşı sekonder gerilimi kabul edilebilir bantta tutar. DETC yalnızca bakım/planlama amaçlı ayar için kullanılır; OLTC ise otomatik gerilim regülasyonu sağlar. Kademe HV tarafına uygulandığında, HV sarım sayısı arttıkça sekonder gerilim düşer. OLTC, transformatörün en çok arızalanan bileşenlerinden biridir; kademe geçiş sayısı, yağ kalitesi ve kontak durumu izlenmelidir. Otomatik regülasyon ayarları, şebeke gerilim bandı ve paralel çalışma stratejisiyle uyumlu olmalıdır."
+ },
+ {
+  "id": "eng-cooling",
+  "title": "Soğutma sınıfları (ONAN, ONAF, OFAF, ODAF)",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-2",
+   "IEC 60076-11"
+  ],
+  "tags": [
+   "soğutma",
+   "cooling",
+   "onan",
+   "onaf",
+   "ofaf",
+   "odaf",
+   "fan",
+   "pompa"
+  ],
+  "summary": "Transformatör soğutma yöntemlerinin kısaltmaları, kapasite artışı ve bakım gereklilikleri.",
+  "points": [
+   "İlk harf iç ortamı (O=yağ, A=hava), ikinci harf dolaşımı (N=doğal, F=zorlamalı, D=zorlamalı yönlendirilmiş) gösterir.",
+   "ONAN: doğal yağ, doğal hava; en yaygın ve en düşük kapasiteli mod.",
+   "ONAF: fanlı; genellikle ONAN anma gücünün %125'ine kadar kapasite artışı sağlar.",
+   "OFAF/ODAF: yağ pompalı ve fanlı; yüksek güçlerde kullanılır, daha yüksek kapasite sunar.",
+   "Kuru tip: AN (doğal) ve AF (fanlı); fan arızasında anma gücü düşer.",
+   "Fan/pompa arızası, gizli kapasite kaybı yaratır; alarm ve bakım planı kritik önemdedir.",
+   "Soğutma kademeleri, sıcaklık ve yük kontrollü olarak devreye alınmalı; gereksiz çalıştırma enerji tüketimini artırır."
+  ],
+  "formulas": [
+   {
+    "label": "ONAF kapasite (tipik)",
+    "expr": "S_ONAF ≈ 1,25 × S_ONAN"
+   }
+  ],
+  "body": "Soğutma sınıfı, transformatörün kapasitesini ve yüklenme esnekliğini belirler. ONAN doğal dolaşımla çalışır; ONAF'ta fanlar devreye girerek kapasiteyi artırır. OFAF/ODAF'ta yağ pompaları ve yönlendirilmiş akış daha yüksek ısı atımı sağlar. Etiket gücü genellikle en yüksek soğutma kademesine göre verilir; ancak fan/pompa arızasında kapasite düşer. Bu nedenle koruma ve izleme, soğutma ekipmanının durumunu dikkate almalıdır. Gereksiz fan çalıştırması enerji tüketimini ve gürültüyü artırır; sıcaklık kontrollü kademelendirme tercih edilir."
+ },
+ {
+  "id": "eng-protection",
+  "title": "Transformatör koruma röleleri ve şeması",
+  "category": "ENG",
+  "standards": [
+   "IEC 60255",
+   "IEC 60076-22"
+  ],
+  "tags": [
+   "koruma",
+   "protection",
+   "diferansiyel",
+   "87t",
+   "ref",
+   "buchholz",
+   "aşırı akım",
+   "toprak"
+  ],
+  "summary": "Transformatörlerde kullanılan elektriksel ve mekanik koruma fonksiyonları, ANSI kodları ve koordinasyon ilkeleri.",
+  "points": [
+   "87T diferansiyel koruma: sargı içi arızalar için ana koruma; CT oranı, vektör grubu ve nötr kompanzasyonu doğru ayarlanmalıdır.",
+   "87N/REF (restricted earth fault): yıldız sargı ile nötr arasındaki toprak arızalarını hassas algılar.",
+   "50/51 aşırı akım ve 50N/51N toprak aşırı akım: yedek koruma ve harici arızalar.",
+   "63 Buchholz: gaz birikmesi (alarm) ve ani yağ akışı (trip) ile iç arızayı erken algılar.",
+   "Sıcaklık koruması (49/26): WTI/OTI alarm, fan kontrolü ve trip kontakları.",
+   "Basınç koruması: ani basınç rölesi ve emniyet valfi.",
+   "86 kilitleme rölesi, trip sonrası tekrar devreye almayı engeller; neden ortadan kalkmadan reset edilmemelidir.",
+   "Koruma koordinasyonu, şebeke ve generatör tarafındaki ekipmanlarla birlikte yapılmalıdır."
+  ],
+  "formulas": [],
+  "body": "Transformatör koruması, iç arızaları hızlı ve seçici biçimde temizlemek üzere katmanlı kurulur. Diferansiyel koruma ana korumadır; akım trafolarının oranı, bağlantı grubu ve nötr kompanzasyonu doğru yapılmazsa yanlış trip veya yavaş çalışma olur. Buchholz ve ani basınç röleleri, sargı içi arızaların erken belirtilerini yakalar. Aşırı akım ve toprak arızaları yedek koruma işlevi görür. Sıcaklık koruması, aşırı yük ve soğutma arızasına karşı termal sınırları korur. Koruma ayarları, devreye alma öncesi test edilmeli ve kademe değişimlerinde gözden geçirilmelidir."
+ },
+ {
+  "id": "eng-oil-tests",
+  "title": "Yağ testleri ve kabul sınırları",
+  "category": "ENG",
+  "standards": [
+   "IEC 60156",
+   "IEC 60422",
+   "IEEE C57.106"
+  ],
+  "tags": [
+   "yağ testi",
+   "bdv",
+   "nem",
+   "asitlik",
+   "tanjant",
+   "ift",
+   "furan",
+   "2-fal",
+   "oil test"
+  ],
+  "summary": "Transformatör yağının dielektrik ve kimyasal durumunu değerlendiren temel testler, tipik sınırlar ve yorumlama.",
+  "points": [
+   "Dielektrik dayanım (BDV, IEC 60156, 2,5 mm): yeni yağda genellikle ≥ 60–70 kV; serviste 30–40 kV altı dikkat gerektirir.",
+   "Su içeriği: yeni yağda genellikle ≤ 10–20 ppm; serviste 15–30 ppm üzeri kurutma değerlendirmesi gerektirir.",
+   "Asitlik: yeni yağda ≤ 0,03 mg KOH/g; serviste 0,1 mg KOH/g üzeri oksidasyon işaretidir.",
+   "Arayüzey gerilimi (IFT): yeni yağda ≥ 35–40 mN/m; düşüş oksidasyon ürünlerini gösterir.",
+   "Tanjant delta (90 °C): yeni yağda ≤ 0,005; artış nem/kirletici veya yaşlanma işaretidir.",
+   "Furan (2-FAL): kâğıt yaşlanmasının göstergesi; 0,5 ppm üzeri dikkat, 1–2 ppm üzeri ciddi yaşlanma.",
+   "DP (polimerizasyon derecesi): yeni kâğıt ~1000–1200; 200 civarı ömür sonu kabul edilir.",
+   "Sınır değerler ekipman gerilim sınıfına ve standardın sürümüne göre değişir; IEC 60422 tabloları esas alınmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Yaşlanma göstergesi",
+    "expr": "2-FAL ↑ ve DP ↓ birlikte yorumlanır"
+   }
+  ],
+  "body": "Yağ testleri, transformatörün iç durumunu tahribatsız izlemenin temel yoludur. Dielektrik dayanım nem ve partiküle duyarlıdır; düşüşü acil kurutma ihtiyacına işaret edebilir. Asitlik, IFT ve tanjant delta oksidasyon ve kirlenme trendini gösterir. Furan analizi, kâğıt yalıtımın yaşlanmasını dolaylı olarak ölçer; DP ölçümü ise doğrudan ama numune gerektiren bir göstergedir. Numune alma kalitesi sonuçların güvenilirliğini belirler. Sınır değerler tek başına değil, trend ve diğer testlerle birlikte yorumlanmalıdır."
+ },
+ {
+  "id": "eng-dga",
+  "title": "DGA arıza teşhisi: Duval üçgeni ve gaz desenleri",
+  "category": "ENG",
+  "standards": [
+   "IEC 60599",
+   "IEEE C57.104"
+  ],
+  "tags": [
+   "dga",
+   "duval",
+   "arıza",
+   "asetilen",
+   "etilen",
+   "metan",
+   "hidrojen",
+   "teşhis"
+  ],
+  "summary": "Çözünmüş gaz analizinde arıza tipini belirlemek için kullanılan gaz desenleri, oranlar ve Duval üçgeni bölgeleri.",
+  "points": [
+   "PD (kısmi deşarj): baskın H2, düşük seviyeli CH4; yalıtım boşlukları ve yüzey deşarjları.",
+   "D1 (düşük enerjili deşarj): H2 ve C2H2 birlikte; kıvılcım/ark başlangıcı.",
+   "D2 (yüksek enerjili deşarj): yüksek C2H2; ciddi ark, hızlı müdahale gerektirir.",
+   "T1 (termal < 300 °C): baskın CH4 ve C2H6.",
+   "T2 (termal 300–700 °C): C2H4 artışı, CH4 ile birlikte.",
+   "T3 (termal > 700 °C): baskın C2H4, yüksek sıcaklık; sargı/çekirdek sorunu.",
+   "DT (karışık): termal ve deşarj etkileri birlikte; ileri inceleme gerekir.",
+   "Duval üçgeni, CH4-C2H4-C2H2 yüzdelerini kullanır; Rogers oranları alternatif değerlendirme sunar."
+  ],
+  "formulas": [
+   {
+    "label": "Duval yüzdeleri",
+    "expr": "%CH4 + %C2H4 + %C2H2 = 100"
+   },
+   {
+    "label": "Rogers oranları",
+    "expr": "CH4/H2, C2H2/C2H4, C2H4/C2H6"
+   },
+   {
+    "label": "Gaz artış hızı",
+    "expr": "ppm/gün"
+   }
+  ],
+  "body": "DGA, transformatör arızalarının erken teşhisinde en güçlü araçlardan biridir. Gaz deseni, arızanın türü ve sıcaklığı hakkında bilgi verir. Asetilen (C2H2) varlığı, yüksek enerjili ark veya çok yüksek sıcaklık anlamına gelir ve acil değerlendirme gerektirir. Etilen (C2H4) termal arızaların, hidrojen (H2) ise kısmi deşarj veya düşük enerjili arızaların göstergesidir. Duval üçgeni ve Rogers oranları, gaz yüzdelerini bölgelere ayırır. Tek ölçüm yerine trend ve diğer testlerle birlikte yorum yapılmalıdır."
+ },
+ {
+  "id": "eng-insulation-levels",
+  "title": "Yalıtım seviyeleri tablosu ve BIL seçimi",
+  "category": "ENG",
+  "standards": [
+   "IEC 60071-1",
+   "IEC 60076-3"
+  ],
+  "tags": [
+   "bil",
+   "li",
+   "si",
+   "yalıtım",
+   "um",
+   "36 kv",
+   "72,5 kv",
+   "145 kv",
+   "tablo"
+  ],
+  "summary": "Gerilim sınıfına göre temel yalıtım seviyesi (BIL), anahtarlama darbesi ve AC dayanım değerlerinin pratik özeti.",
+  "points": [
+   "Um 12 kV: LI 75 kV, AC 28 kV.",
+   "Um 24 kV: LI 125 kV, AC 50 kV.",
+   "Um 36 kV: LI 170 kV, AC 70 kV.",
+   "Um 52 kV: LI 250 kV, AC 95 kV.",
+   "Um 72,5 kV: LI 325 kV, AC 140 kV.",
+   "Um ≥ 123 kV: LI/SI değerleri IEC 60071-1 tablolarından seçilir; SI koruması öne çıkar.",
+   "Rakım > 1000 m ve ağır kirlilik, dış yalıtım ve açıklıklarda düzeltme gerektirir.",
+   "Transformatör LI seviyesi, bağlı şebekenin yalıtım koordinasyonu ve parafudr koruma seviyesiyle uyumlu olmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "BIL (LI) seçimi",
+    "expr": "ULI ≥ parafudr koruma seviyesi × emniyet payı"
+   }
+  ],
+  "body": "Yalıtım seviyesi, transformatörün gerilim sınıfına göre belirlenen darbe ve AC dayanım değerleridir. 36 kV sınıfı bir dağıtım transformatörü için yaygın değerler LI 170 kV ve AC 70 kV'tur. Daha yüksek gerilimlerde anahtarlama darbesi (SI) ve daha yüksek LI seviyeleri devreye girer. Seçim, şebekenin yalıtım koordinasyonu, parafudr koruma seviyesi ve çevresel koşullarla uyumlu olmalıdır. Yetersiz yalıtım seviyesi, yıldırım ve anahtarlama olaylarında delinme riski yaratır; aşırı seçim ise gereksiz maliyet ve boyut demektir."
+ },
+ {
+  "id": "eng-aging",
+  "title": "Sıcaklık, yalıtım yaşlanması ve ömür",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-7",
+   "IEEE C57.91"
+  ],
+  "tags": [
+   "ömür",
+   "yaşlanma",
+   "sıcak nokta",
+   "6 k",
+   "dp",
+   "aging",
+   "life"
+  ],
+  "summary": "Sıcak nokta sıcaklığının kâğıt yalıtım yaşlanmasına etkisi ve ömür değerlendirmesi.",
+  "points": [
+   "Kâğıt yalıtımın yaşlanması sıcaklığa bağlıdır; her 6 K artış yaşlanma hızını yaklaşık ikiye katlar.",
+   "98 °C referans sıcak nokta sıcaklığı, tasarım ömrü için temel kabuldür.",
+   "Sürekli yüksek sıcak nokta, kâğıdın polimerizasyon derecesini (DP) düşürür ve mekanik dayanımı azaltır.",
+   "DP 1000–1200 yeni kâğıt; 200 civarı ömür sonu göstergesidir.",
+   "Furan (2-FAL) analizi, DP'ye dolaylı erişim sağlar.",
+   "Yük profili, ortam sıcaklığı ve soğutma durumu gerçek yaşlanma hızını belirler.",
+   "Aşırı yük, kısa sürede yüksek sıcak nokta yaratarak geri dönüşsüz yaşlanmaya yol açabilir."
+  ],
+  "formulas": [
+   {
+    "label": "Bağıl yaşlanma hızı",
+    "expr": "V = 2^((θhs − 98)/6)"
+   },
+   {
+    "label": "Ömür tüketimi",
+    "expr": "L = Σ(Vi × ti)"
+   }
+  ],
+  "body": "Transformatör ömrü büyük ölçüde kâğıt yalıtımın termal yaşlanmasıyla belirlenir. Sıcak nokta sıcaklığı arttıkça kimyasal bozunma hızlanır; 6 K kuralı, sıcaklıktaki her 6 K artışın yaşlanma hızını ikiye katladığını söyler. Nominal 98 °C referans alınır; sürekli daha yüksek sıcaklık, ömür tüketimini hızlandırır. Yük profili, ortam sıcaklığı ve soğutma koşulları gerçek yaşlanma hızını belirler. DP ve furan ölçümleri, yaşlanmanın kimyasal kanıtını sağlar. Aşırı yük kararları, ömür tüketimi hesabıyla birlikte verilmelidir."
+ },
+ {
+  "id": "eng-sizing",
+  "title": "Transformatör gücü seçimi ve derating",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-7",
+   "IEEE C57.91"
+  ],
+  "tags": [
+   "seçim",
+   "sizing",
+   "kva",
+   "güç",
+   "derating",
+   "rakım",
+   "sıcaklık",
+   "gelecek"
+  ],
+  "summary": "Yük, büyüme, ortam koşulları ve harmonikler dikkate alınarak transformatör gücünün belirlenmesi.",
+  "points": [
+   "Güç seçimi, gerçek yük ve güç faktörü üzerinden yapılır; sadece bağlı güç toplamı yeterli değildir.",
+   "Gelecek büyümesi için tipik olarak %20–30 rezerv bırakılır (proje politikasına göre).",
+   "Ortam sıcaklığı 40 °C üzerinde veya rakım 1000 m üzerinde ise derating gerekir.",
+   "Harmonik yükler, K-faktörü veya derating ile dikkate alınmalıdır.",
+   "Motor kalkışı ve darbeli yükler, gerilim düşümü ve termal zorlanma açısından değerlendirilir.",
+   "Paralel çalışma veya yedeklilik ihtiyacı, toplam kapasiteyi ve işletme stratejisini etkiler.",
+   "Aşırı boyutlandırma, düşük yükte verim kaybı ve yüksek boşta kayıp demektir; optimum nokta hedeflenmelidir.",
+   "İleride harmonik/EV şarj yükü artışı öngörülüyorsa K-faktörlü seçim değerlendirilmelidir."
+  ],
+  "formulas": [
+   {
+    "label": "Görünür güç",
+    "expr": "S = P / cosφ"
+   },
+   {
+    "label": "Yük faktörü",
+    "expr": "β = S / Sn"
+   },
+   {
+    "label": "Motor kalkış gerilim düşümü (yaklaşık)",
+    "expr": "ΔU% ≈ uk% × (Ikalkış/In)"
+   }
+  ],
+  "body": "Transformatör gücü, yalnızca bugünkü yüke göre değil, yük profili, büyüme ve çevresel koşullara göre seçilmelidir. Aşırı boyutlandırma boşta kayıp ve maliyeti artırırken, yetersiz güç aşırı yüklenme ve ömür kaybına yol açar. Ortam sıcaklığı, rakım ve harmonikler, etiket gücünün altında çalışmayı gerektirebilir. Motor kalkışı gibi darbeli yükler, gerilim düşümü ve koruma ayarları açısından ayrıca incelenmelidir. Doğru seçim, yük profili ve ekonomik değerlendirme ile yapılır."
+ },
+ {
+  "id": "eng-fra",
+  "title": "FRA/SFRA yorumlama ve sargı deformasyonu",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-18",
+   "IEEE C57.161"
+  ],
+  "tags": [
+   "fra",
+   "sfra",
+   "sargı",
+   "deformasyon",
+   "kısa devre",
+   "nakliye",
+   "teşhis"
+  ],
+  "summary": "Frekans tepki analizinde sapmaların anlamı, referans karşılaştırma ve sargı deformasyonu teşhisi.",
+  "points": [
+   "Düşük frekanslar (< 10 kHz) çekirdek ve manyetik devreyi yansıtır; sapma çekirdek/ topraklama sorununa işaret eder.",
+   "Orta frekanslar (10–500 kHz) sargı endüktansı ve geometrisini yansıtır.",
+   "Yüksek frekanslar (> 500 kHz) sargı kapasitansı ve bağlantı düzenini yansıtır.",
+   "Referans ölçüm, devreye almadan önce alınmalıdır; sonraki ölçümler bununla karşılaştırılır.",
+   "Kısa devre sonrası belirgin kayma, sargı burkulması veya kelepçe gevşemesi şüphesi yaratır.",
+   "Sıcaklık ve nem farkı, ölçüm koşulları farklıysa yanlış yorumlamaya yol açabilir.",
+   "FRA tek başına yeterli değildir; DGA, direnç, oran ve görsel inceleme ile birlikte değerlendirilir."
+  ],
+  "formulas": [
+   {
+    "label": "Transfer fonksiyonu",
+    "expr": "H(f) = 20·log10(Vout/Vin)"
+   }
+  ],
+  "body": "FRA/SFRA, sargıların mekanik bütünlüğünü değerlendirmenin en etkili saha yöntemlerinden biridir. Sargı geometrisi değiştiğinde kapasitans ve endüktans dağılımı değişir; bu, frekans tepkisinde karakteristik sapmalar olarak görünür. En güvenilir yorum, sağlıklı durumda alınmış referansla karşılaştırmadır. Kısa devre veya nakliye sonrası ölçüm, olası hasarın erken tespitini sağlar. Ölçüm koşullarının tekrarlanabilirliği kritik önemdedir; topraklama ve bağlantı noktaları değişmemelidir. Tek başına FRA sonucu, diğer testlerle desteklenmeden kesin karar için yeterli değildir."
+ },
+ {
+  "id": "eng-ct",
+  "title": "Akım trafosu seçimi: sınıf, burden ve ALF",
+  "category": "ENG",
+  "standards": [
+   "IEC 61869-2",
+   "IEEE C57.13"
+  ],
+  "tags": [
+   "ct",
+   "akım trafosu",
+   "burden",
+   "alf",
+   "sınıf",
+   "5p20",
+   "knee point",
+   "koruma"
+  ],
+  "summary": "Ölçüm ve koruma amaçlı akım trafolarının oran, doğruluk sınıfı, yük ve doyma davranışına göre seçimi.",
+  "points": [
+   "Ölçüm sınıfları 0,1 / 0,2 / 0,5 / 1 / 3 / 5; sayaç ve ölçüm için genellikle 0,5 veya 0,2S kullanılır.",
+   "Koruma sınıfları 5P / 10P; 5P20, ALF 20'de bileşik hatanın %5'i geçmediğini belirtir.",
+   "Burden (VA) ve güç faktörü, CT doğruluğunu doğrudan etkiler; bağlı röle ve kablo yükü hesaplanmalıdır.",
+   "Kablo direnci ve bağlantı direnci, toplam burden'a eklenir; uzun mesafelerde kritik olur.",
+   "Doyma, yüksek arıza akımlarında sekonder akımın doğrusallığını kaybetmesidir; koruma için ALF yeterli olmalıdır.",
+   "TP sınıfları (TPS/TPX/TPY/TPZ) geçici davranışın önemli olduğu diferansiyel/uzak koruma uygulamalarında kullanılır.",
+   "CT sekonderi asla açık devre bırakılmamalı; test sırasında kısa devre edilmelidir."
+  ],
+  "formulas": [
+   {
+    "label": "Burden",
+    "expr": "S = I² × (Rct + Rb + Rlead)"
+   },
+   {
+    "label": "Knee point (yaklaşık)",
+    "expr": "Vk ≈ ALF × Isn × (Rct + Rb)"
+   }
+  ],
+  "body": "Akım trafosu seçimi, ölçüm doğruluğu ve koruma güvenilirliği için kritik önemdedir. Ölçüm sınıfı, normal işletme akımlarında hatayı sınırlarken; koruma sınıfı, yüksek arıza akımlarında doyuma kadar doğru davranışı tanımlar. Burden, bağlı röle, sayaç ve kablo direnciyle birlikte hesaplanmalıdır; aşırı burden doygunluğu hızlandırır. Diferansiyel korumada CT özelliklerinin eşleşmesi ve geçici davranış önemlidir. CT sekonderinin açık devre bırakılması tehlikeli gerilimler oluşturur; test prosedürleri bu riski önlemelidir."
+ },
+ {
+  "id": "eng-vt",
+  "title": "Gerilim trafosu seçimi ve ferrorezonans",
+  "category": "ENG",
+  "standards": [
+   "IEC 61869-3",
+   "IEEE C57.13"
+  ],
+  "tags": [
+   "vt",
+   "gerilim trafosu",
+   "burden",
+   "3p",
+   "6p",
+   "ferrorezonans",
+   "kapasitif"
+  ],
+  "summary": "Gerilim trafolarının oran, sınıf, yük ve geçici davranış özelliklerine göre seçimi.",
+  "points": [
+   "Ölçüm sınıfları 0,1 / 0,2 / 0,5 / 1 / 3; koruma sınıfları 3P / 6P.",
+   "Burden, bağlı röle ve ölçüm cihazlarının toplam yüküne göre seçilir.",
+   "Gerilim faktörü 1,2 (sürekli) ve 1,9 (kısa süreli) toprak arızası davranışını belirler.",
+   "Yıldız bağlı VT'lerde nötr topraklaması, toprak arızası algılaması için uygun olmalıdır.",
+   "Kapasitif VT'ler (CVT) yüksek gerilimde ekonomik çözüm sunar; ferrorezonans riski ayrıca değerlendirilir.",
+   "Sigorta ve devre kesici koordinasyonu, VT arızalarında güvenli izolasyon sağlamalıdır.",
+   "Ferrorezonans, doymuş manyetik devre ve kapasitans etkileşimiyle aşırı gerilim üretebilir; sönümleme önlemleri gerekir."
+  ],
+  "formulas": [
+   {
+    "label": "Gerilim oranı",
+    "expr": "n = Up / Us"
+   },
+   {
+    "label": "Burden",
+    "expr": "S = U² / Zyük"
+   }
+  ],
+  "body": "Gerilim trafoları, yüksek gerilimi ölçüm ve koruma cihazlarının kullanabileceği seviyeye dönüştürür. Doğruluk sınıfı ve burden, ölçüm hatasını belirler; bağlı cihaz yükü aşırı ise hata büyür. Koruma sınıfları, arıza sırasındaki geçici davranışı tanımlar. Kapasitif VT'ler yüksek gerilimde yaygın olmakla birlikte ferrorezonans riski taşır; sönümleme ve koruma düzeni buna göre yapılmalıdır. VT sekonderinde kısa devre, aşırı akım ve tehlikeli durum yaratır; sigorta ve koruma koordinasyonu ihmal edilmemelidir."
+ },
+ {
+  "id": "eng-bushing",
+  "title": "Burç seçimi, kaçak yolu ve tanjant delta",
+  "category": "ENG",
+  "standards": [
+   "IEC 60137",
+   "IEC 60815"
+  ],
+  "tags": [
+   "burç",
+   "bushing",
+   "creepage",
+   "kaçak yolu",
+   "tanjant delta",
+   "rip",
+   "kirlilik"
+  ],
+  "summary": "Transformatör burçlarının gerilim, akım, kirlilik sınıfı ve dielektrik testlerine göre seçimi ve izlenmesi.",
+  "points": [
+   "Anma gerilimi ve LI/SI dayanımı, transformatörün yalıtım seviyesiyle uyumlu olmalıdır.",
+   "Sürekli akım ve kısa devre dayanımı, sargı anma akımı ve sistem arıza akımına göre seçilir.",
+   "Kaçak yolu, kirlilik sınıfına göre belirlenir: hafif ~20 mm/kV, orta ~25 mm/kV, ağır ~31 mm/kV.",
+   "RIP burçlarda test tap üzerinden kapasitans ve tanjant delta ölçümü yapılabilir.",
+   "Tanjant delta artışı, nem veya yaşlanma kaynaklı dielektrik kaybı gösterir; trend izlenmelidir.",
+   "Burç flanşı topraklaması ve test tap kapağı, güvenlik ve ölçüm doğruluğu için doğru bağlanmalıdır.",
+   "Sızdırmazlık ve yağ seviyesi, özellikle OIP burçlarda periyodik kontrol edilmelidir."
+  ],
+  "formulas": [
+   {
+    "label": "Kaçak yolu",
+    "expr": "L = (mm/kV) × Um"
+   }
+  ],
+  "body": "Burçlar, transformatörün dış bağlantı noktalarında hem yalıtım hem de mekanik bağlantı sağlar. Seçimde gerilim sınıfı, akım, kısa devre dayanımı ve çevresel kirlilik belirleyicidir. Kirlilik arttıkça yüzey kaçak akımları ve flaşover riski artar; kaçak yolu buna göre uzatılmalıdır. RIP burçlar, test tap sayesinde durum izlemeye olanak verir. Tanjant delta ve kapasitans trendi, burç yalıtımındaki bozunmayı erken gösterebilir. Burç arızaları ciddi yangın ve hasar riski taşıdığı için periyodik ölçüm ve termal kamera kontrolü önerilir."
+ },
+ {
+  "id": "eng-commissioning",
+  "title": "Devreye alma kontrol listesi",
+  "category": "ENG",
+  "standards": [
+   "IEEE C57.152",
+   "IEC 60076-1"
+  ],
+  "tags": [
+   "devreye alma",
+   "commissioning",
+   "kabul",
+   "test",
+   "checklist",
+   "enerjilendirme"
+  ],
+  "summary": "Yeni veya bakım sonrası transformatörün güvenli devreye alınması için yapılması gereken kontroller ve testler.",
+  "points": [
+   "Görsel kontrol: tank, burç, contalar, yağ seviyesi, silikajel, vanalar ve topraklama bağlantıları.",
+   "Yalıtım direnci (IR/PI), sargı direnci, oran ve vektör grubu ölçümleri yapılmalıdır.",
+   "Kademe değiştirici tüm kademelerde işletilmeli ve direnç/oran kontrolü yapılmalıdır.",
+   "Koruma röleleri, Buchholz, sıcaklık göstergeleri ve trip devreleri test edilmelidir.",
+   "Yağ numunesi alınmalı; DGA ve dielektrik testleri referans olarak kaydedilmelidir.",
+   "FRA referans ölçümü, ileride karşılaştırma için mutlaka alınmalıdır.",
+   "Enerjilendirme öncesi topraklama, faz sırası ve kısa devre yokluğu doğrulanmalı; enerjilendirme sonrası yük ve sıcaklık izlenmelidir.",
+   "Termal kamera ile bağlantı noktaları ve burçlar kontrol edilmelidir."
+  ],
+  "formulas": [],
+  "body": "Devreye alma, transformatörün fabrika performansının saha koşullarında doğrulanmasıdır. Görsel kontroller; nakliye ve montaj kaynaklı hasarları, yağ kaçaklarını ve bağlantı hatalarını yakalar. Elektriksel testler; sargı bütünlüğü, oran, vektör grubu ve yalıtım durumunu doğrular. Koruma rölelerinin trip testleri, arıza durumunda güvenli çalışmayı garanti eder. DGA ve FRA referanslarının alınması, ilerideki teşhis için kritik önemdedir. Enerjilendirme sonrası ilk saatlerde yük, sıcaklık ve ses normalden sapma açısından izlenmelidir."
+ },
+ {
+  "id": "eng-maintenance",
+  "title": "Periyodik bakım planı ve izleme",
+  "category": "ENG",
+  "standards": [
+   "IEC 60422",
+   "IEEE C57.93",
+   "IEEE C57.152"
+  ],
+  "tags": [
+   "bakım",
+   "maintenance",
+   "periyodik",
+   "izleme",
+   "dga",
+   "termal",
+   "oltc"
+  ],
+  "summary": "Transformatörlerde görsel kontrol, yağ analizi, koruma testi ve kademe değiştirici bakımının planlanması.",
+  "points": [
+   "Görsel kontrol: yağ seviyesi, kaçak, pas, silikajel rengi, burç durumu ve topraklama; 3–6 ayda bir.",
+   "Yağ testleri ve DGA: yıllık veya kritik transformatörlerde daha sık.",
+   "Burç tanjant delta ve kapasitans ölçümü: 3–6 yılda bir veya şüphe halinde.",
+   "Koruma ve trip devrelerinin testi: yıllık veya mevzuatın öngördüğü aralıkta.",
+   "OLTC bakımı: kademe sayacı ve üretici önerisine göre; yağ ve kontak kontrolü.",
+   "Termal kamera ile bağlantı ve burç kontrolü: yıllık, yük altında.",
+   "Soğutma fanı/pompa, hava kurutucu ve contalar: performans ve sızdırmazlık kontrolü.",
+   "Bakım kararları, test trendleri ve risk değerlendirmesine dayanmalıdır."
+  ],
+  "formulas": [],
+  "body": "Periyodik bakım, transformatör güvenilirliğini korumanın temelidir. Görsel kontroller sızıntı, korozyon ve yağ seviyesi gibi erken uyarıları yakalar. DGA ve yağ testleri, iç durumu tahribatsız izler; trend analizi tek ölçümden daha değerlidir. Burç ve bağlantı noktalarının termal kamera ile kontrolü, ısınma kaynaklı arızaları önler. OLTC bakımı, işletme sayısına ve üretici önerisine göre planlanmalıdır. Bakım aralıkları, ekipmanın kritikliği ve saha koşullarına göre uyarlanmalıdır."
+ },
+ {
+  "id": "eng-failures",
+  "title": "Yaygın arıza nedenleri ve belirtileri",
+  "category": "ENG",
+  "standards": [
+   "IEEE C57.125",
+   "IEC 60422",
+   "IEC 60599"
+  ],
+  "tags": [
+   "arıza",
+   "failure",
+   "nem",
+   "kısmi deşarj",
+   "kısa devre",
+   "bushing",
+   "oltc",
+   "teşhis"
+  ],
+  "summary": "Transformatör arızalarının başlıca nedenleri, erken belirtileri ve teşhis yaklaşımı.",
+  "points": [
+   "Nem: yalıtım dayanımını düşürür, kâğıt yaşlanmasını hızlandırır; yağ testi ve kurutma ile izlenir.",
+   "Kısmi deşarj: yalıtım boşluklarında ilerleyen bozunma; PD ölçümü ve DGA ile tespit.",
+   "Kısa devre kaynaklı sargı deformasyonu: FRA, direnç ve oran testleriyle anlaşılır.",
+   "OLTC arızaları: kontak aşınması, geçiş direnci ve mekanik sorunlar; DGA ve işletme sayısı izlenir.",
+   "Burç arızaları: tanjant delta artışı, sızıntı ve yüzey kirliliği; termal ve dielektrik testler.",
+   "Soğutma arızası: fan/pompa durması, yüksek sıcaklık; alarm ve bakım.",
+   "Harmonik/aşırı yük: sıcak nokta artışı ve hızlandırılmış yaşlanma.",
+   "Yıldırım/aşırı gerilim: yalıtım delinmesi; parafudr ve yalıtım koordinasyonu ile önlenir."
+  ],
+  "formulas": [],
+  "body": "Transformatör arızaları genellikle tek bir nedenden değil, birkaç faktörün birleşmesinden kaynaklanır. Nem ve kısmi deşarj, yalıtım bozunmasının en yaygın başlangıçlarıdır. Kısa devreler sargıda mekanik deformasyon bırakabilir; bu hasar FRA ile tespit edilebilir. OLTC ve burçlar, hareketli ve dış etkilere açık bileşenler olarak arıza istatistiklerinde öne çıkar. Soğutma arızası ve harmonik yük, termal sınırların aşılmasına yol açar. Erken teşhis, DGA, PD, FRA ve termal izlemenin birlikte kullanılmasıyla mümkündür."
+ },
+ {
+  "id": "eng-earthing-transformer",
+  "title": "Topraklama transformatörü ve oto transformatör",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-1",
+   "IEC 60076-6"
+  ],
+  "tags": [
+   "topraklama transformatörü",
+   "zigzag",
+   "earthing transformer",
+   "oto transformatör",
+   "autotransformer",
+   "nötr"
+  ],
+  "summary": "Yıldız noktası olmayan sistemlerde nötr oluşturma ve oto transformatörlerin yapısal özellikleri.",
+  "points": [
+   "Zigzag bağlı topraklama transformatörü, yapay nötr noktası oluşturur ve sıfır bileşen akımı sağlar.",
+   "Topraklama transformatörü kısa süreli (örn. 10 s) arıza akımına göre boyutlandırılır.",
+   "Nötr topraklama direnci (NGR) veya reaktörü, toprak arıza akımını sınırlar.",
+   "Oto transformatör, seri ve ortak (şönt) sargılardan oluşur; oran 1'e yakınken ekonomiktir.",
+   "Oto transformatörde geçiş empedansı düşüktür; kısa devre akımı ve topraklama tasarımı buna göre yapılmalıdır.",
+   "Üçüncü (delta) sargı, harmonik akımlar ve nötr stabilizasyonu için kullanılabilir.",
+   "Nötr noktasının yalıtım seviyesi, topraklama biçimine göre belirlenir."
+  ],
+  "formulas": [
+   {
+    "label": "Toprak arıza akımı (NGR)",
+    "expr": "If ≈ Ufaz / R"
+   }
+  ],
+  "body": "Topraklama transformatörleri, deltası yalıtılmış veya yıldız noktası olmayan sistemlerde yapay nötr oluşturur. Zigzag bağlantı, sıfır bileşen akımına düşük empedans sunarken pozitif bileşende yüksek empedans sağlar. NGR veya topraklama reaktörü, toprak arıza akımını sınırlayarak ekipman ve personel güvenliğini artırır. Oto transformatörler, oran 1'e yakın olduğunda daha küçük ve verimli olabilir; ancak geçiş empedansı düşük olduğu için kısa devre akımı daha yüksektir. Üçüncü delta sargı, harmonikler ve nötr stabilizasyonu için önemli bir tasarım aracıdır."
+ },
+ {
+  "id": "eng-harmonics",
+  "title": "Harmonikler, K-faktörü ve nötr akımı",
+  "category": "ENG",
+  "standards": [
+   "IEEE C57.110",
+   "IEC 60076-11"
+  ],
+  "tags": [
+   "harmonik",
+   "thd",
+   "k-factor",
+   "nötr",
+   "derating",
+   "nonlinear",
+   "ev şarj",
+   "ups"
+  ],
+  "summary": "Harmonik yüklerin transformatör kayıpları, sıcak noktası ve nötr akımı üzerindeki etkisi.",
+  "points": [
+   "Harmonik akımlar, sargıda cilt etkisi ve kaçak akı kayıplarını artırır.",
+   "K-faktörü, yükün harmonik içeriğini tek sayıyla ifade eder ve transformatör seçiminde kullanılır.",
+   "Üçüncü harmonik ve katları, yıldız bağlı sistemlerde nötr akımını artırır.",
+   "Nötr kesiti ve koruma, harmonik yüklerde ayrıca değerlendirilmelidir.",
+   "UPS, LED, sürücü, EV şarj ve veri merkezi yükleri harmonik açısından kritik tüketicilerdir.",
+   "Harmonik analiz yapılmadan seçilen transformatör, anma gücünde bile aşırı ısınabilir.",
+   "Pasif/aktif filtreler ve K-faktörlü transformatör, harmonik etkilerini azaltır."
+  ],
+  "formulas": [
+   {
+    "label": "THD (akım)",
+    "expr": "THDi = √(ΣIh²)/I1 × 100"
+   },
+   {
+    "label": "K-faktörü",
+    "expr": "K = Σ(Ih²·h²)/Σ(Ih²)"
+   }
+  ],
+  "body": "Harmonikler, doğrusal olmayan yüklerin neden olduğu frekans bileşenleridir ve transformatörde ek kayıp ile ısınma yaratır. K-faktörü, yükün harmonik içeriğini ifade eder; K-4, K-9, K-13 gibi sınıflar transformatörün dayanımını belirtir. Üçüncü harmonik ve katları nötr iletkeninde toplanarak aşırı yüklenmeye yol açabilir. EV şarj ve veri merkezi gibi yüklerin yaygınlaşması, harmonik yönetimini daha kritik hale getirmiştir. Harmonik analiz ve uygun transformatör seçimi, ömür ve güvenilirlik açısından zorunludur."
+ },
+ {
+  "id": "eng-neutral-grounding",
+  "title": "Nötr topraklama yöntemleri",
+  "category": "ENG",
+  "standards": [
+   "IEC 60364",
+   "IEC 61936-1",
+   "IEEE C62.92"
+  ],
+  "tags": [
+   "nötr",
+   "topraklama",
+   "ngr",
+   "reaktör",
+   "izole",
+   "solid",
+   "toprak arıza"
+  ],
+  "summary": "Sistem nötrünün doğrudan, empedanslı veya izole topraklanmasının etkileri ve seçim ölçütleri.",
+  "points": [
+   "Doğrudan (solid) topraklama: yüksek toprak arıza akımı, düşük aşırı gerilim; hızlı temizleme.",
+   "Dirençli topraklama (NGR): arıza akımını sınırlar, ark riskini azaltır; sürekli veya kısa süreli olabilir.",
+   "Reaktanslı topraklama: kapasitif akımı kompanze eder; arkın kendiliğinden sönmesini hedefler.",
+   "İzole nötr: düşük arıza akımı ancak yüksek geçici aşırı gerilim ve teşhis zorluğu.",
+   "Yöntem seçimi; sistem gerilimi, arıza akımı, koruma hızı ve ekipman yalıtımına bağlıdır.",
+   "NGR direnci ve süresi, arıza akımı ve termal dayanıma göre hesaplanır.",
+   "Topraklama transformatörü veya zigzag sargı, nötr noktası olmayan sistemlerde kullanılır."
+  ],
+  "formulas": [
+   {
+    "label": "NGR direnci",
+    "expr": "R = Ufaz / If"
+   }
+  ],
+  "body": "Nötr topraklama yöntemi, toprak arıza akımının büyüklüğünü ve aşırı gerilim seviyesini belirler. Doğrudan topraklama en yüksek arıza akımını üretir; ekipman ve personel güvenliği için hızlı temizleme gerekir. Dirençli topraklama, arıza akımını sınırlayarak ark enerjisini ve termal zorlanmayı azaltır. Reaktanslı topraklama, kapasitif akımı kompanze ederek arkın sönmesine yardımcı olur. İzole sistemler düşük arıza akımı sunar ancak geçici aşırı gerilimler ve arıza yeri tespiti zorlaşır. Seçim, sistemin yalıtım seviyesi ve koruma stratejisiyle birlikte yapılmalıdır."
+ },
+ {
+  "id": "eng-voltage-drop",
+  "title": "Gerilim düşümü ve regülasyon",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076-1",
+   "IEC 60364"
+  ],
+  "tags": [
+   "gerilim düşümü",
+   "regulation",
+   "ur",
+   "ux",
+   "güç faktörü",
+   "kademe"
+  ],
+  "summary": "Empedans bileşenleri ve yük faktörü üzerinden gerilim düşümünün hesaplanması.",
+  "points": [
+   "Empedansın direnç bileşeni ur%, yük kaybı ve anma gücüyle ilişkilidir.",
+   "Reaktans bileşeni ux%, toplam empedanstan ur% çıkarılarak bulunur.",
+   "Gerilim düşümü, yük faktörü ve güç faktörüne bağlıdır; düşük cosφ daha büyük düşüm yaratır.",
+   "Kademe değiştirici, düşümü kompanze etmek için kullanılır.",
+   "Uzun kablolar ve zayıf şebekeler, transformatör dışı ek düşüm yaratır.",
+   "Gerilim düşümü, motor kalkışı ve darbeli yüklerde geçici olarak büyür."
+  ],
+  "formulas": [
+   {
+    "label": "Direnç bileşeni",
+    "expr": "ur% = (Pk/Sn) × 100"
+   },
+   {
+    "label": "Reaktans bileşeni",
+    "expr": "ux% = √(uk%² − ur%²)"
+   },
+   {
+    "label": "Gerilim düşümü",
+    "expr": "ΔU% ≈ β·(ur·cosφ + ux·sinφ)"
+   }
+  ],
+  "body": "Gerilim düşümü, transformatör empedansı üzerinden akan yük akımının neden olduğu gerilim kaybıdır. Direnç ve reaktans bileşenleri, yük kaybı ve empedanstan hesaplanır. Düşük güç faktörü, reaktif bileşen nedeniyle daha büyük düşüm yaratır. Kademe değiştirici, sekonder gerilimi istenen bantta tutmak için kullanılır. 1000 kVA, uk %6, Pk %0,95 olan bir transformatörde cosφ 0,9 için düşüm yaklaşık %3,4 mertebesindedir. Uzun besleme hatları ve motor kalkışları, toplam düşümü artırabilir."
+ },
+ {
+  "id": "eng-inrush",
+  "title": "Enerjilendirme akımı (inrush) ve etkileri",
+  "category": "ENG",
+  "standards": [
+   "IEEE C57.12.90",
+   "IEC 60076-1"
+  ],
+  "tags": [
+   "inrush",
+   "enerjilendirme",
+   "mıknatıslanma",
+   "harmonik",
+   "koruma",
+   " sympathetic"
+  ],
+  "summary": "Transformatör enerjilendirildiğinde oluşan mıknatıslanma akımı, koruma etkisi ve azaltma yöntemleri.",
+  "points": [
+   "İnrush akımı, anma akımının 6–12 katına çıkabilir ve genellikle 0,1 s içinde söner.",
+   "Çekirdek doygunluğu ve artık akı, inrush büyüklüğünü belirler; enerjilendirme anı kritiktir.",
+   "İkinci harmonik bileşen, diferansiyel korumada inrush frenlemesi için kullanılır.",
+   "Paralel transformatörlerde sempatik inrush, komşu ünitede de akım dalgalanması yaratır.",
+   "Kontrollü anahtarlama (point-on-wave), inrush akımını belirgin azaltabilir.",
+   "Sık enerjilendirme, sargı ve çekirdek üzerinde mekanik/termal zorlanma oluşturur.",
+   "İnrush, gerilim düşümü ve harmonik bozulma ile şebeke kalitesini geçici olarak etkiler."
+  ],
+  "formulas": [
+   {
+    "label": "İnrush büyüklüğü (tipik)",
+    "expr": "Iinrush ≈ 6–12 × In"
+   }
+  ],
+  "body": "Transformatör enerjilendirildiğinde çekirdek manyetik akısı ani değişir ve doygunluğa girebilir. Bu durumda anma akımının çok üzerinde mıknatıslanma akımı çeker; akım birkaç çevrim içinde söner. Diferansiyel koruma, inrush akımını iç arıza sanmaması için harmonik frenleme kullanır. Büyük transformatörlerde sempatik inrush, paralel ünitelerde de akım dalgalanmasına yol açar. Kontrollü anahtarlama, enerjilendirme anını gerilim dalgasının uygun noktasına denk getirerek etkiyi azaltır. Sık anahtarlama, mekanik ve termal zorlanmayı artırabilir."
+ },
+ {
+  "id": "eng-ventilation",
+  "title": "Trafo odası havalandırma hesabı",
+  "category": "ENG",
+  "standards": [
+   "IEC 61936-1",
+   "EKAT"
+  ],
+  "tags": [
+   "havalandırma",
+   "ventilation",
+   "trafo odası",
+   "sıcaklık",
+   "kayıp",
+   "fan"
+  ],
+  "summary": "Transformatör kayıplarını atmak için gereken hava debisinin ve havalandırma açıklıklarının hesaplanması.",
+  "points": [
+   "Havalandırma debisi, toplam kayıplara ve izin verilen sıcaklık artışına göre hesaplanır.",
+   "Daha yüksek ortam sıcaklığı, daha büyük debi veya ek soğutma gerektirir.",
+   "Giriş ve çıkış açıklıkları, hava akışını kısıtlamayacak şekilde konumlandırılmalıdır.",
+   "Sıcak hava çıkışı, insan ve ekipman güvenliği için yönlendirilmelidir.",
+   "Doğal havalandırma yetersizse fan kullanılabilir; fan arızası için alarm düşünülmelidir.",
+   "Filtre ve panjurlar, debiyi ve bakım ihtiyacını etkiler.",
+   "Yangın durumunda havalandırma davranışı, yangın stratejisiyle uyumlu olmalıdır."
+  ],
+  "formulas": [
+   {
+    "label": "Hava debisi",
+    "expr": "Q = Pkayıp / (ρ × cp × ΔT)"
+   },
+   {
+    "label": "Örnek (10 kW, ΔT 10 K)",
+    "expr": "Q ≈ 0,83 m³/s ≈ 3000 m³/h"
+   }
+  ],
+  "body": "Transformatör odası havalandırması, kayıpların ürettiği ısıyı dışarı atmak için tasarlanır. Hava debisi; toplam kayıp, hava yoğunluğu, özgül ısı ve izin verilen sıcaklık artışına göre hesaplanır. Örneğin 10 kW kayıp ve 10 K sıcaklık artışı için yaklaşık 3000 m³/h hava gerekir. Giriş ve çıkış açıklıklarının konumu, kısa devre hava akışını önleyecek şekilde seçilmelidir. Doğal havalandırma yetersizse fan kullanılır; fan arızası alarmı ve yedeklilik düşünülmelidir. Yangın durumunda havalandırmanın kapatılması veya yönlendirilmesi, yangın senaryosuyla uyumlu olmalıdır."
+ },
+ {
+  "id": "eng-standards-map",
+  "title": "Hangi soru için hangi standart? (hızlı harita)",
+  "category": "ENG",
+  "standards": [
+   "IEC 60076",
+   "IEC 61869",
+   "IEC 62271",
+   "IEEE C57",
+   "EN 50588",
+   "TS EN"
+  ],
+  "tags": [
+   "standart",
+   "harita",
+   "hangi standart",
+   "index",
+   "referans",
+   "özet"
+  ],
+  "summary": "Sık sorulan transformatör konularını ilgili standart ve mevzuatla eşleştiren hızlı referans.",
+  "points": [
+   "Genel anma, tolerans, rutin testler → IEC 60076-1 / TS EN 60076-1.",
+   "Sıcaklık artışı, yüklenme, ömür → IEC 60076-2, IEC 60076-7.",
+   "Yalıtım seviyeleri, LI/SI, PD → IEC 60076-3, IEC 60071, IEC 60270.",
+   "Kısa devre dayanımı → IEC 60076-5; hesaplama için IEC 60909.",
+   "Ses seviyesi → IEC 60076-10.",
+   "Kuru tip → IEC 60076-11; yüklenme → IEC 60076-12.",
+   "FRA → IEC 60076-18; kayıp belirsizliği → IEC 60076-19; verim → IEC 60076-20.",
+   "Aksesuar ve koruma cihazları → IEC 60076-22 serisi.",
+   "Burç → IEC 60137; OLTC → IEC 60214; yağ → IEC 60296/60422.",
+   "DGA → IEC 60567/60599; ölçü trafoları → IEC 61869; şalt → IEC 62271.",
+   "AB verim → 548/2014, EN 50588-1, EN 50708; CE → LVD/EMC/RoHS.",
+   "Türkiye → EKAT, Topraklamalar Yönetmeliği, TEİAŞ/TEDAŞ şartnameleri, TS EN."
+  ],
+  "formulas": [],
+  "body": "Standart haritası, bir sorunun hangi referansla çözüleceğini hızlıca bulmak için kullanılır. Genel ürün gereklilikleri IEC 60076-1'de; sıcaklık, yalıtım ve kısa devre gibi konular serinin alt bölümlerinde yer alır. Ölçü trafoları IEC 61869, şalt ekipmanı IEC 62271 kapsamındadır. AB pazarı için EN 50588 ve 548/2014, Türkiye için EKAT ve ilgili yönetmelikler devreye girer. Proje şartnamesinde standart numarası ve yılı açıkça belirtilmelidir. Bu harita bir başlangıç noktasıdır; nihai karar için standardın ilgili maddesi okunmalıdır."
+ }
+]

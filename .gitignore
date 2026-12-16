@@ -1,0 +1,12 @@
+# Gizli anahtar havuzu ve yerel ortam
+atlas-ai.json
+atlas-ai.json.tmp
+.env
+
+# Sanal ortam ve derleme artıkları
+.venv/
+__pycache__/
+*.pyc
+
+# Üretilen ses dosyaları (sunucu açılışta klasörü yeniden oluşturur)
+tts/

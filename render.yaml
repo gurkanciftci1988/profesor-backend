@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: profesor-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      # Aşağıdaki iki değer gizlidir; Render panelinden elle girilir.
+      - key: ASSISTANT_TOKEN
+        sync: false
+      - key: ATLAS_AI_KEYS
+        sync: false
+      - key: ASSISTANT_MODEL
+        value: lite
+      - key: TTS_ENABLED
+        value: "1"
+      # Ücretsiz sunucuda dosya sistemi geçicidir; ses yanıtın içine gömülür.
+      - key: TTS_INLINE
+        value: "1"
+      - key: TTS_NEURAL_VOICE
+        value: tr-TR-EmelNeural
