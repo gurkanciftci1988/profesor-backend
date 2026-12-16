@@ -1,0 +1,15 @@
+name: Backend'i uyanık tut
+
+# Render ücretsiz örneği 15 dakika trafik olmazsa uyur; bu iş her 10 dakikada
+# bir /health ucuna istek atarak uyanık tutar.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sağlık kontrolü
+        run: curl -fsS --max-time 30 "https://profesor-backend.onrender.com/health" || true
