@@ -42,13 +42,16 @@ kaydına eksik "sargı direnci" etiketleri eklendi.
    eşleşen kayıtta isteğe bağlı `clauses` alanı varsa korunur; yoksa atılır ve
    modelin yazdığı metin değil bilgi tabanındaki standart adı kullanılır.
 5. Teknik her yanıt (`transformer_expert`, `meeting_note`, `screen_message`,
-   doğrulanmış referansı olan ya da sorusunda teknik terim geçen) hem `reply_text`
-   hem `speak_text` sonunda kapanış notuyla biter: "İlgili madde: … Bu maddeyi
-   incelemenizi öneriyorum.", madde doğrulanamadıysa "İlgili standart: …. Madde
-   numarası bilgi tabanında doğrulanamadı; bu standardın ilgili maddesini
+   doğrulanmış referansı olan ya da sorusunda teknik terim geçen) üç parçayla biter:
+   önce "İlgili standart/mevzuat: …." satırı (referans doğrulandıysa), sonra kapanış
+   notu — madde doğrulandıysa "Bu maddeyi incelemenizi öneriyorum.", doğrulanmadıysa
+   "Madde numarası bilgi tabanında doğrulanamadı; bu standardın ilgili maddesini
    incelemenizi öneriyorum.", referans yoksa "Bu soru için doğrulanmış bir standart
-   maddesi bulunamadı; kaynağı kendiniz incelemenizi öneriyorum." Gündelik sohbete
-   not eklenmez.
+   maddesi bulunamadı; kaynağı kendiniz incelemenizi öneriyorum." — sonra da
+   "Detay ister misin?" teklifi. Gündelik sohbete bu üç parça da eklenmez. Modelin
+   kendi yazdığı standart satırı, kapanış notu ve teklif cümlesi sunucu tarafından
+   silinir; böylece tekrar oluşmaz. `speak_text` aynı ekleri kısa biçimde alır
+   ("İlgili standart: ….").
 6. Anahtar yoksa veya tüm çağrılar başarısızsa yerel yedek devreye girer:
    hesaplayıcılar → bilgi tabanı özeti + kontrol listesi (puan ≥ 15) → kapsam
    mesajı.
@@ -64,6 +67,36 @@ kaydına eksik "sargı direnci" etiketleri eklendi.
    çok turlu bağlamına ekler, yanıtta `heard_text` (duyulan/verilen metin)
    döner. Geçmiş sunucu yeniden başlasa da kaybolmaz.
 
+### Atlas kuralları (kademeli yanıt)
+
+Atlas sohbet botunun kuralları, "trafo sorusu değilse cevap verme" kuralı hariç,
+bu servise uyarlandı:
+
+- **Varsayılan yanıt kısa:** `reply_text` en fazla 5 cümle ya da 3 madde
+  (yaklaşık 90 kelime); gerekçe, hesap, tablo, test adımları ve örnek yazılmaz.
+  `speak_text` 1-3 cümle ve en fazla 40 kelimedir, liste içermez.
+- **Detay modu:** kullanıcı detay isterse yanıt düz metin ve yapılandırılmış gelir
+  (başlıklar ayrı satırda, formüller ayrı satırda, adımlar numaralı; üst sınır
+  yaklaşık 600 kelime). Teklif cümlesi tekrarlanmaz, kaynak cümlesi eklenir.
+- **Detay tetikleyicileri:** önceki yanıt "Detay ister misin?" diye bittiyse onay
+  sözcükleri (`evet`, `tamam`, `olur`, `tabii`, `detay`, `devam`, `anlat`,
+  `açıkla`, `göster`, `lütfen`, `ayrıntı`, `yes`, `ok`, `details`; en fazla 80
+  karakter) detayı açar ve konu önceki sorudur. Teklif olmadan da açık ifadeler
+  ("detaylı anlat", "adım adım", "prosedürü yaz", "karşılaştır", "tablo halinde",
+  "hesabı göster", "daha fazla detay") detayı açar.
+- **"Hayır":** kullanıcı "hayır", "kısa yeter" ya da "no" derse önceki yanıt
+  tekrarlanmaz, yeni konuya geçilir.
+- **Şartname:** yüklü şartname olmadığı için yanıt genel IEC/IEEE bilgisiyle verilir;
+  teknik yanıtta genel bilgi `[Genel IEC bilgisi]` etiketiyle ayrılır ve hangi ülke
+  ya da firma şartnamesinin uygulanacağı sorulur.
+- **Fabrika kapsamı:** ham madde tedariği, bobinaj ve sarım, çekirdek montajı,
+  tanklama, laboratuvar testleri, kalite güvence onayları ve sevkiyat süreçleri
+  kapsama alındı.
+- **Sayısal sınır:** deney prosedüründeki akım oranı, süre, sıcaklık gibi sayısal
+  değerler de bilgi tabanında yoksa yazılmaz ya da "yaygın uygulama, kaynak
+  doğrulanmadı" diye işaretlenir.
+- Model çıktı sınırı `maxOutputTokens = 4096` (Atlas ile aynı).
+
 ### Madde numarası nasıl eklenir
 
 Bilgi tabanında bugün madde numarası yoktur; bu yüzden yanıtlar standart adını
@@ -71,6 +104,21 @@ verir, madde numarasını uydurmaz. Doğrulanmış madde numaraları eklendiğin
 sistem kendiliğinden "İlgili madde: IEC 60076-1 / Madde 11.2" biçimine geçer:
 ilgili kayda `clauses` alanı ekleyin, ör. `"clauses": ["Madde 11.2 — kısa devre
 testi"]`. `kb.clauses_of()` yalnızca bu alandaki maddeleri doğrulanmış sayar.
+
+### Deney soruları
+
+Transformatör deney sorularında (sargı direnci, uygulanan gerilim, indüksiyon ve
+kısmi deşarj, oran ve bağlantı grubu, empedans ve yük kaybı, boşta kayıp, darbe
+deneyleri) sistem talimatı yanıtı IEC'ye göre ister: genel hükümler ve rutin
+deneyler → IEC 60076-1, dielektrik deneyler → IEC 60076-3, deney teknikleri →
+IEC 60060, kısmi deşarj ölçümü → IEC 60270. Aynı konuda IEEE kaydı da eşleşirse
+IEC esas alınır, IEEE yalnızca tamamlayıcı saha kılavuzu olarak anılır.
+
+Bu deneyler için eklenen kayıtlar (`test-*`, toplam 7) `dogrulama: ilk_gecis`
+alanıyla işaretlidir ve sayısal sınır içermez; yalnızca bilgi tabanında zaten
+olan değerlere atıf yaparlar. Kayıt durumu bağlama yazıldığı için model kesin
+sınırı standarttan doğrulanması gerektiğini belirtir. Sahibi doğruladığında
+`dogrulama` alanı kaldırılmalıdır.
 
 ## Çalıştırma (yerel)
 
