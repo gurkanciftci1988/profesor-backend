@@ -266,6 +266,14 @@ def _wants_detail(text: str, history: List[Dict[str, str]]) -> bool:
     return False
 
 
+def _last_question(history: List[Dict[str, str]]) -> str:
+    """Detay isteğinin hangi soruya ait olduğunu bulur."""
+    for turn in reversed(history):
+        if str(turn.get("role", "")).lower() == "user":
+            return str(turn.get("text", "")).strip()
+    return ""
+
+
 def _fmt(value: float, digits: int = 1) -> str:
     text = "{:,.{}f}".format(value, digits)
     return text.replace(",", "\u0000").replace(".", ",").replace("\u0000", ".")
@@ -386,7 +394,10 @@ def finalize_response(
             mode = mode or "transformer_expert"
             expression = expression or "TECHNICAL_FOCUS"
         else:
-            reply = "Bu soru için bilgi tabanında doğrulanmış kaynak bulunamadı; sunucuda yapay zekâ anahtarı da tanımlı değil."
+            if gemini.has_keys():
+                reply = "Modelden yanıt alınamadı; anahtar kotası dolmuş olabilir. Birazdan tekrar dener misin?"
+            else:
+                reply = "Bu soru için bilgi tabanında doğrulanmış kaynak bulunamadı; sunucuda yapay zekâ anahtarı da tanımlı değil."
             mode = mode or "casual"
             expression = expression or "IDLE"
 
@@ -737,10 +748,18 @@ async def assistant(payload: AssistantRequest, authorization: Optional[str] = He
     mode_hint = payload.mode_hint if payload.mode_hint in VALID_MODES else None
     history = clean_history(payload.history)
     detail = _wants_detail(text, history)
+    # "Evet" tek başına arandığında bilgi tabanı boş döner; detay, önceki soruya aittir.
+    topic = _last_question(history) if detail else text
+    if detail and not topic:
+        detail = False
+        topic = text
+    if detail:
+        matches = await run_in_threadpool(kbmod.search, topic, 6)
+    model_text = "Önceki sorunun detayını istiyorum: {}".format(topic) if detail else text
 
     raw = await run_in_threadpool(
         ask_model,
-        text,
+        model_text,
         mode_hint,
         payload.locale or "tr-TR",
         matches,
@@ -748,7 +767,7 @@ async def assistant(payload: AssistantRequest, authorization: Optional[str] = He
         (payload.system_directive or "").strip() or None,
         detail,
     )
-    result = finalize_response(raw, text, mode_hint, matches, detail)
+    result = finalize_response(raw, topic, mode_hint, matches, detail)
     result["heard_text"] = text
 
     audio_url = await synthesize(result["speak_text"])
