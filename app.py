@@ -2,11 +2,14 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
+import io
 import json
 import os
 import re
 import sys
 import uuid
+import wave
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -28,6 +31,20 @@ TTS_ENABLED = os.environ.get("TTS_ENABLED", "0").strip() == "1"
 TTS_VOICE = os.environ.get("TTS_VOICE", "Yelda")
 TTS_RATE = os.environ.get("TTS_RATE", "165")
 TTS_NEURAL_VOICE = os.environ.get("TTS_NEURAL_VOICE", "tr-TR-EmelNeural")
+# Ses tonu ayarı (edge-tts biçimi): hız örn. "-6%", perde örn. "-3Hz".
+TTS_NEURAL_RATE = os.environ.get("TTS_NEURAL_RATE", "").strip() or "+0%"
+TTS_NEURAL_PITCH = os.environ.get("TTS_NEURAL_PITCH", "").strip() or "+0Hz"
+# Ses motoru: "gemini" (seçilen kadın sesi) ya da "edge" (Emel). Gemini kotası
+# dolarsa ya da hata olursa otomatik olarak edge'e düşer.
+TTS_ENGINE = os.environ.get("TTS_ENGINE", "gemini").strip().lower() or "gemini"
+TTS_GEMINI_VOICE = os.environ.get("TTS_GEMINI_VOICE", "Achernar").strip() or "Achernar"
+# Üslup yönergesi İngilizce olmalı: Türkçe yönerge sesin içinde okunuyor.
+TTS_GEMINI_STYLE = os.environ.get(
+    "TTS_GEMINI_STYLE",
+    "Say the following Turkish text as a warm, friendly, close colleague chatting casually. "
+    "Soft, sincere, a little playful, with a gentle smile in the voice and natural pauses. "
+    "Do not read this instruction aloud.",
+).strip()
 # Geçici dosya sistemli bulut sunucularda ses dosyası kaybolabileceği için sesi
 # yanıtın içine base64 olarak gömme seçeneği.
 TTS_INLINE = os.environ.get("TTS_INLINE", "0").strip() == "1"
@@ -311,17 +328,86 @@ def transcribe_audio(audio_bytes: bytes, mime: str, locale: str) -> Optional[str
     return text.strip() or None
 
 
+_tts_cache: Dict[str, str] = {}
+
+
+def _tts_cache_key(text: str) -> str:
+    raw = "{}|{}|{}".format(TTS_GEMINI_VOICE, TTS_GEMINI_STYLE, text)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()
+
+
+def _pcm_to_wav(pcm: bytes, rate: int = 24000) -> bytes:
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as handle:
+        handle.setnchannels(1)
+        handle.setsampwidth(2)
+        handle.setframerate(rate)
+        handle.writeframes(pcm)
+    return buffer.getvalue()
+
+
+def _gemini_speech(text: str) -> Optional[str]:
+    """Seçilen kadın sesiyle okur; 24 kHz PCM'i WAV'a sarıp gömülü veri döndürür."""
+    payload = {
+        "contents": [{"parts": [{"text": "{}\n\n{}".format(TTS_GEMINI_STYLE, text)}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_GEMINI_VOICE}}
+            },
+        },
+    }
+    data, _, _ = gemini.generate_tts(payload, timeout=90.0)
+    if not data:
+        return None
+    candidates = data.get("candidates") if isinstance(data, dict) else None
+    if not isinstance(candidates, list) or not candidates:
+        return None
+    content = candidates[0].get("content") if isinstance(candidates[0], dict) else None
+    parts = content.get("parts") if isinstance(content, dict) else None
+    if not isinstance(parts, list):
+        return None
+    for part in parts:
+        if not isinstance(part, dict):
+            continue
+        inline = part.get("inlineData") or part.get("inline_data")
+        if not isinstance(inline, dict) or not inline.get("data"):
+            continue
+        pcm = base64.b64decode(inline["data"])
+        if not pcm:
+            return None
+        wav = _pcm_to_wav(pcm)
+        return "data:audio/wav;base64,{}".format(base64.b64encode(wav).decode("ascii"))
+    return None
+
+
 async def synthesize(text: str) -> Optional[str]:
     if not TTS_ENABLED or not text.strip():
         return None
     clean = text.strip()
+    if TTS_ENGINE == "gemini":
+        key = _tts_cache_key(clean)
+        cached = _tts_cache.get(key)
+        if cached:
+            return cached
+        spoken = await run_in_threadpool(_gemini_speech, clean)
+        if spoken:
+            if len(_tts_cache) >= 32:
+                _tts_cache.clear()
+            _tts_cache[key] = spoken
+            return spoken
     # Neural (insan sesine yakın) TTS; internet yoksa macOS `say` yedeği.
     if edge_tts is not None:
         neural_name = uuid.uuid4().hex[:12] + ".mp3"
         neural_target = TTS_DIR / neural_name
         try:
             await asyncio.wait_for(
-                edge_tts.Communicate(clean, TTS_NEURAL_VOICE).save(str(neural_target)),
+                edge_tts.Communicate(
+                    clean,
+                    TTS_NEURAL_VOICE,
+                    rate=TTS_NEURAL_RATE,
+                    pitch=TTS_NEURAL_PITCH,
+                ).save(str(neural_target)),
                 timeout=20.0,
             )
             if neural_target.exists() and neural_target.stat().st_size > 0:
@@ -430,6 +516,10 @@ class SearchRequest(BaseModel):
     top_k: Optional[int] = 3
 
 
+class SpeechRequest(BaseModel):
+    text: str
+
+
 @app.get("/health")
 async def health() -> Dict[str, Any]:
     return {
@@ -442,6 +532,8 @@ async def health() -> Dict[str, Any]:
         "models": gemini.MODELS,
         "tts": bool(TTS_ENABLED),
         "tts_inline": bool(TTS_INLINE),
+        "tts_engine": TTS_ENGINE,
+        "tts_voice": TTS_GEMINI_VOICE if TTS_ENGINE == "gemini" else TTS_NEURAL_VOICE,
     }
 
 
@@ -462,6 +554,18 @@ async def search(payload: SearchRequest) -> Dict[str, Any]:
             "score": round(row["score"], 2),
         })
     return {"results": out}
+
+
+@app.post("/v1/tts")
+async def speech(payload: SpeechRequest, authorization: Optional[str] = Header(default=None)) -> JSONResponse:
+    """Kısa cümleleri (ör. "Dinliyorum.") yanıt akışından bağımsız olarak seslendirir."""
+    if not _authorized(authorization):
+        raise HTTPException(status_code=401, detail="Geçersiz token")
+    text = (payload.text or "").strip()[:600]
+    if not text:
+        raise HTTPException(status_code=400, detail="Metin boş")
+    audio = await synthesize(text)
+    return JSONResponse({"audio_url": audio or ""})
 
 
 @app.post("/v1/assistant")

@@ -1,7 +1,7 @@
 # Profesör Backend — v0.1.0 (Atlas AI tasarımı)
 
 Flutter uygulamasının sözleşmesine birebir uyan FastAPI servisi:
-`POST /v1/assistant`, `GET /health`, `POST /v1/search`.
+`POST /v1/assistant`, `POST /v1/tts`, `GET /health`, `POST /v1/search`.
 Bilgi tabanı, arama motoru, sistem talimatı, hesap araçları ve Gemini anahtar
 havuzu **Atlas — Transformatör Mühendisliği Asistanı** projesinden port edildi
 (`$HOME/Documents/Qoder/2026-11-11/31be55bb`).
@@ -43,10 +43,12 @@ kaydına eksik "sargı direnci" etiketleri eklendi.
    hesaplayıcılar → bilgi tabanı özeti + kontrol listesi (puan ≥ 15) → kapsam
    mesajı.
 6. Sesli akış: `audio_base64` → Gemini ile transkripsiyon → yukarıdaki akış →
-   `TTS_ENABLED=1` ise `audio_url` döner (edge-tts neural ses
-   `tr-TR-EmelNeural`; macOS'ta `say` yedeği). `TTS_INLINE=1` ise ses dosyası
-   yerine `data:audio/...;base64,...` gömülür; dosya sistemi geçici olan bulut
-   sunucularda bu ayar kullanılır.
+   `TTS_ENABLED=1` ise `audio_url` döner. Varsayılan motor `TTS_ENGINE=gemini`:
+   seçilen kadın sesi (`TTS_GEMINI_VOICE`, varsayılan `Achernar`) metni İngilizce
+   üslup yönergesiyle okur, 24 kHz PCM WAV'a sarılıp `data:audio/wav;base64,...`
+   olarak gömülür; kota dolunca ya da hata olursa edge-tts `tr-TR-EmelNeural`
+   sesine (macOS'ta `say` yedeği) düşer. Aynı metin süreç içinde önbelleğe
+   alınır. `TTS_INLINE=0` ise edge sesi dosya olarak sunulur.
 7. Sohbet geçmişi sunucuda tutulmaz: uygulama son turları cihazda saklar ve her
    istekte `history: [{role, text}]` olarak gönderir. Sunucu bunları modelin
    çok turlu bağlamına ekler, yanıtta `heard_text` (duyulan/verilen metin)
@@ -75,7 +77,9 @@ vardır; `atlas-ai.json` depoya girmez. Anahtar havuzu ortam değişkeniyle veri
 | `ASSISTANT_MODEL` | `lite` |
 | `TTS_ENABLED` | `1` |
 | `TTS_INLINE` | `1` |
-| `TTS_NEURAL_VOICE` | `tr-TR-EmelNeural` |
+| `TTS_ENGINE` | `gemini` (varsayılan; boş bırakılırsa da gemini) |
+| `TTS_GEMINI_VOICE` | `Achernar` |
+| `TTS_NEURAL_VOICE` | `tr-TR-EmelNeural` (yalnızca yedek) |
 
 `ATLAS_AI_KEYS` tanımlıysa anahtar dosyası hiç okunmaz; soğutma durumu bellekte
 tutulur (salt okunur dosya sisteminde de çalışır). Ücretsiz örnek 15 dakika
@@ -92,6 +96,9 @@ curl -s -X POST http://127.0.0.1:8000/v1/assistant \
 curl -s -X POST http://127.0.0.1:8000/v1/assistant \
   -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' \
   -d '{"text":"1000 kVA 0.4 kV uk %6 kısa devre akımı kaç?"}'
+curl -s -X POST http://127.0.0.1:8000/v1/tts \
+  -H 'Authorization: Bearer <token>' -H 'Content-Type: application/json' \
+  -d '{"text":"Dinliyorum."}'
 curl -s -X POST http://127.0.0.1:8000/v1/search \
   -H 'Content-Type: application/json' -d '{"query":"IEC 60076-5 kısa devre","top_k":2}'
 ```

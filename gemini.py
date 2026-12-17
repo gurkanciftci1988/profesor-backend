@@ -19,6 +19,7 @@ KEYS_ENV = os.environ.get("ATLAS_AI_KEYS", "").strip()
 MODELS = {
     "standart": os.environ.get("GEMINI_MODEL_STANDART", "gemini-3.6-flash"),
     "lite": os.environ.get("GEMINI_MODEL_LITE", "gemini-3.5-flash-lite"),
+    "tts": os.environ.get("GEMINI_MODEL_TTS", "gemini-2.5-flash-preview-tts"),
 }
 DEFAULT_MODEL = "standart"
 FALLBACK_MODEL = "lite"
@@ -290,6 +291,11 @@ def generate(payload: Dict[str, Any], model_key: str = DEFAULT_MODEL, timeout: f
         if status not in (429, 503):
             break
     return None, last_payload, last_status, used
+
+
+def generate_tts(payload: Dict[str, Any], timeout: float = 90.0) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], int]:
+    """Ses modeli için anahtar havuzunu sırayla dener; 429'da anahtarı soğutur."""
+    return _post_model("tts", payload, timeout)
 
 
 def extract_text(data: Dict[str, Any]) -> Tuple[str, Optional[str]]:
