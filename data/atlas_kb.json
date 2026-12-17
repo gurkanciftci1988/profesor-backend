@@ -2904,5 +2904,182 @@
   ],
   "formulas": [],
   "body": "Standart haritası, bir sorunun hangi referansla çözüleceğini hızlıca bulmak için kullanılır. Genel ürün gereklilikleri IEC 60076-1'de; sıcaklık, yalıtım ve kısa devre gibi konular serinin alt bölümlerinde yer alır. Ölçü trafoları IEC 61869, şalt ekipmanı IEC 62271 kapsamındadır. AB pazarı için EN 50588 ve 548/2014, Türkiye için EKAT ve ilgili yönetmelikler devreye girer. Proje şartnamesinde standart numarası ve yılı açıkça belirtilmelidir. Bu harita bir başlangıç noktasıdır; nihai karar için standardın ilgili maddesi okunmalıdır."
+ },
+ {
+  "id": "test-winding-resistance",
+  "title": "Sargı direnci ölçümü (rutin deney)",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-1"
+  ],
+  "tags": [
+   "sargı direnci",
+   "winding resistance",
+   "dc direnç",
+   "direnç testi",
+   "rutin test",
+   "rutin deney"
+  ],
+  "summary": "Her ünitede uygulanan rutin deneydir; sargı dirençleri doğru akımla ölçülür ve sonuç sargı sıcaklığıyla birlikte değerlendirilir.",
+  "points": [
+   "Amaç: sargı iletkenlerinin ve bağlantıların bütünlüğünü, kademe bağlantılarının doğruluğunu doğrulamak.",
+   "Ölçüm doğru akımla yapılır; akım kararlı olana kadar beklenir ve okuma alınır.",
+   "Her faz ve varsa her kademe için ölçüm alınır; kademe değiştirici tüm kademelerde işletilerek ölçülür.",
+   "Sargı sıcaklığı ölçümle birlikte kaydedilir; karşılaştırma aynı referans sıcaklığa düzeltilerek yapılır.",
+   "Değerlendirme fazlar arası tutarlılık ve varsa önceki ölçümle karşılaştırma üzerinden yapılır; sayısal sınır standardın sürümünden ve sözleşmeden doğrulanmalıdır.",
+   "Ölçüm öncesi transformatör enerjisiz olmalı, sargılar deşarj edilmeli; ölçüm sonrası sargılar yeniden deşarj edilmelidir."
+  ],
+  "dogrulama": "ilk_gecis"
+ },
+ {
+  "id": "test-applied-voltage",
+  "title": "Uygulanan gerilim (AC dayanım) deneyi",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-3",
+   "IEC 60060-1"
+  ],
+  "tags": [
+   "uygulanan gerilim",
+   "gerilim testi",
+   "ac dayanım",
+   "dielektrik deney",
+   "rutin test",
+   "rutin deney"
+  ],
+  "summary": "Sargı ile toprak ve diğer sargılar arasındaki yalıtımın dayanımını doğrulayan dielektrik deneydir; deney gerilimi anma yalıtım seviyesine göre seçilir.",
+  "points": [
+   "Deney gerilimi, transformatörün Um değerine karşılık gelen yalıtım seviyesinden alınır (bkz. IEC 60076-3 kaydı).",
+   "Gerilim, incelenen sargı ile toprak ve diğer sargılar arasına uygulanır; uygulama süresi IEC 60076-3 kaydında 1 dakika olarak verilir.",
+   "Deneyin üretimi ve ölçümü için genel kurallar IEC 60060'tedir; dalga biçimi, tepe değer ve süre raporlanır.",
+   "Kademe değiştirici ve bobin bağlantı noktaları tüm kademelerde dielektrik olarak doğrulanmalıdır.",
+   "Kısmi deşarj ölçümü ayrı bir deneydir (IEC 60270) ve indüksiyon gerilim deneyiyle birlikte yürütülür.",
+   "Yüksek gerilim işidir: yetkili personel, enerjisiz çalışma, kilitleme-etiketleme ve topraklama kuralları esastır."
+  ],
+  "dogrulama": "ilk_gecis"
+ },
+ {
+  "id": "test-induced-voltage",
+  "title": "İndüksiyon gerilim deneyi ve kısmi deşarj",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-3",
+   "IEC 60270"
+  ],
+  "tags": [
+   "indüksiyon",
+   "indüklenmiş gerilim",
+   "kısmi deşarj",
+   "kısmi deşarj ölçümü",
+   "pd",
+   "dielektrik deney"
+  ],
+  "summary": "Sarım boyunca ve sargılar arası yalıtımı doğrulayan deneydir; kısmi deşarj ölçümüyle birlikte uygulanır.",
+  "points": [
+   "Deney, sargıda indüklenen gerilimle yapılır; sarım ve sargılar arası yalıtımın dayanımını doğrular.",
+   "Kısmi deşarj ölçümü IEC 60270'e göre ayrı bir deney olarak yürütülür ve sonuçlar raporlanır.",
+   "Kısmi deşarj sınırı IEC 60076-3 kaydında verilir; kesin değer standart tablosundan ve sözleşmeden doğrulanır.",
+   "Deney sırasında gerilim, süre ve kısmi deşarj seviyesi kayıt altına alınmalıdır."
+  ],
+  "dogrulama": "ilk_gecis"
+ },
+ {
+  "id": "test-ratio-vector",
+  "title": "Dönüş oranı ve bağlantı grubu ölçümü",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-1"
+  ],
+  "tags": [
+   "dönüş oranı",
+   "oran testi",
+   "bağlantı grubu",
+   "vektör grubu",
+   "rutin test",
+   "rutin deney"
+  ],
+  "summary": "Gerilim oranının ve bağlantı grubunun beyan değerleriyle uyumunu doğrulayan rutin deneydir.",
+  "points": [
+   "Oran, tüm kademelerde ve her faz için ölçülür; kademe değiştirici tüm konumlarda kontrol edilir.",
+   "Bağlantı grubu beyan edilen grupla karşılaştırılır ve faz sırası doğrulanır.",
+   "Oran toleransı IEC 60076-1 kaydında beyan edilen oranın ±%0,5'i olarak verilir.",
+   "Ölçüm öncesi transformatör enerjisiz olmalı ve sargılar deşarj edilmelidir."
+  ],
+  "dogrulama": "ilk_gecis"
+ },
+ {
+  "id": "test-impedance-load-loss",
+  "title": "Kısa devre empedansı ve yük kaybı ölçümü",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-1"
+  ],
+  "tags": [
+   "empedans",
+   "uk",
+   "kısa devre gerilimi",
+   "yük kaybı",
+   "kısa devre testi",
+   "rutin test",
+   "rutin deney"
+  ],
+  "summary": "Kısa devre gerilimi (uk) ve yük kaybının beyan değerleriyle uyumunu doğrulayan rutin deneydir.",
+  "points": [
+   "Ölçüm, bir sargı kısa devre edilmişken diğer sargıdan anma frekansında gerilim uygulanarak yapılır.",
+   "Kısa devre gerilimi ve yük kaybı, ölçüm sıcaklığı referans sıcaklığa düzeltilerek değerlendirilir.",
+   "Empedans toleransı IEC 60076-1 kaydında beyan değerin ±%7,5'i, uk < %10 olan transformatörlerde ±%10 olarak verilir.",
+   "Yük kaybı toleransı aynı kayıtta +%15 olarak verilir."
+  ],
+  "dogrulama": "ilk_gecis"
+ },
+ {
+  "id": "test-no-load",
+  "title": "Boşta kayıp ve boşta akım ölçümü",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-1"
+  ],
+  "tags": [
+   "boşta kayıp",
+   "boşta akım",
+   "demir kaybı",
+   "no-load",
+   "rutin test",
+   "rutin deney"
+  ],
+  "summary": "Çekirdek kayıplarını ve boşta akımı doğrulayan rutin deneydir.",
+  "points": [
+   "Ölçüm, ikincil sargı açık devre iken birincil sargıdan anma gerilimi ve frekansı uygulanarak yapılır.",
+   "Boşta kayıp ve boşta akım birlikte kaydedilir; uygulanan gerilim ve frekans raporlanır.",
+   "Boşta kayıp toleransı IEC 60076-1 kaydında +%15 olarak verilir.",
+   "Gerilim dalga biçimi ve frekansın anma değerinde olması sonucu etkiler."
+  ],
+  "dogrulama": "ilk_gecis"
+ },
+ {
+  "id": "test-impulse",
+  "title": "Yıldırım ve anahtarlama darbesi deneyleri",
+  "category": "IEC",
+  "standards": [
+   "IEC 60076-3",
+   "IEC 60060-1"
+  ],
+  "tags": [
+   "yıldırım darbesi",
+   "anahtarlama darbesi",
+   "li",
+   "si",
+   "bil",
+   "tip testi",
+   "darbe deneyi"
+  ],
+  "summary": "Yalıtımın darbe gerilimlerine dayanımını doğrulayan tip deneyleridir; dalga biçimi ve seviye yalıtım seviyesine göre seçilir.",
+  "points": [
+   "Yıldırım darbesi standart dalga biçimi 1,2/50 µs, anahtarlama darbesi 250/2500 µs'dir (IEC 60060 kaydı).",
+   "Darbe seviyeleri, transformatörün Um değerine göre IEC 60076-3 ve IEC 60071-1 tablolarından alınır.",
+   "Deneyde dalga biçimi, tepe değer ve kırpma süresi raporlanır; ölçüm belirsizliği ve hava yoğunluğu düzeltmesi sonucu etkiler.",
+   "Yüksek gerilim işidir: yetkili personel ve enerjisiz çalışma kuralları esastır."
+  ],
+  "dogrulama": "ilk_gecis"
  }
 ]

@@ -7,7 +7,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-KB_VERSION = "2026.11"
+KB_VERSION = "2026.12"
 BASE_DIR = Path(__file__).resolve().parent
 KB_PATH = Path(os.environ.get("ATLAS_KB_PATH", str(BASE_DIR / "data" / "atlas_kb.json")))
 MIN_SCORE = float(os.environ.get("KB_MIN_SCORE", "10"))
@@ -258,6 +258,8 @@ def build_context(results: List[Dict[str, Any]], max_entries: int = 5, max_chars
                 ("Formüller:\n" + formulas) if formulas else "",
                 ("Doğrulanmış maddeler: " + ", ".join(str(c) for c in entry.get("clauses") or []))
                 if entry.get("clauses") else "",
+                "Kayıt durumu: ilk geçiş — sahibi henüz doğrulamadı; kesin sınır ve madde için standarda bakılmalı."
+                if entry.get("dogrulama") else "",
                 "Ayrıntı: " + str(entry.get("body", "")),
             ] if part
         )
