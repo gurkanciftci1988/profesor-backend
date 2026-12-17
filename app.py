@@ -175,7 +175,7 @@ def try_short_circuit(q: str) -> Optional[Dict[str, Any]]:
         return None
     kv_m = re.search(r"(\d+(?:[.,]\d+)?)\s*kv\b", q, re.I)
     v_m = None if kv_m else re.search(r"(\d+(?:[.,]\d+)?)\s*v\b", q, re.I)
-    uk_m = re.search(r"(?:uk|empedans)\s*(?:%|=|:)?\s*(\d+(?:[.,]\d+)?)\s*%?", q, re.I) or re.search(r"%\s*(\d+(?:[.,]\d+)?)", q)
+    uk_m = re.search(r"(?:uk|empedans)\s*(?:%|=|:|y[uü]zde)?\s*(\d+(?:[.,]\d+)?)\s*%?", q, re.I) or re.search(r"(?:%|y[uü]zde)\s*(\d+(?:[.,]\d+)?)", q, re.I)
     if not (kv_m or v_m) or not uk_m:
         return None
     try:
