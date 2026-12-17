@@ -746,12 +746,18 @@ def ask_model(
     context = kbmod.build_context(matches)
     user_text = ("[mode_hint={}]\n{}".format(mode_hint, text)) if mode_hint else text
     model = "standart" if detail else ASSISTANT_MODEL
-    timeout = 90.0 if (detail or search) else 60.0
+    # Detay uzun sürer; toplam bütçe uygulamanın 210 sn beklemesinin altında kalır.
+    timeout = 20.0 if search else (120.0 if detail else 60.0)
     data = _call_model(context, locale, directive, detail, search, user_text, history, model, timeout)
     if data is None and search:
         # Arama kotası yoksa yanıt aramasız üretilir; arama bir süre denenmez.
         _disable_search()
-        data = _call_model(context, locale, directive, detail, False, user_text, history, model, 60.0)
+        data = _call_model(context, locale, directive, detail, False, user_text, history, model, timeout)
+    if data is None and detail and model != ASSISTANT_MODEL:
+        # Güçlü model yetişmezse hızlı modelle daha kısa ama geçerli bir detay verilir.
+        data = _call_model(
+            context, locale, directive, detail, False, user_text, history, ASSISTANT_MODEL, 45.0
+        )
     if not data:
         return None
     raw_text, _ = gemini.extract_text(data)
