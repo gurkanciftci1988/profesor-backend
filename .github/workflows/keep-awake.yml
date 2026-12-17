@@ -12,4 +12,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Sağlık kontrolü
-        run: curl -fsS --max-time 30 "https://profesor-backend.onrender.com/health" || true
+        run: curl -fsS --max-time 30 "https://profesor-backend-b5lq.onrender.com/health" || true
