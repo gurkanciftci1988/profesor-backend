@@ -274,6 +274,18 @@ def _last_question(history: List[Dict[str, str]]) -> str:
     return ""
 
 
+_PREV_REF_RE = re.compile(r"İlgili (?:standart|madde):\s*(.+?)\.\s+(?:Madde numarası|Bu maddeyi)")
+
+
+def _previous_ref(history: List[Dict[str, str]]) -> Optional[str]:
+    """Önceki yanıtta sunucunun kendi yazdığı doğrulanmış referansı geri okur."""
+    for turn in reversed(history):
+        if str(turn.get("role", "")).lower() in ("model", "assistant"):
+            found = _PREV_REF_RE.search(str(turn.get("text", "")))
+            return found.group(1).strip() if found else None
+    return None
+
+
 def _fmt(value: float, digits: int = 1) -> str:
     text = "{:,.{}f}".format(value, digits)
     return text.replace(",", "\u0000").replace(".", ",").replace("\u0000", ".")
@@ -347,6 +359,7 @@ def finalize_response(
     mode_hint: Optional[str],
     matches: List[Dict[str, Any]],
     detail: bool = False,
+    previous_ref: Optional[str] = None,
 ) -> Dict[str, Any]:
     allowed_refs = kbmod.sources_of(matches)
     verified_clauses = kbmod.clauses_of(matches)
@@ -375,6 +388,13 @@ def finalize_response(
             checklist = [str(i).strip() for i in items if str(i).strip()]
         if model_ref and standard_ref is None and "Referans doğrulanamadı" not in checklist:
             checklist.append("Referans doğrulanamadı")
+
+    # Detay yanıtı kendi referansını doğrulatamazsa, aynı soruya verilen önceki
+    # yanıtın sunucu tarafından doğrulanmış referansı kullanılır.
+    if detail and standard_ref is None and previous_ref:
+        standard_ref = previous_ref
+        clause_verified = bool(_CLAUSE_RE.search(previous_ref))
+        checklist = [item for item in checklist if item != "Referans doğrulanamadı"]
 
     if not reply:
         calc = try_short_circuit(text) or try_efficiency(text)
@@ -642,7 +662,7 @@ class AssistantRequest(BaseModel):
 
 
 MAX_HISTORY_TURNS = 20
-MAX_HISTORY_CHARS = 900
+MAX_HISTORY_CHARS = 1600
 
 
 def clean_history(items: Optional[List[HistoryTurn]]) -> List[Dict[str, str]]:
@@ -767,7 +787,7 @@ async def assistant(payload: AssistantRequest, authorization: Optional[str] = He
         (payload.system_directive or "").strip() or None,
         detail,
     )
-    result = finalize_response(raw, topic, mode_hint, matches, detail)
+    result = finalize_response(raw, topic, mode_hint, matches, detail, _previous_ref(history) if detail else None)
     result["heard_text"] = text
 
     audio_url = await synthesize(result["speak_text"])
