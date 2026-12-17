@@ -700,7 +700,8 @@ def ask_model(
     system_prompt = build_system_prompt(context, locale, directive, detail=detail)
     user_text = ("[mode_hint={}]\n{}".format(mode_hint, text)) if mode_hint else text
     payload = gemini.generate_payload(system_prompt, [{"text": user_text}], history=history, max_tokens=4096)
-    data, _, _, _ = gemini.generate(payload, ASSISTANT_MODEL, timeout=60.0)
+    # Detay yanıtı uzun ve yapılandırılmış olmalı; kısalık sınırına uymayan model kullanılır.
+    data, _, _, _ = gemini.generate(payload, "standart" if detail else ASSISTANT_MODEL, timeout=90.0 if detail else 60.0)
     if not data:
         return None
     raw_text, _ = gemini.extract_text(data)
