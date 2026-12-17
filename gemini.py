@@ -228,7 +228,9 @@ def retry_seconds(payload: Dict[str, Any]) -> int:
     return QUOTA_COOLDOWN if quota_is_daily(payload) else RATE_COOLDOWN
 
 
-def _post_model(model_key: str, payload: Dict[str, Any], timeout: float) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], int]:
+def _post_model(
+    model_key: str, payload: Dict[str, Any], timeout: float, cool_on_quota: bool = True
+) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], int]:
     endpoint = "{}/models/{}:generateContent".format(PROVIDER_BASE, MODELS[model_key])
     tried = set()
     last_payload: Optional[Dict[str, Any]] = None
@@ -262,7 +264,8 @@ def _post_model(model_key: str, payload: Dict[str, Any], timeout: float) -> Tupl
         message = ((parsed or {}).get("error") or {}).get("message") or ""
         last_payload, last_status = parsed, res.status_code
         if res.status_code == 429:
-            _mark_cooldown(key, model_key, retry_seconds(parsed), message)
+            if cool_on_quota:
+                _mark_cooldown(key, model_key, retry_seconds(parsed), message)
             continue
         if res.status_code in (401, 403):
             _mark_cooldown(key, model_key, 3600, message)
@@ -276,7 +279,12 @@ def _post_model(model_key: str, payload: Dict[str, Any], timeout: float) -> Tupl
     return None, last_payload, last_status or 502
 
 
-def generate(payload: Dict[str, Any], model_key: str = DEFAULT_MODEL, timeout: float = 60.0) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], int, str]:
+def generate(
+    payload: Dict[str, Any],
+    model_key: str = DEFAULT_MODEL,
+    timeout: float = 60.0,
+    cool_on_quota: bool = True,
+) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], int, str]:
     """Atlas akışı: seçilen model önce, 429/503 veya boş havuzda diğer model yedek."""
     order = [FALLBACK_MODEL, DEFAULT_MODEL] if model_key == FALLBACK_MODEL else [model_key, FALLBACK_MODEL]
     last_payload: Optional[Dict[str, Any]] = None
@@ -284,7 +292,7 @@ def generate(payload: Dict[str, Any], model_key: str = DEFAULT_MODEL, timeout: f
     used = model_key
     for candidate in order:
         used = candidate
-        data, failure, status = _post_model(candidate, payload, timeout)
+        data, failure, status = _post_model(candidate, payload, timeout, cool_on_quota)
         if data is not None:
             return data, None, status, candidate
         last_payload, last_status = failure, status
@@ -323,6 +331,7 @@ def generate_payload(
     json_mode: bool = True,
     max_tokens: int = 2048,
     history: Optional[List[Dict[str, str]]] = None,
+    search: bool = False,
 ) -> Dict[str, Any]:
     config: Dict[str, Any] = {
         "temperature": 0.35,
@@ -348,7 +357,7 @@ def generate_payload(
         contents[-1]["parts"].extend(parts)
     else:
         contents.append({"role": "user", "parts": parts})
-    return {
+    payload: Dict[str, Any] = {
         "system_instruction": {"parts": [{"text": system_text}]},
         "contents": contents,
         "generationConfig": config,
@@ -359,3 +368,6 @@ def generate_payload(
             {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_ONLY_HIGH"},
         ],
     }
+    if search:
+        payload["tools"] = [{"google_search": {}}]
+    return payload

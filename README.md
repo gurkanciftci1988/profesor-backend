@@ -97,6 +97,25 @@ bu servise uyarlandı:
   doğrulanmadı" diye işaretlenir.
 - Model çıktı sınırı `maxOutputTokens = 4096` (Atlas ile aynı).
 
+### Kişilik, web araması ve duygu
+
+- **Üslup:** telefonda yaşayan kişisel asistan; samimi, enerjik, esprili ama
+  arıza/güvenlik/kritik test sorularında önce net teknik bilgi. Yapay nezaket
+  kalıpları ("Size nasıl yardımcı olabilirim?") yok.
+- **Web araması:** yalnız teknik sorularda `google_search` aracı açılır
+  (KB eşleşmesi, `mode_hint=transformer_expert` ya da teknik ipucu). Aramalı
+  çağrıda JSON modu kapalıdır, JSON metinden çıkarılır. Lisanslı standart
+  metni kopyalanmaz; "standartta yok" denmeden önce arama denenir.
+- **Arama kotası:** aramalı çağrı başarısız olursa yanıt aramasız üretilir ve
+  arama 1 saat (`SEARCH_RETRY_SECONDS`) boyunca denenmez.
+- **Duygu:** yanıtta `emotion` alanı döner (`neutral`, `smile`, `laugh`,
+  `serious`, `sad`, `cute`). Uygulama bunu figürün tepkisine eşler: `sad` üzgün
+  tepki, `smile`/`cute`/`laugh` sevimli tepki (`laugh` ayrıca konuşma sırasında
+  kahkaha aksanı), `serious` teknik odak ifadesi.
+- **Telefon kontrolü:** tanımlı cihaz aracı yoktur; yapılmayan bir iş yapılmış
+  gibi anlatılmaz, gereken izin samimi biçimde açıklanır. Geri alınamaz ya da
+  dışa dönük işlerde kısa onay istenir.
+
 ### Madde numarası nasıl eklenir
 
 Bilgi tabanında bugün madde numarası yoktur; bu yüzden yanıtlar standart adını

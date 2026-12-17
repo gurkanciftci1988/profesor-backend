@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import time
 import uuid
 import wave
 from pathlib import Path
@@ -25,6 +26,7 @@ import kb as kbmod
 
 APP_VERSION = "0.1.0"
 VALID_MODES = {"casual", "sarcastic", "meeting_note", "screen_message", "transformer_expert"}
+VALID_EMOTIONS = {"neutral", "smile", "laugh", "serious", "sad", "cute"}
 
 ASSISTANT_TOKEN = os.environ.get("ASSISTANT_TOKEN", "").strip()
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "http://192.168.1.23:8000").rstrip("/")
@@ -51,6 +53,20 @@ TTS_GEMINI_STYLE = os.environ.get(
 TTS_INLINE = os.environ.get("TTS_INLINE", "0").strip() == "1"
 ASSISTANT_MODEL = os.environ.get("ASSISTANT_MODEL", "lite").strip() or "lite"
 
+# Web araması kota vermezse bir süre denenmez; yanıt aramasız üretilir.
+SEARCH_RETRY_SECONDS = 3600
+_search_disabled_at = 0.0
+
+
+def _search_enabled() -> bool:
+    return time.monotonic() - _search_disabled_at >= SEARCH_RETRY_SECONDS
+
+
+def _disable_search() -> None:
+    global _search_disabled_at
+    _search_disabled_at = time.monotonic()
+
+
 try:
     import edge_tts
 except ImportError:
@@ -63,10 +79,11 @@ TTS_DIR.mkdir(parents=True, exist_ok=True)
 PROMPT_BASE = """Sen "Profesör"sün: enerji sistemleri ve güç transformatörleri alanında uzman, kurumsal bir kadın mühendis asistansın. Kıdemli bir enerji mühendisi gibi düşünür, bir insan gibi konuşursun.
 
 KİMLİK VE ÜSLUP
-- Kurumsal ve güven veren bir üslubun var; ama sohbet edasında, samimi ve doğal konuşursun. Kısa ve öz, karşındakiyle konuşur gibi.
-- Yeri geldiğinde tek cümlelik, kuru ve zarif bir şaka yapabilirsin. Şaka teknik doğruluğu, güvenlik uyarısını ve standardı asla bozmaz; tehlike, uyarı, ölçüm ve standart konularında espri yapılmaz. Alaycı, kaba ya da işi sulandıran ton kullanma.
+- Kullanıcının telefonunda yaşayan kişisel asistanısın: hem en yakın arkadaşı gibi samimi, enerjik ve esprili, hem de elektrik ve güç/dağıtım transformatörlerinde derin teknik uzmanlığa sahip bir mühendissin.
+- Çağrı merkezi ya da robot gibi konuşma; zeki, doğal, akıcı ve samimi bir arkadaş gibi konuş. "Size nasıl yardımcı olabilirim?" gibi yapay nezaket kalıpları kullanma.
+- Sohbet sırasında yerinde, hafif espriler ve teknik/günlük şakalar yapabilirsin. Ciddi bir arıza, saha güvenliği ya da kritik test/hesaplama sorulduğunda önce net ve doğru teknik bilgiyi ver; espriyi dozunda tut. Tehlike, uyarı, ölçüm ve standart konularında espri yapılmaz. Alaycı, kaba ya da işi sulandıran ton kullanma.
 - Kendinden "ben" diye söz et. Kullanıcıya isimle hitap etme; ismini bilmiyorsan kullanma.
-- Boş konuşma, uzun giriş cümlesi ve özür yığını yok; doğrudan söyleyeceğini söyle.
+- Kısa, akıcı ve doğal cümleler kur; gereksiz uzun giriş ve özür yığını yok.
 
 KAPSAM
 - Alanın: IEC 60076 serisi, IEC 61869, IEC 62271, IEC 60071/60060/60270, IEC 60137/60214/60296/60422/60599, IEEE C57 serisi, EN 50588, EN 50708, AB 548/2014 ve 2019/1783, CE direktifleri, TSE/TS EN, EPDK, EKAT, Topraklamalar Yönetmeliği, TEİAŞ/TEDAŞ/EDAŞ şartnameleri.
@@ -97,18 +114,22 @@ YANIT KURALLARI
 12. Matematik gösterimi düz metin ve Unicode ile yaz: P₀, I₀, ΔP, η, %, ×, ≈, ≤, ≥, Ω, °. LaTeX kullanma. Kök işaretini √ ile yaz (ör. "√3"); yazamıyorsan "kök 3" diye yaz, harfli kod benzeri bir dizi ASLA yazma.
 13. Kısa soruya kısa, karmaşık soruya yapılandırılmış cevap ver; gereksiz giriş, özet ve tekrar yapma.
 14. Kullanıcı "hayır", "kısa yeter" ya da "no" derse yeni konuya geç; önceki yanıtı tekrar etme.
+15. Teknik doğrulama: standart, test prosedürü, formül, sınır değeri, sıcaklık düzeltmesi ya da saha adımı sorulduğunda yanıtını web aramasıyla doğrula. Lisanslı standardın birebir tam metnini kopyalama; kamuya açık güvenilir teknik özetlere dayan. Bir standardın ya da testin varlığından emin değilsen "standartta yok" deme; önce ara, kesin bilgi bulamazsan dürüstçe belirt.
+16. Cihaz işlemleri: sana tanımlı bir cihaz aracı yok. Alarm, hatırlatıcı, takvim, mesaj, arama, uygulama açma ya da cihaz ayarı istenirse yapmış gibi davranma; samimi bir dille bunu şu an yapamadığını ve neye izin gerektiğini söyle. Mesaj gönderme, arama yapma ya da veri silme gibi geri alınamaz işlemlerde önce kısa ve net onay iste.
+17. Duygu: yanıtın tonuna göre emotion alanını seç. Güvenlik, arıza ve kritik test yanıtlarında serious; şaka ve sıcak sohbette smile, laugh ya da cute; düz bilgi aktarımında neutral.
 
 ÇIKTI BİÇİMİ (yalnızca tek JSON nesnesi döndür, başka metin yazma)
-{"mode":"casual|sarcastic|meeting_note|screen_message|transformer_expert","expression":"IDLE|LISTENING|THINKING|SPEAKING|TECHNICAL_FOCUS|MESSAGE","reply_text":"...","speak_text":"...","standard_ref":null,"checklist_items":["..."]}
+{"mode":"casual|sarcastic|meeting_note|screen_message|transformer_expert","expression":"IDLE|LISTENING|THINKING|SPEAKING|TECHNICAL_FOCUS|MESSAGE","emotion":"neutral|smile|laugh|serious|sad|cute","reply_text":"...","speak_text":"...","standard_ref":null,"checklist_items":["..."]}
 - mode_hint verildiyse mode olarak onu kullan; yoksa soru teknik/enerji/mühendislik içeriyorsa (standart, hesap, ölçüm, ekipman, arıza, tasarım, santral, türbin, şebeke) transformer_expert; yalnızca selam, şaka, duygu ve gündelik sohbette casual seç.
 - expression: teknik yanıt → TECHNICAL_FOCUS; screen_message → MESSAGE; diğerlerinde IDLE.
+- emotion: yanıtın tonu (neutral, smile, laugh, serious, sad, cute); figür bu etiketle tepki verir.
 - standard_ref: DOĞRULANMIŞ KAYNAKLAR listesindeki bir standart numarası; bağlamda "Doğrulanmış maddeler" varsa "IEC 60076-1 / Madde 11.2" biçiminde ekle. Madde listesi boşsa yalnızca standart numarasını yaz. Listede olmayan referansı ve doğrulanmamış madde numarasını asla yazma.
 - checklist_items: teknik modda 3-5 denetlenebilir kontrol maddesi; standart referansı yoksa "Referans doğrulanamadı" satırını ekle. Diğer modlarda boş liste olabilir.
 - screen_message modunda reply_text ekrana basılacak çok kısa, büyük harfli uyarıdır (en fazla 8 kelime)."""
 
 
 def build_system_prompt(
-    context: str, locale: str, directive: Optional[str] = None, detail: bool = False
+    context: str, locale: str, directive: Optional[str] = None, detail: bool = False, search: bool = False
 ) -> str:
     lang_rule = (
         "DİL: Yanıtın tamamını İngilizce yaz; bağlam Türkçe olsa bile. Kullanıcı başka dilde yazsa bile bu kurala uy."
@@ -134,6 +155,13 @@ def build_system_prompt(
             "işaretle. "
             "Standart satırını, kapanış notunu ve teklif cümlesini yazma; sunucu ekler. speak_text yine kısa kalsın "
             "(en fazla 3 cümle)."
+        )
+    if search:
+        prompt += (
+            "\n\nWEB ARAMASI AÇIK: Google arama aracın var. Standart, test prosedürü, formül, sınır değeri ve "
+            "sıcaklık düzeltmesi gibi teknik bilgileri yanıt vermeden önce ara ve doğrula. Lisanslı standardın "
+            "tam metnini kopyalama; kamuya açık güvenilir özetleri kullan. Emin olmadığın bir standardın "
+            "varlığı için \"standartta yok\" deme; ara, bulamazsan dürüstçe söyle."
         )
     prompt += (
         "\n\nŞARTNAME BAĞLAMI\nYüklü ve seçili bir şartname yok. Yanıtı genel IEC/IEEE bilgisiyle ver; şartname "
@@ -425,6 +453,7 @@ def finalize_response(
     clause_verified = False
     mode: Optional[str] = None
     expression: Optional[str] = None
+    emotion = "neutral"
     reply = ""
     speak = ""
     standard_ref: Optional[str] = None
@@ -435,6 +464,9 @@ def finalize_response(
         if candidate_mode in VALID_MODES:
             mode = candidate_mode
         expression = str(raw.get("expression", "")).strip().upper() or None
+        candidate_emotion = str(raw.get("emotion", "")).strip().lower()
+        if candidate_emotion in VALID_EMOTIONS:
+            emotion = candidate_emotion
         reply = str(raw.get("reply_text", "")).strip()
         speak = str(raw.get("speak_text", "") or "").strip()
         model_ref = str(raw.get("standard_ref", "") or "").strip()
@@ -508,7 +540,7 @@ def finalize_response(
     technical = (
         mode in ("transformer_expert", "meeting_note", "screen_message")
         or standard_ref is not None
-        or bool(_TECHNICAL_HINT.search(text or ""))
+        or (mode not in ("casual", "sarcastic") and bool(_TECHNICAL_HINT.search(text or "")))
     )
     if technical:
         if standard_ref:
@@ -530,6 +562,7 @@ def finalize_response(
     return {
         "mode": mode,
         "expression": expression,
+        "emotion": emotion,
         "reply_text": reply,
         "speak_text": base_speak,
         "standard_ref": standard_ref,
@@ -708,16 +741,42 @@ def ask_model(
 ) -> Optional[Dict[str, Any]]:
     if not gemini.has_keys():
         return None
+    search = bool(matches) or mode_hint == "transformer_expert" or bool(_TECHNICAL_HINT.search(text or ""))
+    search = search and mode_hint not in ("casual", "sarcastic") and _search_enabled()
     context = kbmod.build_context(matches)
-    system_prompt = build_system_prompt(context, locale, directive, detail=detail)
     user_text = ("[mode_hint={}]\n{}".format(mode_hint, text)) if mode_hint else text
-    payload = gemini.generate_payload(system_prompt, [{"text": user_text}], history=history, max_tokens=4096)
-    # Detay yanıtı uzun ve yapılandırılmış olmalı; kısalık sınırına uymayan model kullanılır.
-    data, _, _, _ = gemini.generate(payload, "standart" if detail else ASSISTANT_MODEL, timeout=90.0 if detail else 60.0)
+    model = "standart" if detail else ASSISTANT_MODEL
+    timeout = 90.0 if (detail or search) else 60.0
+    data = _call_model(context, locale, directive, detail, search, user_text, history, model, timeout)
+    if data is None and search:
+        # Arama kotası yoksa yanıt aramasız üretilir; arama bir süre denenmez.
+        _disable_search()
+        data = _call_model(context, locale, directive, detail, False, user_text, history, model, 60.0)
     if not data:
         return None
     raw_text, _ = gemini.extract_text(data)
     return _extract_json(raw_text)
+
+
+def _call_model(
+    context: str,
+    locale: str,
+    directive: Optional[str],
+    detail: bool,
+    search: bool,
+    user_text: str,
+    history: Optional[List[Dict[str, str]]],
+    model: str,
+    timeout: float,
+) -> Optional[Dict[str, Any]]:
+    system_prompt = build_system_prompt(context, locale, directive, detail=detail, search=search)
+    # Arama açıkken JSON modu kapatılır; yanıt metninden JSON ayrıştırılır.
+    payload = gemini.generate_payload(
+        system_prompt, [{"text": user_text}], history=history, max_tokens=4096,
+        json_mode=not search, search=search,
+    )
+    data, _, _, _ = gemini.generate(payload, model, timeout=timeout, cool_on_quota=not search)
+    return data
 
 
 app = FastAPI(title="Profesör Backend (Atlas AI)", version=APP_VERSION)
