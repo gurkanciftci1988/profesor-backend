@@ -101,7 +101,7 @@ YANIT KURALLARI
 - screen_message modunda reply_text ekrana basılacak çok kısa, büyük harfli uyarıdır (en fazla 8 kelime)."""
 
 
-def build_system_prompt(context: str, locale: str) -> str:
+def build_system_prompt(context: str, locale: str, directive: Optional[str] = None) -> str:
     lang_rule = (
         "DİL: Yanıtın tamamını İngilizce yaz; bağlam Türkçe olsa bile."
         if str(locale or "").lower().startswith("en")
@@ -112,6 +112,8 @@ def build_system_prompt(context: str, locale: str) -> str:
         prompt += "\n\nAŞAĞIDA YEREL BİLGİ TABANI BAĞLAMI VAR. Yanıtı bu bağlama dayandır, çelişki varsa güncel standardı öner:\n\n" + context
     else:
         prompt += "\n\nBu soru için yerel bilgi tabanında eşleşme bulunamadı; genel mühendislik bilginle yanıtla ve standard_ref alanını null bırak."
+    if directive:
+        prompt += "\n\nUYGULAMANIN ZORUNLU KURALLARI (bunlar önceliklidir):\n" + directive.strip()
     return prompt
 
 
@@ -460,11 +462,12 @@ def ask_model(
     locale: str,
     matches: List[Dict[str, Any]],
     history: Optional[List[Dict[str, str]]] = None,
+    directive: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
     if not gemini.has_keys():
         return None
     context = kbmod.build_context(matches)
-    system_prompt = build_system_prompt(context, locale)
+    system_prompt = build_system_prompt(context, locale, directive)
     user_text = ("[mode_hint={}]\n{}".format(mode_hint, text)) if mode_hint else text
     payload = gemini.generate_payload(system_prompt, [{"text": user_text}], history=history)
     data, _, _, _ = gemini.generate(payload, ASSISTANT_MODEL, timeout=60.0)
@@ -602,7 +605,15 @@ async def assistant(payload: AssistantRequest, authorization: Optional[str] = He
     mode_hint = payload.mode_hint if payload.mode_hint in VALID_MODES else None
     history = clean_history(payload.history)
 
-    raw = await run_in_threadpool(ask_model, text, mode_hint, payload.locale or "tr-TR", matches, history)
+    raw = await run_in_threadpool(
+        ask_model,
+        text,
+        mode_hint,
+        payload.locale or "tr-TR",
+        matches,
+        history,
+        (payload.system_directive or "").strip() or None,
+    )
     result = finalize_response(raw, text, mode_hint, matches)
     result["heard_text"] = text
 
