@@ -540,14 +540,23 @@ def finalize_response(
     }
 
 
+# Model bazen talimat metnini transkripsiyon diye döndürür; bu durumda ses anlaşılmamış sayılır.
+_TRANSCRIBE_LEAK_RE = re.compile(
+    r"(ses kayd[iı]n[iı] yaz|kayd[iı] yaz|dil\s*:\s*tr|konu[sş]ma tan[iı]ma motoru|yukar[iı]daki kayd)",
+    re.I,
+)
+
+
 def transcribe_audio(audio_bytes: bytes, mime: str, locale: str) -> Optional[str]:
     if not gemini.has_keys() or not audio_bytes:
         return None
     payload = gemini.generate_payload(
-        "Sen bir konuşma tanıma motorusun. Sana verilen ses kaydını olduğu gibi, ekleme ve yorum yapmadan yaz. Yalnızca metni döndür.",
+        "Sen bir konuşma tanıma motorusun. Kullanıcı sana bir ses kaydı verir; sen yalnızca kayıttaki konuşmayı "
+        "olduğu gibi yazarsın. Talimatı, açıklamayı ve yorumu asla yazmazsın; tırnak ve etiket eklemezsin. Kayıt "
+        "boşsa ya da konuşma anlaşılmıyorsa hiçbir şey yazmazsın. Dil: " + (locale or "tr-TR") + ".",
         [
             {"inline_data": {"mime_type": mime or "audio/wav", "data": base64.b64encode(audio_bytes).decode("ascii")}},
-            {"text": "Bu ses kaydını yaz. Dil: " + (locale or "tr-TR")},
+            {"text": "Kayıttaki konuşmayı yaz."},
         ],
         json_mode=False,
         max_tokens=512,
@@ -556,7 +565,10 @@ def transcribe_audio(audio_bytes: bytes, mime: str, locale: str) -> Optional[str
     if not data:
         return None
     text, _ = gemini.extract_text(data)
-    return text.strip() or None
+    text = text.strip()
+    if not text or _TRANSCRIBE_LEAK_RE.search(text):
+        return None
+    return text
 
 
 _tts_cache: Dict[str, str] = {}
