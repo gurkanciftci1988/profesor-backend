@@ -12,6 +12,7 @@ import uuid
 import wave
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import quote
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.concurrency import run_in_threadpool
@@ -79,7 +80,7 @@ HAFIZA
 - Kullanıcının verdiği bilgileri (güç, gerilim, bağlantı grubu, ölçüm değeri, yaptığı iş) sonraki turlarda kullan.
 
 YANIT KURALLARI
-1. İki metin alanı var: reply_text ekranda (teknik kartta) gösterilecek tam yanıttır; en fazla 5 cümle veya 3 madde (yaklaşık 90 kelime). speak_text sesli okunacak metindir: 1-3 cümle, en fazla 40 kelime, madde işareti ve liste yok, doğrudan bir insanla sohbet eder gibi; sesli okunacağı için kısaltma ve sembolleri açık yaz. Ayrıntılar, sayı listeleri ve kontrol maddeleri ekranda kalır, seslendirilmez. Düz metin yaz; Markdown, kod bloğu, tablo ve LaTeX kullanma. Formülü tek satır düz metin yaz ("uk% = (Uk / Un) × 100").
+1. İki metin alanı var: reply_text ekranda (teknik kartta) gösterilecek tam yanıttır; en fazla 6 cümle veya 4 madde (yaklaşık 130 kelime). speak_text sesli okunacak metindir: 1-3 cümle, en fazla 40 kelime, madde işareti ve liste yok, doğrudan bir insanla sohbet eder gibi; sesli okunacağı için kısaltma ve sembolleri açık yaz. Ayrıntılar, sayı listeleri ve kontrol maddeleri ekranda kalır, seslendirilmez. Düz metin yaz; Markdown, kod bloğu, tablo ve LaTeX kullanma. Formülü tek satır düz metin yaz ("uk% = (Uk / Un) × 100"). Yanıtın sonuna "Detay ister misin?" yazma; sunucu ekler.
 2. Standart numarası yalnızca aşağıdaki DOĞRULANMIŞ KAYNAKLAR listesinde geçiyorsa yaz. Madde numarası yalnızca bağlamdaki "Doğrulanmış maddeler" satırında açıkça yazılıysa yaz; listede yoksa madde numarası VERME, "ilgili bölüm" de yazma, maddeyi kendin hatırlamaya çalışma.
 2b. Bilgi tabanında olmayan sayısal sınır ve toleransı bir standarda atfetme. Böyle bir değeri yazman gerekiyorsa "yaygın uygulama, kaynak doğrulanmadı" diye belirt.
 3. Zorunlu (shall) ile öneri (should) arasındaki farkı belirt.
@@ -102,7 +103,9 @@ YANIT KURALLARI
 - screen_message modunda reply_text ekrana basılacak çok kısa, büyük harfli uyarıdır (en fazla 8 kelime)."""
 
 
-def build_system_prompt(context: str, locale: str, directive: Optional[str] = None) -> str:
+def build_system_prompt(
+    context: str, locale: str, directive: Optional[str] = None, detail: bool = False
+) -> str:
     lang_rule = (
         "DİL: Yanıtın tamamını İngilizce yaz; bağlam Türkçe olsa bile."
         if str(locale or "").lower().startswith("en")
@@ -115,6 +118,12 @@ def build_system_prompt(context: str, locale: str, directive: Optional[str] = No
         prompt += "\n\nBu soru için yerel bilgi tabanında eşleşme bulunamadı; genel mühendislik bilginle yanıtla ve standard_ref alanını null bırak."
     if directive:
         prompt += "\n\nUYGULAMANIN ZORUNLU KURALLARI (bunlar önceliklidir):\n" + directive.strip()
+    if detail:
+        prompt += (
+            "\n\nDETAY MODU (kullanıcı detay istedi): yanıtı kapsamlı yaz. reply_text en fazla 10 cümle "
+            "veya 6 madde (yaklaşık 250 kelime) olsun; sayısal sınırları, formülleri, ölçüm adımlarını, "
+            "tipik hataları ve uyarıları ekle. speak_text yine kısa kalsın (en fazla 3 cümle)."
+        )
     return prompt
 
 
@@ -215,6 +224,48 @@ def _closing_note(standard_ref: Optional[str], clause_verified: bool) -> str:
     )
 
 
+DETAIL_QUESTION = "Detay ister misin?"
+
+# Resmî yayıncı siteleri (adresler doğrulanmış; uydurma bağlantı üretilmez).
+_SOURCE_SITES = (
+    (re.compile(r"^IEC\b", re.I), "IEC Webstore", "https://webstore.iec.ch/en/catalogsearch/result/?q={}"),
+    (re.compile(r"^IEEE\b", re.I), "IEEE Standards", "https://standards.ieee.org/?s={}"),
+    (re.compile(r"^TS\s+EN\b", re.I), "TSE", "https://www.tse.org.tr/"),
+    (re.compile(r"^(EN|CENELEC)\b", re.I), "CEN/CENELEC", "https://standards.cencenelec.eu/"),
+    (re.compile(r"^(EU|LVD|EMC|RoHS|Ecodesign)\b", re.I), "EUR-Lex", "https://eur-lex.europa.eu/"),
+)
+
+
+def _source_site(standard_ref: Optional[str]) -> Tuple[Optional[str], Optional[str]]:
+    """Standart kodundan doğrulanmış resmî siteyi ve adresini döndürür."""
+    if not standard_ref:
+        return None, None
+    code = standard_ref.split("/")[0].strip()
+    for pattern, label, template in _SOURCE_SITES:
+        if pattern.match(code):
+            url = template.format(quote(code)) if "{}" in template else template
+            return label, url
+    return None, None
+
+
+_DETAIL_YES_RE = re.compile(
+    r"^\s*(evet|evet\s+l[uü]tfen|olur|oldu|tabii|tabi|peki|isterim|istiyorum|"
+    r"detay(\s+ver|\s+isterim|\s+istiyorum)?|detaylar[iı]?\s*(ver|istiyorum|isterim)?|"
+    r"daha\s+fazla(\s+detay)?|anlat)\b",
+    re.I,
+)
+
+
+def _wants_detail(text: str, history: List[Dict[str, str]]) -> bool:
+    """Son yanıt "Detay ister misin?" diye bittiyse ve kullanıcı olumlu cevap verdiyse."""
+    if not text or not _DETAIL_YES_RE.match(text):
+        return False
+    for turn in reversed(history):
+        if str(turn.get("role", "")).lower() in ("model", "assistant"):
+            return "detay ister" in str(turn.get("text", "")).lower()
+    return False
+
+
 def _fmt(value: float, digits: int = 1) -> str:
     text = "{:,.{}f}".format(value, digits)
     return text.replace(",", "\u0000").replace(".", ",").replace("\u0000", ".")
@@ -287,6 +338,7 @@ def finalize_response(
     text: str,
     mode_hint: Optional[str],
     matches: List[Dict[str, Any]],
+    detail: bool = False,
 ) -> Dict[str, Any]:
     allowed_refs = kbmod.sources_of(matches)
     verified_clauses = kbmod.clauses_of(matches)
@@ -368,6 +420,15 @@ def finalize_response(
         reply = (reply + " " + note).strip()
         base_speak = (base_speak + " " + note).strip()
 
+    label, url = _source_site(standard_ref)
+    if detail and url:
+        code = standard_ref.split("/")[0].strip() if standard_ref else ""
+        reply = (reply + " Resmî kaynak: {} — {} adresinde {} kodunu arayabilirsin.".format(label, url, code)).strip()
+        base_speak = (base_speak + " Resmî kaynak {} adresinde; bağlantı ekranda.".format(label)).strip()
+    if not detail:
+        reply = (reply + " " + DETAIL_QUESTION).strip()
+        base_speak = (base_speak + " " + DETAIL_QUESTION).strip()
+
     return {
         "mode": mode,
         "expression": expression,
@@ -375,6 +436,9 @@ def finalize_response(
         "speak_text": base_speak,
         "standard_ref": standard_ref,
         "checklist_items": checklist[:8],
+        "source_label": label,
+        "source_url": url,
+        "detail": detail,
     }
 
 
@@ -530,11 +594,12 @@ def ask_model(
     matches: List[Dict[str, Any]],
     history: Optional[List[Dict[str, str]]] = None,
     directive: Optional[str] = None,
+    detail: bool = False,
 ) -> Optional[Dict[str, Any]]:
     if not gemini.has_keys():
         return None
     context = kbmod.build_context(matches)
-    system_prompt = build_system_prompt(context, locale, directive)
+    system_prompt = build_system_prompt(context, locale, directive, detail=detail)
     user_text = ("[mode_hint={}]\n{}".format(mode_hint, text)) if mode_hint else text
     payload = gemini.generate_payload(system_prompt, [{"text": user_text}], history=history)
     data, _, _, _ = gemini.generate(payload, ASSISTANT_MODEL, timeout=60.0)
@@ -566,7 +631,7 @@ class AssistantRequest(BaseModel):
 
 
 MAX_HISTORY_TURNS = 20
-MAX_HISTORY_CHARS = 600
+MAX_HISTORY_CHARS = 900
 
 
 def clean_history(items: Optional[List[HistoryTurn]]) -> List[Dict[str, str]]:
@@ -671,6 +736,7 @@ async def assistant(payload: AssistantRequest, authorization: Optional[str] = He
     matches = await run_in_threadpool(kbmod.search, text, 6)
     mode_hint = payload.mode_hint if payload.mode_hint in VALID_MODES else None
     history = clean_history(payload.history)
+    detail = _wants_detail(text, history)
 
     raw = await run_in_threadpool(
         ask_model,
@@ -680,8 +746,9 @@ async def assistant(payload: AssistantRequest, authorization: Optional[str] = He
         matches,
         history,
         (payload.system_directive or "").strip() or None,
+        detail,
     )
-    result = finalize_response(raw, text, mode_hint, matches)
+    result = finalize_response(raw, text, mode_hint, matches, detail)
     result["heard_text"] = text
 
     audio_url = await synthesize(result["speak_text"])

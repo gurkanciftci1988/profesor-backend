@@ -38,21 +38,39 @@ kaydına eksik "sargı direnci" etiketleri eklendi.
    `standard_ref`, `checklist_items`).
 4. Sunucu `standard_ref` içindeki standart numarasını kaynak listesiyle
    karşılaştırır (AB↔EU, TS EN↔EN takma adlarıyla). Listede yoksa referans
-   silinir, checklist'e "Referans doğrulanamadı" eklenir.
-5. Anahtar yoksa veya tüm çağrılar başarısızsa yerel yedek devreye girer:
+   silinir, checklist'e "Referans doğrulanamadı" eklenir. Madde numarası yalnızca
+   eşleşen kayıtta isteğe bağlı `clauses` alanı varsa korunur; yoksa atılır ve
+   modelin yazdığı metin değil bilgi tabanındaki standart adı kullanılır.
+5. Teknik her yanıt (`transformer_expert`, `meeting_note`, `screen_message`,
+   doğrulanmış referansı olan ya da sorusunda teknik terim geçen) hem `reply_text`
+   hem `speak_text` sonunda kapanış notuyla biter: "İlgili madde: … Bu maddeyi
+   incelemenizi öneriyorum.", madde doğrulanamadıysa "İlgili standart: …. Madde
+   numarası bilgi tabanında doğrulanamadı; bu standardın ilgili maddesini
+   incelemenizi öneriyorum.", referans yoksa "Bu soru için doğrulanmış bir standart
+   maddesi bulunamadı; kaynağı kendiniz incelemenizi öneriyorum." Gündelik sohbete
+   not eklenmez.
+6. Anahtar yoksa veya tüm çağrılar başarısızsa yerel yedek devreye girer:
    hesaplayıcılar → bilgi tabanı özeti + kontrol listesi (puan ≥ 15) → kapsam
    mesajı.
-6. Sesli akış: `audio_base64` → Gemini ile transkripsiyon → yukarıdaki akış →
+7. Sesli akış: `audio_base64` → Gemini ile transkripsiyon → yukarıdaki akış →
    `TTS_ENABLED=1` ise `audio_url` döner. Varsayılan motor `TTS_ENGINE=gemini`:
    seçilen kadın sesi (`TTS_GEMINI_VOICE`, varsayılan `Achernar`) metni İngilizce
    üslup yönergesiyle okur, 24 kHz PCM WAV'a sarılıp `data:audio/wav;base64,...`
    olarak gömülür; kota dolunca ya da hata olursa edge-tts `tr-TR-EmelNeural`
    sesine (macOS'ta `say` yedeği) düşer. Aynı metin süreç içinde önbelleğe
    alınır. `TTS_INLINE=0` ise edge sesi dosya olarak sunulur.
-7. Sohbet geçmişi sunucuda tutulmaz: uygulama son turları cihazda saklar ve her
+8. Sohbet geçmişi sunucuda tutulmaz: uygulama son turları cihazda saklar ve her
    istekte `history: [{role, text}]` olarak gönderir. Sunucu bunları modelin
    çok turlu bağlamına ekler, yanıtta `heard_text` (duyulan/verilen metin)
    döner. Geçmiş sunucu yeniden başlasa da kaybolmaz.
+
+### Madde numarası nasıl eklenir
+
+Bilgi tabanında bugün madde numarası yoktur; bu yüzden yanıtlar standart adını
+verir, madde numarasını uydurmaz. Doğrulanmış madde numaraları eklendiğinde
+sistem kendiliğinden "İlgili madde: IEC 60076-1 / Madde 11.2" biçimine geçer:
+ilgili kayda `clauses` alanı ekleyin, ör. `"clauses": ["Madde 11.2 — kısa devre
+testi"]`. `kb.clauses_of()` yalnızca bu alandaki maddeleri doğrulanmış sayar.
 
 ## Çalıştırma (yerel)
 
