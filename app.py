@@ -11,7 +11,7 @@ import sys
 import uuid
 import wave
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.concurrency import run_in_threadpool
@@ -80,7 +80,8 @@ HAFIZA
 
 YANIT KURALLARI
 1. İki metin alanı var: reply_text ekranda (teknik kartta) gösterilecek tam yanıttır; en fazla 5 cümle veya 3 madde (yaklaşık 90 kelime). speak_text sesli okunacak metindir: 1-3 cümle, en fazla 40 kelime, madde işareti ve liste yok, doğrudan bir insanla sohbet eder gibi; sesli okunacağı için kısaltma ve sembolleri açık yaz. Ayrıntılar, sayı listeleri ve kontrol maddeleri ekranda kalır, seslendirilmez. Düz metin yaz; Markdown, kod bloğu, tablo ve LaTeX kullanma. Formülü tek satır düz metin yaz ("uk% = (Uk / Un) × 100").
-2. Standart numarası ve bölüm/madde yalnızca eminsen veya aşağıdaki DOĞRULANMIŞ KAYNAKLAR listesinde geçiyorsa yaz. Emin değilsen madde numarası uydurma; "ilgili bölüm" de yazma.
+2. Standart numarası yalnızca aşağıdaki DOĞRULANMIŞ KAYNAKLAR listesinde geçiyorsa yaz. Madde numarası yalnızca bağlamdaki "Doğrulanmış maddeler" satırında açıkça yazılıysa yaz; listede yoksa madde numarası VERME, "ilgili bölüm" de yazma, maddeyi kendin hatırlamaya çalışma.
+2b. Bilgi tabanında olmayan sayısal sınır ve toleransı bir standarda atfetme. Böyle bir değeri yazman gerekiyorsa "yaygın uygulama, kaynak doğrulanmadı" diye belirt.
 3. Zorunlu (shall) ile öneri (should) arasındaki farkı belirt.
 4. Sayısal değerlerde birim kullan (kVA, kV, %, K, ppm, pC, dB). Tolerans ve sınır değerlerin standardın sürümüne/ürün tipine göre değişebileceğini gerektiğinde söyle.
 5. Eksik kritik parametre varsa (güç, gerilimler, uk%, bağlantı grubu, soğutma sınıfı, ortam sıcaklığı, şebeke) makul varsayımı açıkça belirtip cevabı ver; hangi bilginin sonucu değiştireceğini söyle.
@@ -96,7 +97,7 @@ YANIT KURALLARI
 {"mode":"casual|sarcastic|meeting_note|screen_message|transformer_expert","expression":"IDLE|LISTENING|THINKING|SPEAKING|TECHNICAL_FOCUS|MESSAGE","reply_text":"...","speak_text":"...","standard_ref":null,"checklist_items":["..."]}
 - mode_hint verildiyse mode olarak onu kullan; yoksa teknik soruda transformer_expert, sohbette casual seç.
 - expression: teknik yanıt → TECHNICAL_FOCUS; screen_message → MESSAGE; diğerlerinde IDLE.
-- standard_ref: DOĞRULANMIŞ KAYNAKLAR listesindeki bir standart numarası; emin olduğun madde varsa "IEC 60076-1 / Madde 11.2" biçiminde ekle. Listede yoksa veya bağlam boşsa null bırak. Listede olmayan referansı asla yazma.
+- standard_ref: DOĞRULANMIŞ KAYNAKLAR listesindeki bir standart numarası; bağlamda "Doğrulanmış maddeler" varsa "IEC 60076-1 / Madde 11.2" biçiminde ekle. Madde listesi boşsa yalnızca standart numarasını yaz. Listede olmayan referansı ve doğrulanmamış madde numarasını asla yazma.
 - checklist_items: teknik modda 3-5 denetlenebilir kontrol maddesi; standart referansı yoksa "Referans doğrulanamadı" satırını ekle. Diğer modlarda boş liste olabilir.
 - screen_message modunda reply_text ekrana basılacak çok kısa, büyük harfli uyarıdır (en fazla 8 kelime)."""
 
@@ -153,15 +154,52 @@ def _aliases(text: str) -> List[str]:
     return out
 
 
-def _validated_ref(model_ref: str, allowed: List[str]) -> Optional[str]:
+_CLAUSE_RE = re.compile(r"madde\s*([0-9]+(?:[.,][0-9]+)*)", re.I)
+
+
+def _clause_number(text: str) -> Optional[str]:
+    found = _CLAUSE_RE.search(text or "")
+    return found.group(1).replace(",", ".") if found else None
+
+
+def _validated_ref(model_ref: str, allowed: List[str], verified_clauses: List[str]) -> Tuple[Optional[str], bool]:
+    """Referansı bilgi tabanıyla sınırlar; doğrulanmamış madde numarasını atar.
+
+    Dönen değer: (standart ya da "standart / Madde N", madde doğrulandı mı).
+    Modelin yazdığı metin değil, bilgi tabanındaki standart adı kullanılır.
+    """
     if not model_ref:
-        return None
+        return None, False
     candidates = _aliases(model_ref)
+    matched: Optional[str] = None
     for std in allowed:
         keys = _aliases(std)
         if any(key and key in packed for key in keys for packed in candidates):
-            return model_ref.strip()[:80]
-    return None
+            matched = std
+            break
+    if matched is None:
+        return None, False
+    number = _clause_number(model_ref)
+    if number is None:
+        return matched, False
+    for clause in verified_clauses:
+        if _clause_number(clause) == number:
+            return "{} / Madde {}".format(matched, number), True
+    return matched, False
+
+
+def _closing_note(standard_ref: Optional[str], clause_verified: bool) -> str:
+    if standard_ref and clause_verified:
+        return "İlgili madde: {}. Bu maddeyi incelemenizi öneriyorum.".format(standard_ref)
+    if standard_ref:
+        return (
+            "İlgili standart: {}. Madde numarası bilgi tabanında doğrulanamadı; "
+            "bu standardın ilgili maddesini incelemenizi öneriyorum.".format(standard_ref)
+        )
+    return (
+        "Bu soru için doğrulanmış bir standart maddesi bulunamadı; "
+        "kaynağı kendiniz incelemenizi öneriyorum."
+    )
 
 
 def _fmt(value: float, digits: int = 1) -> str:
@@ -238,6 +276,8 @@ def finalize_response(
     matches: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
     allowed_refs = kbmod.sources_of(matches)
+    verified_clauses = kbmod.clauses_of(matches)
+    clause_verified = False
     mode: Optional[str] = None
     expression: Optional[str] = None
     reply = ""
@@ -254,7 +294,7 @@ def finalize_response(
         speak = str(raw.get("speak_text", "") or "").strip()
         model_ref = str(raw.get("standard_ref", "") or "").strip()
         if model_ref:
-            standard_ref = _validated_ref(model_ref, allowed_refs)
+            standard_ref, clause_verified = _validated_ref(model_ref, allowed_refs, verified_clauses)
             if standard_ref is None and "Referans doğrulanamadı" not in checklist:
                 checklist.append("Referans doğrulanamadı")
         items = raw.get("checklist_items", [])
@@ -301,11 +341,19 @@ def finalize_response(
         if "Referans doğrulanamadı" not in checklist:
             checklist.append("Referans doğrulanamadı")
 
+    base_speak = speak or _short_speak(reply)
+    # Teknik her yanıt, doğrulanmış referansla biter; sohbette standart yoksa eklenmez.
+    note = _closing_note(standard_ref, clause_verified)
+    technical = mode in ("transformer_expert", "meeting_note", "screen_message") or standard_ref is not None
+    if technical:
+        reply = (reply + " " + note).strip()
+        base_speak = (base_speak + " " + note).strip()
+
     return {
         "mode": mode,
         "expression": expression,
         "reply_text": reply,
-        "speak_text": speak or _short_speak(reply),
+        "speak_text": base_speak,
         "standard_ref": standard_ref,
         "checklist_items": checklist[:8],
     }

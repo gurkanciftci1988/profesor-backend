@@ -256,6 +256,8 @@ def build_context(results: List[Dict[str, Any]], max_entries: int = 5, max_chars
                 "Özet: " + str(entry.get("summary", "")),
                 ("Önemli noktalar:\n" + points) if points else "",
                 ("Formüller:\n" + formulas) if formulas else "",
+                ("Doğrulanmış maddeler: " + ", ".join(str(c) for c in entry.get("clauses") or []))
+                if entry.get("clauses") else "",
                 "Ayrıntı: " + str(entry.get("body", "")),
             ] if part
         )
@@ -264,6 +266,19 @@ def build_context(results: List[Dict[str, Any]], max_entries: int = 5, max_chars
         blocks.append(block)
         used += len(block)
     return "\n\n---\n\n".join(blocks)
+
+
+def clauses_of(results: List[Dict[str, Any]], max_count: int = 8) -> List[str]:
+    """Eşleşen kayıtlarda açıkça yazılı madde numaraları; yalnızca bunlar doğrulanmış sayılır."""
+    out: List[str] = []
+    for row in results:
+        for clause in row["entry"].get("clauses") or []:
+            text = str(clause).strip()
+            if text and text not in out:
+                out.append(text)
+            if len(out) >= max_count:
+                return out
+    return out
 
 
 def sources_of(results: List[Dict[str, Any]], max_count: int = 6) -> List[str]:
