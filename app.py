@@ -7,19 +7,21 @@ import io
 import json
 import os
 import re
+import secrets
 import sys
 import time
 import uuid
 import wave
+from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import quote
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 import gemini
 import kb as kbmod
@@ -29,6 +31,19 @@ VALID_MODES = {"casual", "sarcastic", "meeting_note", "screen_message", "transfo
 VALID_EMOTIONS = {"neutral", "smile", "laugh", "serious", "sad", "cute"}
 
 ASSISTANT_TOKEN = os.environ.get("ASSISTANT_TOKEN", "").strip()
+# Token tanımlı değilse sunucu varsayılan olarak tüm korumalı istekleri reddeder.
+# Yalnızca yerel geliştirmede ALLOW_OPEN_ACCESS=1 ile tokensız çalıştırılabilir.
+ALLOW_OPEN_ACCESS = os.environ.get("ALLOW_OPEN_ACCESS", "0").strip() == "1"
+# /docs ve /openapi.json varsayılan olarak kapalıdır.
+ENABLE_DOCS = os.environ.get("ENABLE_DOCS", "0").strip() == "1"
+# İstemci başına dakikadaki en fazla istek (assistant + tts + search toplamı).
+RATE_LIMIT_PER_MINUTE = max(1, int(os.environ.get("RATE_LIMIT_PER_MINUTE", "30") or "30"))
+# İstek boyutu sınırları.
+MAX_TEXT_CHARS = 4000
+MAX_AUDIO_BASE64_CHARS = 8 * 1024 * 1024  # ~6 MB ses
+MAX_HISTORY_ITEMS = 40
+MAX_QUERY_CHARS = 500
+MAX_TOP_K = 10
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "http://192.168.1.23:8000").rstrip("/")
 TTS_ENABLED = os.environ.get("TTS_ENABLED", "0").strip() == "1"
 TTS_VOICE = os.environ.get("TTS_VOICE", "Yelda")
@@ -126,6 +141,23 @@ YANIT KURALLARI
 - standard_ref: DOĞRULANMIŞ KAYNAKLAR listesindeki bir standart numarası; bağlamda "Doğrulanmış maddeler" varsa "IEC 60076-1 / Madde 11.2" biçiminde ekle. Madde listesi boşsa yalnızca standart numarasını yaz. Listede olmayan referansı ve doğrulanmamış madde numarasını asla yazma.
 - checklist_items: teknik modda 3-5 denetlenebilir kontrol maddesi; standart referansı yoksa "Referans doğrulanamadı" satırını ekle. Diğer modlarda boş liste olabilir.
 - screen_message modunda reply_text ekrana basılacak çok kısa, büyük harfli uyarıdır (en fazla 8 kelime)."""
+
+
+# Uygulamanın zorunlu kaynak kuralları. Eskiden istemciden gelirdi; artık
+# sunucuda sabittir ve istekteki system_directive alanı yok sayılır.
+APP_DIRECTIVE = """Sen trafo ve enerji sistemleri (test, kalite, devreye alma) alanında uzman bir asistansın.
+KURAL: standard_ref alanında yalnızca bilgi tabanındaki DOĞRULANMIŞ KAYNAKLAR listesinde
+geçen standardı ver. Madde numarasını yalnızca bağlamda "Doğrulanmış maddeler" satırı varsa
+ekle; yoksa madde numarası VERME, hatırlamaya da çalışma. Kaynağın yoksa standard_ref alanını
+BOŞ bırak ve checklist_items içinde "Referans doğrulanamadı" satırını kullan.
+Bilgi tabanında olmayan sayısal sınırı bir standarda atfetme; "yaygın uygulama, kaynak
+doğrulanmadı" diye belirt.
+Teknik konularda kısa, ölçülebilir ve denetlenebilir yanıt ver; gündelik sohbette
+kendiliğinden sadeleş. speak_text sesli okunacak metindir: 1-3 cümle, konuşur gibi,
+listesiz. Ayrıntılar reply_text içinde ekranda kalır. Yanıtı şu JSON şemasıyla döndür:
+{"mode":"casual|sarcastic|meeting_note|screen_message|transformer_expert",
+"expression":"IDLE|LISTENING|THINKING|SPEAKING|TECHNICAL_FOCUS|MESSAGE",
+"reply_text":"...","speak_text":"...","standard_ref":"...","checklist_items":["..."],"audio_url":"..."}"""
 
 
 def build_system_prompt(
@@ -724,10 +756,41 @@ def _audio_result(path: Path, mime: str) -> str:
 
 def _authorized(authorization: Optional[str]) -> bool:
     if not ASSISTANT_TOKEN:
-        return True
+        return ALLOW_OPEN_ACCESS
     if not authorization or not authorization.lower().startswith("bearer "):
         return False
-    return authorization.split(" ", 1)[1].strip() == ASSISTANT_TOKEN
+    supplied = authorization.split(" ", 1)[1].strip()
+    return secrets.compare_digest(supplied.encode("utf-8"), ASSISTANT_TOKEN.encode("utf-8"))
+
+
+_rate_windows: Dict[str, deque] = defaultdict(deque)
+
+
+def _client_key(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _check_rate(key: str) -> None:
+    now = time.monotonic()
+    window = _rate_windows[key]
+    while window and now - window[0] > 60.0:
+        window.popleft()
+    if len(window) >= RATE_LIMIT_PER_MINUTE:
+        raise HTTPException(status_code=429, detail="Çok fazla istek, biraz bekleyin")
+    window.append(now)
+    if len(_rate_windows) > 5000:
+        for stale in [k for k, w in _rate_windows.items() if not w or now - w[-1] > 60.0]:
+            _rate_windows.pop(stale, None)
+
+
+async def require_access(request: Request, authorization: Optional[str] = Header(default=None)) -> None:
+    """Korumalı uçlar için ortak kapı: önce sıklık sınırı, sonra token."""
+    _check_rate(_client_key(request))
+    if not _authorized(authorization):
+        raise HTTPException(status_code=401, detail="Geçersiz token")
 
 
 def ask_model(
@@ -785,25 +848,32 @@ def _call_model(
     return data
 
 
-app = FastAPI(title="Profesör Backend (Atlas AI)", version=APP_VERSION)
+app = FastAPI(
+    title="Profesör Backend (Atlas AI)",
+    version=APP_VERSION,
+    docs_url="/docs" if ENABLE_DOCS else None,
+    redoc_url="/redoc" if ENABLE_DOCS else None,
+    openapi_url="/openapi.json" if ENABLE_DOCS else None,
+)
 app.mount("/tts", StaticFiles(directory=str(TTS_DIR)), name="tts")
 
 
 class HistoryTurn(BaseModel):
-    role: str
-    text: str
+    role: str = Field(max_length=16)
+    text: str = Field(max_length=20000)
 
 
 class AssistantRequest(BaseModel):
-    text: Optional[str] = None
-    audio_base64: Optional[str] = None
-    audio_mime: Optional[str] = None
+    text: Optional[str] = Field(default=None, max_length=MAX_TEXT_CHARS)
+    audio_base64: Optional[str] = Field(default=None, max_length=MAX_AUDIO_BASE64_CHARS)
+    audio_mime: Optional[str] = Field(default=None, max_length=64)
     audio_bytes: Optional[int] = None
     duration_ms: Optional[int] = None
-    mode_hint: Optional[str] = None
-    locale: Optional[str] = "tr-TR"
-    system_directive: Optional[str] = None
-    history: Optional[List[HistoryTurn]] = None
+    mode_hint: Optional[str] = Field(default=None, max_length=32)
+    locale: Optional[str] = Field(default="tr-TR", max_length=16)
+    # Eski istemcilerle uyum için kabul edilir ama YOK SAYILIR; kurallar sunucuda sabittir.
+    system_directive: Optional[str] = Field(default=None, max_length=8000)
+    history: Optional[List[HistoryTurn]] = Field(default=None, max_length=MAX_HISTORY_ITEMS)
 
 
 MAX_HISTORY_TURNS = 20
@@ -823,32 +893,21 @@ def clean_history(items: Optional[List[HistoryTurn]]) -> List[Dict[str, str]]:
 
 
 class SearchRequest(BaseModel):
-    query: str
-    top_k: Optional[int] = 3
+    query: str = Field(max_length=MAX_QUERY_CHARS)
+    top_k: Optional[int] = Field(default=3, ge=1, le=MAX_TOP_K)
 
 
 class SpeechRequest(BaseModel):
-    text: str
+    text: str = Field(max_length=2000)
 
 
 @app.get("/health")
 async def health() -> Dict[str, Any]:
-    return {
-        "status": "ok",
-        "version": APP_VERSION,
-        "kb": kbmod.KB_VERSION,
-        "kb_entries": len(kbmod.KB),
-        "standards": len({s for e in kbmod.KB for s in (e.get("standards") or [])}),
-        "ai_keys": gemini.key_count(),
-        "models": gemini.MODELS,
-        "tts": bool(TTS_ENABLED),
-        "tts_inline": bool(TTS_INLINE),
-        "tts_engine": TTS_ENGINE,
-        "tts_voice": TTS_GEMINI_VOICE if TTS_ENGINE == "gemini" else TTS_NEURAL_VOICE,
-    }
+    # Herkese açık uç: yalnızca canlılık bilgisi; anahtar, model ve ses ayarı sızdırmaz.
+    return {"status": "ok", "version": APP_VERSION}
 
 
-@app.post("/v1/search")
+@app.post("/v1/search", dependencies=[Depends(require_access)])
 async def search(payload: SearchRequest) -> Dict[str, Any]:
     results = await run_in_threadpool(kbmod.search, payload.query, payload.top_k or 3)
     out = []
@@ -867,11 +926,9 @@ async def search(payload: SearchRequest) -> Dict[str, Any]:
     return {"results": out}
 
 
-@app.post("/v1/tts")
-async def speech(payload: SpeechRequest, authorization: Optional[str] = Header(default=None)) -> JSONResponse:
+@app.post("/v1/tts", dependencies=[Depends(require_access)])
+async def speech(payload: SpeechRequest) -> JSONResponse:
     """Kısa cümleleri (ör. "Dinliyorum.") yanıt akışından bağımsız olarak seslendirir."""
-    if not _authorized(authorization):
-        raise HTTPException(status_code=401, detail="Geçersiz token")
     text = (payload.text or "").strip()[:600]
     if not text:
         raise HTTPException(status_code=400, detail="Metin boş")
@@ -879,10 +936,8 @@ async def speech(payload: SpeechRequest, authorization: Optional[str] = Header(d
     return JSONResponse({"audio_url": audio or ""})
 
 
-@app.post("/v1/assistant")
-async def assistant(payload: AssistantRequest, authorization: Optional[str] = Header(default=None)) -> JSONResponse:
-    if not _authorized(authorization):
-        raise HTTPException(status_code=401, detail="Geçersiz token")
+@app.post("/v1/assistant", dependencies=[Depends(require_access)])
+async def assistant(payload: AssistantRequest) -> JSONResponse:
 
     text = (payload.text or "").strip()
     if not text and payload.audio_base64:
@@ -931,7 +986,7 @@ async def assistant(payload: AssistantRequest, authorization: Optional[str] = He
         payload.locale or "tr-TR",
         matches,
         history,
-        (payload.system_directive or "").strip() or None,
+        APP_DIRECTIVE,
         detail,
     )
     result = finalize_response(raw, topic, mode_hint, matches, detail, _previous_ref(history) if detail else None)

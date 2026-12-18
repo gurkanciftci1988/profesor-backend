@@ -165,6 +165,13 @@ vardır; `atlas-ai.json` depoya girmez. Anahtar havuzu ortam değişkeniyle veri
 | `TTS_ENGINE` | `gemini` (varsayılan; boş bırakılırsa da gemini) |
 | `TTS_GEMINI_VOICE` | `Achernar` |
 | `TTS_NEURAL_VOICE` | `tr-TR-EmelNeural` (yalnızca yedek) |
+| `RATE_LIMIT_PER_MINUTE` | İstemci başına dakikalık istek sınırı (varsayılan `30`) |
+| `ENABLE_DOCS` | `1` ise `/docs` açılır (varsayılan kapalı) |
+| `ALLOW_OPEN_ACCESS` | Yalnızca yerel geliştirme: `1` ise token tanımsızken tokensız erişime izin verir |
+
+Güvenlik: `ASSISTANT_TOKEN` tanımsızsa korumalı uçlar (`/v1/assistant`, `/v1/tts`,
+`/v1/search`) 401 döner. `/health` yalnızca `status` ve `version` döndürür.
+Model kuralları sunucuda sabittir; istekteki `system_directive` yok sayılır.
 
 `ATLAS_AI_KEYS` tanımlıysa anahtar dosyası hiç okunmaz; soğutma durumu bellekte
 tutulur (salt okunur dosya sisteminde de çalışır). Ücretsiz örnek 15 dakika
